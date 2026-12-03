@@ -29,7 +29,7 @@ GENIUS_KEY = os.getenv('GENIUS_API_KEY', '')
 LASTFM_KEY = os.getenv('LASTFM_API_KEY', '')
 DISCOGS_TOKEN = os.getenv('DISCOGS_TOKEN', '')
 
-_LASTFM_BASE = 'http://ws.audioscrobbler.com/2.0/'
+_LASTFM_BASE = os.environ.get("LASTFM_API_URL", "http://192.168.1.133:8770/2.0/")
 _GENIUS_BASE = 'https://api.genius.com'
 _DISCOGS_BASE = 'https://api.discogs.com'
 _DISCOGS_UA = f"tumtumpa-bot/1.0 +{os.environ.get('MB_CONTACT', 'https://github.com/volteret4/bot_conciertos')}"

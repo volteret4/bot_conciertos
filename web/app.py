@@ -209,7 +209,7 @@ def api_artist_info():
         if mbid:
             params['mbid'] = mbid
 
-        resp = requests.get('http://ws.audioscrobbler.com/2.0/', params=params, timeout=6)
+        resp = requests.get(os.environ.get("LASTFM_API_URL", "http://192.168.1.133:8770/2.0/"), params=params, timeout=6)
         data = resp.json()
 
         if 'artist' not in data:
