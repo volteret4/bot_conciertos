@@ -132,6 +132,16 @@ el push a Radicale se omite con un aviso en el log, pero el correo se sigue
 marcando como leído y el aviso de Telegram se envía igual — el fallo de
 Radicale nunca bloquea la notificación.
 
+**IMAP inestable:** el IMAP de disroot da timeouts de vez en cuando. La
+conexión y el LOGIN se reintentan (`IMAP_REINTENTOS`=3, cada `IMAP_ESPERA`=20 s,
+`IMAP_TIMEOUT`=30 s por intento). Si no responde, el script sale con código 0
+y cuenta la pasada fallida en `cache/email_imap_fallos`; solo cuando lleva
+`IMAP_MAX_FALLOS` (6, unas 12 h) seguidas sale con código 1 y ofelia-avisos
+avisa. Como solo se procesan correos UNSEEN, una pasada perdida no pierde
+nada. Las credenciales rechazadas no se reintentan: fallan en el acto. Los
+mensajes de reintento evitan «Error»/«Errno», que ofelia-avisos toma por
+errores.
+
 ```bash
 python email_concerts.py --dry-run   # imprime por stdout, no envía/marca nada
 ```
