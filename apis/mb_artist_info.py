@@ -8,6 +8,8 @@ import datetime
 import sys
 from pathlib import Path
 import musicbrainzngs
+musicbrainzngs.set_hostname(os.environ.get("MB_PROXY", "127.0.0.1:8800"), use_https=False)  # mb_proxy
+musicbrainzngs.set_rate_limit(False)  # el ritmo lo pone mb_proxy
 import re
 import logging
 from typing import Dict, List, Tuple, Optional, Any, Union

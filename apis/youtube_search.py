@@ -15,6 +15,7 @@ import os
 import time
 import logging
 from typing import Optional
+MB_WS = os.environ.get("MB_BASE_URL", "http://127.0.0.1:8800/ws/2")  # mb_proxy (~/gits/pollo/mb_proxy)
 
 logger = logging.getLogger(__name__)
 
@@ -59,7 +60,7 @@ def get_tracklist_from_mb(mb_release_id: str) -> list:
     try:
         headers = {'User-Agent': f"tumtumpa-bot/1.0 ({os.environ.get('MB_CONTACT', 'https://github.com/volteret4/bot_conciertos')})"}
         resp = requests.get(
-            f'https://musicbrainz.org/ws/2/release/{mb_release_id}',
+            f'{MB_WS}/release/{mb_release_id}',
             params={'inc': 'recordings', 'fmt': 'json'},
             headers=headers,
             timeout=10,

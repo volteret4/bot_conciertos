@@ -106,6 +106,8 @@ def _get_mb_release_groups(mbid: str, page: int, per_page: int = 8) -> Tuple[Lis
     """Fetch release groups from MusicBrainz for an artist."""
     try:
         import musicbrainzngs
+        musicbrainzngs.set_hostname(os.environ.get("MB_PROXY", "127.0.0.1:8800"), use_https=False)  # mb_proxy
+        musicbrainzngs.set_rate_limit(False)  # el ritmo lo pone mb_proxy
         musicbrainzngs.set_useragent('tumtumpa-bot', '1.0', os.environ.get('MB_CONTACT', 'https://github.com/volteret4/bot_conciertos'))
         result = musicbrainzngs.get_artist_by_id(mbid, includes=['release-groups'])
         rgs = result['artist'].get('release-group-list', [])
