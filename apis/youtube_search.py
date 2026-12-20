@@ -63,7 +63,7 @@ def get_tracklist_from_mb(mb_release_id: str) -> list:
             f'{MB_WS}/release/{mb_release_id}',
             params={'inc': 'recordings', 'fmt': 'json'},
             headers=headers,
-            timeout=10,
+            timeout=600,
         )
         time.sleep(1)  # MB rate limit: 1 req/sec
 
