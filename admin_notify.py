@@ -27,7 +27,10 @@ def _init():
     if _initialized:
         return
     try:
-        from dotenv import load_dotenv
+        try:
+            from sopsdotenv import load_dotenv  # .env en claro o cifrado con sops
+        except ImportError:
+            from dotenv import load_dotenv
         load_dotenv()
     except ImportError:
         pass

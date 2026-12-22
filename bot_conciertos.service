@@ -6,7 +6,8 @@ After=network.target
 Type=simple
 User=huan
 WorkingDirectory=/home/usuario/gits/pollo/bot_conciertos/
-EnvironmentFile=/home/usuario/gits/pollo/bot_conciertos/.env
+# Con «-»: si el .env solo está cifrado (sops), lo carga telegram_bot.py
+EnvironmentFile=-/home/usuario/gits/pollo/bot_conciertos/.env
 ExecStart=/home/usuario/Scripts/python_venv/bin/python /home/usuario/gits/pollo/bot_conciertos/telegram_bot.py
 Restart=always
 RestartSec=10

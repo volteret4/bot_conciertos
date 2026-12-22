@@ -808,7 +808,10 @@ def _split_message(message: str, max_length: int = 4000) -> List[str]:
 # ─── Entrypoint ───────────────────────────────────────────────────────────────
 
 def main():
-    from dotenv import load_dotenv
+    try:
+        from sopsdotenv import load_dotenv  # .env en claro o cifrado con sops
+    except ImportError:
+        from dotenv import load_dotenv
     load_dotenv()
 
     db_path = os.environ.get("DB_PATH", "artist_tracker.db")
