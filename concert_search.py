@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Búsqueda de conciertos vía Ticketmaster.
+Búsqueda de conciertos: Ticketmaster por artista y agendas por país (apis/agenda.py).
 """
 
 import asyncio
@@ -8,6 +8,8 @@ import logging
 from datetime import datetime
 from typing import List, Dict, Optional, Tuple
 from telegram import InlineKeyboardMarkup, InlineKeyboardButton
+
+from apis.agenda import merge_concerts
 
 logger = logging.getLogger(__name__)
 
@@ -21,24 +23,25 @@ async def search_concerts_for_artist(
     user_ticketmaster_key: str = None,
 ) -> List[Dict]:
     """
-    Busca conciertos para un artista en Ticketmaster, filtrando por países del usuario.
+    Busca conciertos para un artista en Ticketmaster y en las agendas, filtrando por países del usuario.
 
     Args:
         artist_name: Nombre del artista
         user_services_config: Dict con claves 'countries' (set) y 'country_filter' (str)
-        services: Dict con clave 'ticketmaster_service'
+        services: Dict con claves 'ticketmaster_service' y 'agenda_service'
         database: Instancia thread-safe de BD (opcional, para guardar resultados)
 
     Returns:
         Lista de conciertos encontrados
     """
     ticketmaster = (services or {}).get('ticketmaster_service')
-    if not ticketmaster:
-        logger.warning(f"Ticketmaster no disponible para buscar {artist_name}")
+    agenda = (services or {}).get('agenda_service')
+    if not ticketmaster and not agenda:
+        logger.warning(f"Sin motores disponibles para buscar {artist_name}")
         return []
 
     # Si el usuario tiene su propia API key, crear instancia temporal con ella
-    if user_ticketmaster_key:
+    if user_ticketmaster_key and ticketmaster:
         from apis.ticketmaster import TicketmasterService
         ticketmaster = TicketmasterService(
             api_key=user_ticketmaster_key,
@@ -58,27 +61,17 @@ async def search_concerts_for_artist(
 
     logger.info(f"Buscando conciertos para {artist_name} en países: {user_countries}")
 
-    tasks = [
-        _search_ticketmaster(artist_name, code, ticketmaster)
-        for code in user_countries
-    ]
-
-    all_concerts = []
-    results = await asyncio.gather(*tasks, return_exceptions=True)
-    for result in results:
-        if isinstance(result, Exception):
-            logger.error(f"Error en búsqueda Ticketmaster para {artist_name}: {result}")
-        elif isinstance(result, list):
-            all_concerts.extend(result)
-
-    # Deduplicar por (venue, date, city) — case-insensitive
-    seen = set()
-    unique = []
-    for c in all_concerts:
-        key = (c.get('venue', '').lower(), c.get('date', ''), c.get('city', '').lower())
-        if key not in seen:
-            seen.add(key)
-            unique.append(c)
+    countries = sorted(user_countries)
+    tm_results, agenda_results = await asyncio.gather(
+        asyncio.gather(*[_search_ticketmaster(artist_name, code, ticketmaster)
+                         for code in countries if ticketmaster]),
+        asyncio.gather(*[_search_agenda(artist_name, code, agenda)
+                         for code in countries if agenda]),
+    )
+    unique = merge_concerts(
+        [c for result in tm_results for c in result],
+        [c for result in agenda_results for c in result],
+    )
 
     if database and unique:
         await _save_concerts(database, unique)
@@ -101,6 +94,17 @@ async def _search_ticketmaster(artist_name: str, country_code: str, ticketmaster
         return concerts
     except Exception as e:
         logger.error(f"Error Ticketmaster {country_code} para {artist_name}: {e}")
+        return []
+
+
+async def _search_agenda(artist_name: str, country_code: str, agenda_service) -> List[Dict]:
+    loop = asyncio.get_event_loop()
+    try:
+        return await loop.run_in_executor(
+            None, lambda: agenda_service.search_concerts(artist_name, country_code)
+        )
+    except Exception as e:
+        logger.error(f"Error en agendas {country_code} para {artist_name}: {e}")
         return []
 
 
@@ -203,6 +207,7 @@ def format_single_artist_concerts_complete(
             line += f"   📍 [{location}]({url.replace(')', '\\)')})"
         else:
             line += f"   📍 {location}"
+        line += source_label(source)
 
         if show_notified and c.get('notified'):
             line += " ✅"
@@ -234,6 +239,13 @@ def split_long_message(message: str, max_length: int = 4000) -> List[str]:
 
 
 # ─── Helpers internos ────────────────────────────────────────────────────────
+
+def source_label(source: str) -> str:
+    """« · fuente» si no es Ticketmaster: en RA puede colarse un DJ homónimo."""
+    if not source or source.lower() == 'ticketmaster':
+        return ''
+    return f" · _{_esc(source)}_"
+
 
 def _esc(text: str) -> str:
     return str(text).replace('*', '\\*').replace('_', '\\_').replace('`', '\\`').replace('[', '\\[')
@@ -289,6 +301,7 @@ def _format_concert_line(concert: Dict, show_notified: bool = False) -> str:
         line += f"[{location}]({url.replace(')', '\\)')})"
     else:
         line += location
+    line += source_label(source)
 
     if show_notified and concert.get('notified'):
         line += " ✅"

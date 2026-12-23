@@ -12,12 +12,13 @@ logger = logging.getLogger(__name__)
 # Referencias globales a servicios
 country_state_city = None
 ticketmaster_service = None
+agenda_service = None
 lastfm_service = None
 
 
 def initialize_concert_services():
-    """Inicializa Ticketmaster (único servicio de conciertos)."""
-    global ticketmaster_service
+    """Inicializa Ticketmaster y las agendas por país (Ticketmaster y Resident Advisor)."""
+    global ticketmaster_service, agenda_service
 
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
     CACHE_DIR = os.path.join(BASE_DIR, "cache")
@@ -37,6 +38,12 @@ def initialize_concert_services():
             logger.warning("⚠️ TICKETMASTER_API_KEY no configurada")
     except Exception as e:
         logger.error(f"Error inicializando Ticketmaster: {e}")
+
+    try:
+        from apis.agenda import build_agenda
+        agenda_service = build_agenda(ticketmaster_service, os.path.join(CACHE_DIR, "agenda"))
+    except Exception as e:
+        logger.error(f"Error inicializando las agendas por país: {e}")
 
 
 def initialize_country_service(db_path: str = "artist_tracker.db"):
@@ -124,6 +131,7 @@ def get_services():
     return {
         'country_state_city': country_state_city,
         'ticketmaster_service': ticketmaster_service,
+        'agenda_service': agenda_service,
         'lastfm_service': lastfm_service,
     }
 
