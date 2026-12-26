@@ -25,7 +25,10 @@ from email.header import decode_header
 from imaplib import IMAP4, IMAP4_SSL
 from pathlib import Path
 
-from dotenv import load_dotenv
+try:
+    from sopsdotenv import load_dotenv  # .env en claro o cifrado con sops
+except ImportError:
+    from dotenv import load_dotenv
 
 import admin_notify
 from apis.bandsintown_email_parser import parse_bandsintown_email

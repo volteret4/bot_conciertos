@@ -11,6 +11,14 @@ from datetime import datetime
 from typing import Optional, List, Dict, Tuple
 import traceback
 
+# Antes que los módulos propios: leen las claves del entorno al importarse. Lo que ya venga de
+# Docker o de systemd manda sobre el fichero.
+try:
+    from sopsdotenv import load_dotenv  # .env en claro o cifrado con sops
+except ImportError:
+    from dotenv import load_dotenv
+load_dotenv()
+
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.error import NetworkError, RetryAfter, TimedOut
 from telegram.ext import (
