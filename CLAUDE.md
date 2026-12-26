@@ -33,6 +33,7 @@ Two independent processes:
 | `concert_search.py` | Async Ticketmaster searches per country, deduplication, DB persistence. |
 | `user_services.py` | Singleton initializers for Ticketmaster, Last.fm, and country services. `UserServices` class for per-user config. |
 | `apis/ticketmaster.py` | Concert search with 24h file-based JSON cache in `./cache/ticketmaster/`. |
+| `apis/agenda.py` | Agendas completas por país (Ticketmaster y Resident Advisor), 24h de caché en `./cache/agenda/`; los artistas se cruzan en local. |
 | `apis/muspy_service.py` | Muspy REST API client (artist list, releases, sync). Basic HTTP auth. |
 | `apis/radicale.py` | CalDAV client for Radicale. `RadicaleClient` pushes ICS events via HTTP PUT. `push_events_bulk()` for batch upload. |
 | `apis/lastfm.py` | Last.fm API — used only for artist metadata enrichment (genres, listeners), **not** for importing artists. |
@@ -62,6 +63,28 @@ Two independent processes:
   3. Fetch Muspy releases for next 90 days (if Muspy configured).
   4. Send one Markdown summary message.
   5. Record `_last_notified_week[user_id]` to skip the rest of the week.
+
+### Motores de conciertos (`apis/agenda.py`)
+
+Cada búsqueda une `TicketmasterService` (por artista) con `AgendaService`, que
+descarga la agenda entera de cada país una vez al día y busca en ella. Seguir
+más artistas no cuesta más peticiones.
+
+- Motor nuevo: clase con `name` y `fetch(country_code)` que devuelva conciertos
+  con `performers` (lista de nombres), y añadirla en `build_agenda()`.
+- `AGENDA_MOTORES=ticketmaster,ra` (por defecto, los dos) elige los motores.
+- Los nombres se comparan con `normalize_name()` (sin acentos ni puntuación).
+- RA usa el GraphQL de su web, sin documentar: puede cambiar. Si una descarga
+  falla se usa la última agenda (hasta 7 días) y se reintenta pasada 1 h.
+- RA no da MBID, así que puede colarse un DJ homónimo («Santana»). Por eso los
+  mensajes indican la fuente cuando no es Ticketmaster.
+- Ticketmaster no pagina más allá de 1000 resultados: se parte por fechas. Con
+  más de 60 peticiones (US) se renuncia a la agenda y queda la búsqueda por artista.
+- Descartados (dic. 2026): Bandsintown (403, solo da acceso a artistas),
+  Songkick y Last.fm (bloquean bots), Wegow (sus páginas no traen los
+  conciertos), agenda de datos abiertos de Madrid (sin coincidencias).
+
+Tests sin red: `python -m unittest discover tests`.
 
 ### Database Schema (key tables)
 

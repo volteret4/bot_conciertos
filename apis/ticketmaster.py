@@ -1,8 +1,13 @@
-import time
 import json
+import logging
+import time
 from datetime import datetime, timedelta
 from pathlib import Path
 import requests
+
+from apis.agenda import error_label, normalize_name
+
+logger = logging.getLogger(__name__)
 
 class TicketmasterService:
     """Servicio para interactuar con la API de Ticketmaster con soporte de caché"""
@@ -20,7 +25,7 @@ class TicketmasterService:
     def _fetch_events(self, artist_name: str, country_code: str = None, size: int = 200) -> list:
         """
         Busca eventos por keyword y filtra falsos positivos.
-        - Con attractions: el artista debe aparecer con nombre exacto en la lista de performers.
+        - Con attractions: el artista debe aparecer con el mismo nombre (sin contar acentos ni puntuación) en la lista de performers.
         - Sin attractions: el nombre del evento debe empezar por el nombre del artista
           (ej. "Placebo en Madrid" sí, "Noche en Moby Dick Club" no).
         """
@@ -36,17 +41,17 @@ class TicketmasterService:
         response.raise_for_status()
         data = response.json()
         events = data.get('_embedded', {}).get('events', [])
-        search = artist_name.lower().strip()
+        search = normalize_name(artist_name)
         filtered = []
         for event in events:
             attractions = event.get('_embedded', {}).get('attractions', [])
             if attractions:
-                if any(att.get('name', '').lower().strip() == search for att in attractions):
+                if any(normalize_name(att.get('name', '')) == search for att in attractions):
                     filtered.append(event)
                 # hay attractions pero ninguna coincide → falso positivo, descartar
             else:
                 # sin attractions: aceptar solo si el título del evento empieza por el artista
-                event_name = event.get('name', '').lower().strip()
+                event_name = normalize_name(event.get('name', ''))
                 if event_name == search or event_name.startswith(search + ' '):
                     filtered.append(event)
         return filtered
@@ -79,7 +84,7 @@ class TicketmasterService:
 
         cache_file = self._get_cache_file_path(artist_name, country_code)
         cached_data = self._load_from_cache(cache_file)
-        if cached_data:
+        if cached_data is not None:
             return cached_data, f"Se encontraron {len(cached_data)} conciertos para {artist_name} (caché)"
 
         try:
@@ -96,7 +101,8 @@ class TicketmasterService:
             return concerts, f"Se encontraron {len(concerts)} conciertos para {artist_name}"
 
         except requests.exceptions.RequestException as e:
-            return [], f"Error en la solicitud: {str(e)}"
+            logger.error(f"Ticketmaster, {artist_name}: {error_label(e)}")
+            return [], f"Error en la solicitud: {error_label(e)}"
         except ValueError as e:
             return [], f"Error procesando respuesta: {str(e)}"
 
@@ -109,7 +115,7 @@ class TicketmasterService:
 
         cache_file = self._get_cache_file_path_global(artist_name)
         cached_data = self._load_from_cache(cache_file)
-        if cached_data:
+        if cached_data is not None:
             return cached_data, f"Se encontraron {len(cached_data)} conciertos para {artist_name} (caché global)"
 
         try:
@@ -123,7 +129,8 @@ class TicketmasterService:
             return concerts, f"Se encontraron {len(concerts)} conciertos globales para {artist_name}"
 
         except requests.exceptions.RequestException as e:
-            return [], f"Error en la solicitud: {str(e)}"
+            logger.error(f"Ticketmaster, {artist_name}: {error_label(e)}")
+            return [], f"Error en la solicitud: {error_label(e)}"
         except ValueError as e:
             return [], f"Error procesando respuesta: {str(e)}"
 

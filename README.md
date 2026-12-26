@@ -4,7 +4,7 @@ Bot de Telegram para seguir conciertos y lanzamientos de álbumes de tus artista
 
 ## Funcionalidades
 
-- **Conciertos**: busca próximos conciertos via Ticketmaster, filtrando por país
+- **Conciertos**: busca próximos conciertos en Ticketmaster y Resident Advisor, filtrando por país
 - **Lanzamientos**: sincroniza con Muspy para recibir alertas de nuevos álbumes
 - **Metadatos de artistas**: enriquece con Last.fm (géneros, oyentes) y MusicBrainz (MBID, año de formación)
 - **Calendario**: exporta eventos como archivo `.ics` o los empuja directamente a un servidor CalDAV (Radicale) o a Google Calendar
@@ -93,6 +93,7 @@ user_services.py      # Inicialización de servicios por usuario
 config.py             # Constantes y configuración global
 apis/
   ticketmaster.py     # Cliente Ticketmaster con caché JSON de 24h
+  agenda.py           # Agendas por país: Ticketmaster y Resident Advisor
   muspy_service.py    # Cliente REST de Muspy
   radicale.py         # Cliente CalDAV (WebDAV PUT/PROPFIND)
   google_calendar.py  # Integración Google Calendar via OAuth2

@@ -4,7 +4,7 @@ Servicio de notificaciones semanales para tumtumpá.
 
 Lógica:
   - Una vez a la semana, para cada usuario con notificaciones habilitadas,
-    busca en Ticketmaster los conciertos de sus artistas (filtrados por país)
+    busca en Ticketmaster y Resident Advisor los conciertos de sus artistas (filtrados por país)
     y obtiene los próximos discos de Muspy.
   - Envía un único mensaje resumen semanal a cada usuario.
   - El día y la hora de notificación son configurables por usuario.
@@ -25,6 +25,9 @@ from typing import List, Dict, Optional, Set, Tuple
 
 import requests
 
+from apis.agenda import merge_concerts
+from concert_search import source_label
+
 logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     level=logging.INFO
@@ -42,6 +45,7 @@ class WeeklyNotificationService:
         self.telegram_api_url = f"https://api.telegram.org/bot{telegram_token}"
 
         self.ticketmaster = None
+        self.agenda = None
         self.muspy_service = None
         self.gcal_service = None
 
@@ -71,6 +75,12 @@ class WeeklyNotificationService:
                 logger.error(f"Error inicializando Ticketmaster: {e}")
         else:
             logger.warning("⚠️ TICKETMASTER_API_KEY no configurada")
+
+        try:
+            from apis.agenda import build_agenda
+            self.agenda = build_agenda(self.ticketmaster, os.path.join(CACHE_DIR, "agenda"))
+        except Exception as e:
+            logger.error(f"Error inicializando las agendas por país: {e}")
 
         try:
             from apis.muspy_service import MuspyService
@@ -226,25 +236,24 @@ class WeeklyNotificationService:
     # ─── Búsqueda de conciertos ───────────────────────────────────────────────
 
     def search_concerts_for_artist(self, artist_name: str, country_codes: Set[str]) -> List[Dict]:
-        """Busca en Ticketmaster por artista y países del usuario."""
-        if not self.ticketmaster:
-            return []
+        """Busca por artista y países del usuario en Ticketmaster y en las agendas."""
+        from_ticketmaster: List[Dict] = []
+        from_agenda: List[Dict] = []
 
-        all_concerts = []
-        seen: Set[Tuple] = set()
-
-        for code in country_codes:
+        for code in sorted(country_codes):
             try:
-                concerts, _ = self.ticketmaster.search_concerts(artist_name, code)
-                for c in concerts:
-                    key = (c.get('venue', '').lower(), c.get('date', ''), c.get('city', '').lower())
-                    if key not in seen:
-                        seen.add(key)
-                        all_concerts.append(c)
+                if self.ticketmaster:
+                    concerts, _ = self.ticketmaster.search_concerts(artist_name, code)
+                    from_ticketmaster.extend(concerts)
             except Exception as e:
                 logger.error(f"Error buscando {artist_name} en {code}: {e}")
+            try:
+                if self.agenda:
+                    from_agenda.extend(self.agenda.search_concerts(artist_name, code))
+            except Exception as e:
+                logger.error(f"Error en agendas para {artist_name} en {code}: {e}")
 
-        return all_concerts
+        return merge_concerts(from_ticketmaster, from_agenda)
 
     # ─── Formateo de mensajes ─────────────────────────────────────────────────
 
@@ -283,10 +292,11 @@ class WeeklyNotificationService:
                         formatted_date = date_str
                     location_parts = [p for p in [_esc(venue), _esc(city)] if p]
                     location = ', '.join(location_parts) or 'Lugar por confirmar'
+                    label = source_label(c.get('source', ''))
                     if url and url.startswith('http'):
-                        lines.append(f"  • {formatted_date}: [{location}]({url.replace(')', '\\)')})")
+                        lines.append(f"  • {formatted_date}: [{location}]({url.replace(')', '\\)')}){label}")
                     else:
-                        lines.append(f"  • {formatted_date}: {location}")
+                        lines.append(f"  • {formatted_date}: {location}{label}")
         else:
             lines.append("🎤 *Conciertos:* No hay conciertos en tus países esta semana.")
 
@@ -343,7 +353,7 @@ class WeeklyNotificationService:
 
     async def search_for_user(self, user: Dict):
         """
-        Fase 1: busca conciertos en Ticketmaster y guarda en BD.
+        Fase 1: busca conciertos en Ticketmaster y en las agendas y guarda en BD.
         Se ejecuta 2 horas antes de la hora de notificación.
         """
         user_id = user['id']
@@ -362,7 +372,10 @@ class WeeklyNotificationService:
         self._cleanup_old_concerts()
 
         for artist in artists:
-            concerts = self.search_concerts_for_artist(artist['name'], countries)
+            # En un hilo: la primera búsqueda descarga las agendas y bloquearía el bot
+            concerts = await asyncio.to_thread(
+                self.search_concerts_for_artist, artist['name'], countries
+            )
             for c in concerts:
                 self.save_concert(c)
             await asyncio.sleep(0.5)
