@@ -6,7 +6,7 @@ After=network.target
 Type=simple
 User=pepe
 WorkingDirectory=/home/usuario/Scripts/Musica/conciertos/telegram/
-ExecStart=/home/usuario/Scripts/python_venv/bin/python /home/usuario/Scripts/Musica/conciertos/telegram/notifications.py
+ExecStart=/home/usuario/.local/share/venvs/bot_conciertos/bin/python /home/usuario/Scripts/Musica/conciertos/telegram/notifications.py
 Restart=always
 RestartSec=10
 

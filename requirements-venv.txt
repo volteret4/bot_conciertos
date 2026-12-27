@@ -1,0 +1,14 @@
+# Lo que corre fuera de Docker (notifications.py), con versiones fijadas:
+# python3 -m venv ~/.local/share/venvs/bot_conciertos && ~/.local/share/venvs/bot_conciertos/bin/pip install -r requirements-venv.txt
+beautifulsoup4==4.14.3
+flask==3.1.2
+flask-cors==6.0.2
+google-api-python-client==2.190.0
+google-auth==2.48.0
+google-auth-oauthlib==1.2.4
+icalendar==6.3.2
+musicbrainzngs==0.7.1
+python-dotenv==1.2.1
+python-telegram-bot==22.7
+requests==2.32.5
+yt-dlp==2026.1.29
