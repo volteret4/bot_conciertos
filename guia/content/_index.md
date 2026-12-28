@@ -30,7 +30,7 @@ flowchart LR
   ES("💃 EscenaenSevilla"):::fija
   SK("🎤 Songkick"):::opcional
   MU("💿 Muspy"):::opcional
-  BOT(("🤖<br>tumtumpá")):::bot
+  BOT@{ img: "/bot_conciertos/tumtumpa.png", label: "tumtumpá", pos: "b", w: 120, h: 120, constraint: "on" }
   CO("🔔 Conciertos<br>cada semana"):::aviso
   DI("🆕 Discos nuevos<br>el día que salen"):::aviso
   CA("📅 Tu calendario"):::opcional
@@ -61,7 +61,8 @@ flowchart LR
 
   classDef fija fill:none,stroke:#16a34a,stroke-width:2px
   classDef opcional fill:none,stroke:#d97706,stroke-width:2px,stroke-dasharray:6 4
-  classDef bot fill:none,stroke:#6366f1,stroke-width:3px,font-size:20px
+  classDef bot fill:none,stroke:none,font-size:20px
+  class BOT bot
   classDef aviso fill:none,stroke:#e11d48,stroke-width:2px
 ```
 
@@ -85,6 +86,8 @@ El bot no es público: para usarlo necesitas el enlace que te haya pasado quien 
 
 <style>
   .flujo { width: 100%; max-width: 52rem; margin: 0 auto; }
+  .flujo .image-shape, .flujo .image-shape .label * { background: none !important; }
+  .flujo .image-shape rect { fill: none !important; stroke: none !important; }
   .nota { margin: 0 auto 2.5rem; text-align: center; }
   .nota a { text-decoration: underline; }
   .flujo .mermaid { display: flex; justify-content: center; margin: 0; background: none; }
