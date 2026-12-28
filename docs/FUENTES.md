@@ -22,7 +22,9 @@ Las cuatro primeras fuentes funcionan solas. Solo hace falta que el bot sepa a q
      No vale el usuario de Last.fm, que ya no deja leer datos; ListenBrainz permite importar tu
      historial de Last.fm desde sus ajustes, si esa opción sigue disponible
    - desde un `.txt` con un artista por línea: `/cargar_txt`
-4. Elige cuándo quieres el resumen semanal: `/notify day 0` (0 = lunes … 6 = domingo) y `/notify 09:00`.
+4. Elige cuándo quieres el resumen semanal: `/notify day 1` (1 = lunes … 7 = domingo) y `/notify 09:00`.
+   Si no lo cambias, llega los lunes a las 09:00, hora de tu país. En países con varias zonas horarias
+   se usa la de la zona principal (en Estados Unidos, Nueva York).
 
 Para no esperar al resumen, usa `/search`.
 

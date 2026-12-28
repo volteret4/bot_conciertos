@@ -76,8 +76,8 @@ sudo systemctl enable --now bot_conciertos bot_notifications
 | `/addartist <nombre>` | Añadir artista (busca MBID en MusicBrainz) |
 | `/list` | Ver artistas seguidos |
 | `/country` | Configurar países para filtrar conciertos |
-| `/notify HH:MM` | Establecer hora de notificación semanal |
-| `/notify day N` | Establecer día (0=Lun … 6=Dom) |
+| `/notify HH:MM` | Hora del resumen semanal, en la hora de tu país (09:00 por defecto) |
+| `/notify day N` | Establecer día (1=Lun … 7=Dom) |
 | `/listenbrainz` | Importar tus artistas más escuchados (`/lastfm` sigue funcionando) |
 | `/muspy` | Conectar cuenta Muspy (importar/exportar artistas y lanzamientos) |
 | `/songkick <usuario>` | Añadir los conciertos de una cuenta de Songkick |

@@ -2653,12 +2653,8 @@ class ArtistTrackerDatabase:
         finally:
             conn.close()
 
-    def get_users_with_release_today(self, notification_time: str) -> List[Dict]:
-        """
-        Devuelve filas {user_id, chat_id, release_id, artist_name, release_title,
-        release_type, yt_url} para releases que salen HOY y cuyo usuario aún
-        no ha sido notificado, filtrando por hora de notificación.
-        """
+    def get_user_releases_today(self, user_id: int, today: str) -> List[Dict]:
+        """Discos del usuario con fecha *today* de los que aún no se le ha avisado."""
         conn = self.get_connection()
         cursor = conn.cursor()
         try:
@@ -2669,11 +2665,10 @@ class ArtistTrackerDatabase:
                 FROM releases r
                 JOIN user_releases ur ON ur.release_id = r.id
                 JOIN users u ON u.id = ur.user_id
-                WHERE r.release_date = date('now')
+                WHERE r.release_date = ?
                   AND ur.notified_at IS NULL
-                  AND u.notification_enabled = 1
-                  AND u.notification_time = ?
-            """, (notification_time,))
+                  AND u.id = ?
+            """, (today, user_id))
             cols = [d[0] for d in cursor.description]
             return [dict(zip(cols, row)) for row in cursor.fetchall()]
         except sqlite3.Error as e:

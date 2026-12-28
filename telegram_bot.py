@@ -36,6 +36,7 @@ from telegram.ext import (
 # Importar módulos propios
 import admin_notify
 # APIS
+import horario
 from apis import songkick
 from apis.muspy_service import MuspyService
 from apis.country_state_city import CountryCityService
@@ -1922,11 +1923,9 @@ async def handle_text_input(update: Update, context: ContextTypes.DEFAULT_TYPE):
         setup_data = context.user_data['setup_awaiting_time']
         user_id = setup_data['user_id']
         day = setup_data['day']
-        time_str = update.message.text.strip()
+        time_str = horario.parse_hora(update.message.text)
 
-        try:
-            datetime.strptime(time_str, '%H:%M')
-        except ValueError:
+        if not time_str:
             await update.message.reply_text(
                 "❌ Formato inválido. Escribe la hora como <code>HH:MM</code>, por ejemplo <code>09:00</code>",
                 parse_mode='HTML',
@@ -1951,22 +1950,19 @@ async def handle_text_input(update: Update, context: ContextTypes.DEFAULT_TYPE):
     # PRIORIDAD 1: Cambio de hora de notificación
     if 'waiting_for_time' in context.user_data:
         user_id = context.user_data['waiting_for_time']
-        time_str = update.message.text.strip()
+        time_str = horario.parse_hora(update.message.text)
 
-        try:
-            datetime.strptime(time_str, '%H:%M')
-
-            if user_services.set_notification_time(user_id, time_str):
-                await update.message.reply_text(
-                    f"✅ Hora de notificación cambiada a {time_str}",
-                    reply_markup=InlineKeyboardMarkup([[
-                        InlineKeyboardButton("🔙 Volver a configuración", callback_data=f"config_back_{user_id}")
-                    ]])
-                )
-            else:
-                await update.message.reply_text("❌ Error al cambiar la hora.")
-        except ValueError:
+        if not time_str:
             await update.message.reply_text("❌ Formato inválido. Usa HH:MM (ejemplo: 09:00)")
+        elif user_services.set_notification_time(user_id, time_str):
+            await update.message.reply_text(
+                f"✅ Hora de notificación cambiada a {time_str}, en la hora de tu país",
+                reply_markup=InlineKeyboardMarkup([[
+                    InlineKeyboardButton("🔙 Volver a configuración", callback_data=f"config_back_{user_id}")
+                ]])
+            )
+        else:
+            await update.message.reply_text("❌ Error al cambiar la hora.")
 
         del context.user_data['waiting_for_time']
         return
@@ -2578,7 +2574,7 @@ async def show_notifications_menu(query, user: Dict):
     message = (
         f"🔔 *Gestión de Notificaciones*\n\n"
         f"Estado actual: {status}\n"
-        f"Hora actual: {user['notification_time']}\n\n"
+        f"Hora actual: {user['notification_time']} ({_hora_de(user)})\n\n"
         f"Selecciona una opción:"
     )
 
@@ -3648,7 +3644,7 @@ async def show_config_menu(update, user: Dict, edit_message: bool = False):
     # Notificaciones
     notification_status = "✅ Activadas" if user['notification_enabled'] else "❌ Desactivadas"
     config_lines.append(f"🔔 *Notificaciones:* {notification_status}")
-    config_lines.append(f"⏰ *Hora:* {user['notification_time']}")
+    config_lines.append(f"⏰ *Hora:* {user['notification_time']} ({_hora_de(user)})")
     config_lines.append("")
 
     # Países configurados
@@ -3940,7 +3936,7 @@ async def commands(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "/notify — Ver configuración actual\n"
         "/notify toggle — Activar/desactivar\n"
         "/notify HH:MM — Cambiar hora (ej: `/notify 09:00`)\n"
-        "/notify day N — Cambiar día (0=lun … 6=dom)\n\n"
+        "/notify day N — Cambiar día (1=lun … 7=dom)\n\n"
 
         "📅 *Calendario:*\n"
         "/cal — Generar ICS o enviar eventos a Radicale\n"
@@ -4712,6 +4708,11 @@ async def _send_country_picker(update_or_message, text: str = None):
     target = update_or_message if hasattr(update_or_message, 'reply_text') else update_or_message.message
     await target.reply_text(msg, parse_mode='Markdown', reply_markup=_country_picker_keyboard())
 
+def _hora_de(user: Dict) -> str:
+    """«hora de ES», o la de España si aún no ha elegido país."""
+    return f"hora de {user.get('country_filter') or 'España'}"
+
+
 async def notify_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Comando /notify para configurar notificaciones semanales"""
     chat_id = update.effective_chat.id
@@ -4729,7 +4730,7 @@ async def notify_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
             f"🔔 *Configuración de notificaciones:*\n\n"
             f"Estado: {status}\n"
             f"Día: {day_name} (día {day_idx + 1})\n"
-            f"Hora: {user.get('notification_time', '09:00')}\n\n"
+            f"Hora: {user.get('notification_time', '09:00')} ({_hora_de(user)})\n\n"
             f"*Comandos:*\n"
             f"`/notify toggle` — Activar/desactivar\n"
             f"`/notify HH:MM` — Cambiar hora (ej: `/notify 09:00`)\n"
@@ -4778,15 +4779,14 @@ async def notify_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     else:
         # Intentar interpretar como HH:MM
         time_str = context.args[0]
-        try:
-            datetime.strptime(time_str, '%H:%M')
-        except ValueError:
+        time_str = horario.parse_hora(time_str)
+        if not time_str:
             await update.message.reply_text("❌ Formato de hora inválido. Usa HH:MM (ej: 09:00)")
             return
 
         if user_services.set_notification_time(user['id'], time_str):
             await update.message.reply_text(
-                f"✅ Hora de notificación establecida a las *{time_str}*\n"
+                f"✅ Hora de notificación establecida a las *{time_str}* ({_hora_de(user)})\n"
                 f"🔔 Notificaciones: {'activadas' if user['notification_enabled'] else 'desactivadas'}",
                 parse_mode='Markdown'
             )
@@ -4977,7 +4977,7 @@ async def setup_notify_day_callback(update: Update, context: ContextTypes.DEFAUL
 
     await query.edit_message_text(
         f"✅ Día: <b>{_NOTIFY_DAYS[day].capitalize()}</b>\n\n"
-        "🕐 <b>¿A qué hora?</b>\n"
+        "🕐 <b>¿A qué hora?</b> (la de tu país)\n"
         "Escribe la hora en formato 24h, por ejemplo <code>09:00</code> o <code>20:30</code>",
         parse_mode='HTML',
     )

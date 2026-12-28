@@ -5,6 +5,8 @@ Módulo de servicios de usuario para el sistema de seguimiento de artistas.
 
 import os
 import logging
+
+import horario
 from typing import Dict, Set
 
 logger = logging.getLogger(__name__)
@@ -109,6 +111,9 @@ class UserServices:
         self.db = database
 
     def set_notification_time(self, user_id: int, notification_time: str) -> bool:
+        notification_time = horario.parse_hora(notification_time)
+        if not notification_time:
+            return False
         conn = self.db.get_connection()
         cursor = conn.cursor()
         try:

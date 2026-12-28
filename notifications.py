@@ -20,11 +20,12 @@ import os
 import asyncio
 import logging
 import time
-from datetime import datetime, timedelta, date
+from datetime import datetime, timedelta, date, timezone
 from typing import List, Dict, Optional, Set, Tuple
 
 import requests
 
+import horario
 from apis import songkick
 from apis.agenda import merge_concerts
 from concert_search import source_label
@@ -50,9 +51,6 @@ class WeeklyNotificationService:
         self.muspy_service = None
         self.gcal_service = None
 
-        # Rastrea última semana procesada por usuario
-        self._last_notified_week: Dict[int, str] = {}
-        self._last_searched_week: Dict[int, str] = {}
         # Evita doble notificación de release-day en el mismo minuto
         self._release_day_notified_today: Set[Tuple[int, int]] = set()  # {(user_id, release_id)}
 
@@ -108,23 +106,20 @@ class WeeklyNotificationService:
         conn.row_factory = sqlite3.Row
         return conn
 
-    def get_users_for_time(self, day: int, time_str: str) -> List[Dict]:
-        """Usuarios con notificaciones habilitadas para este día y hora."""
+    def get_active_users(self) -> List[Dict]:
+        """Usuarios con notificaciones habilitadas."""
         conn = self._get_db()
         try:
-            cur = conn.cursor()
-            cur.execute("""
-                SELECT * FROM users
-                WHERE notification_enabled = 1
-                  AND notification_day = ?
-                  AND notification_time = ?
-            """, (day, time_str))
-            return [dict(row) for row in cur.fetchall()]
+            return [dict(row) for row in conn.execute("SELECT * FROM users WHERE notification_enabled = 1")]
         except Exception as e:
             logger.error(f"Error obteniendo usuarios para notificación: {e}")
             return []
         finally:
             conn.close()
+
+    def user_timezone(self, user: Dict):
+        """Zona horaria del país elegido."""
+        return horario.zona(user.get('country_filter') or min(self.get_user_countries(user), default=None))
 
     def get_followed_artists(self, user_id: int) -> List[Dict]:
         """Artistas seguidos por el usuario."""
@@ -680,16 +675,13 @@ class WeeklyNotificationService:
 
     # ─── Notificación de día de lanzamiento ────────────────────────────────────
 
-    async def _check_release_day_notifications(self, current_time: str):
-        """
-        Envía una notificación a cada usuario cuyo lanzamiento sale HOY,
-        cuando la hora actual coincide con su hora de notificación configurada.
-        """
+    async def _check_release_day_notifications(self, user: Dict, today: str):
+        """Avisa al usuario de los discos que salen hoy (today: fecha en su país)."""
         from database import ArtistTrackerDatabase
         db = ArtistTrackerDatabase(self.db_path)
 
         try:
-            today_releases = db.get_users_with_release_today(current_time)
+            today_releases = db.get_user_releases_today(user['id'], today)
         except Exception as e:
             logger.error(f"Error obteniendo releases de hoy: {e}")
             return
@@ -735,17 +727,13 @@ class WeeklyNotificationService:
         - Comprueba si toca la BÚSQUEDA (hora_notificación - 2h) → fase 1
         - Comprueba si toca la NOTIFICACIÓN → fase 2
         Solo actúa con usuarios que tienen notificaciones habilitadas.
-        No repite ninguna fase más de una vez por semana por usuario.
         """
         logger.info("🚀 Servicio de notificaciones semanales iniciado")
         _last_cleanup_date = ''
+        until = datetime.now(timezone.utc)
 
         while True:
-            now = datetime.now()
-            current_day = now.weekday()   # 0=lunes … 6=domingo
-            current_time = now.strftime('%H:%M')
-            current_week = now.strftime('%Y-W%W')
-            today_str = now.strftime('%Y-%m-%d')
+            today_str = datetime.now().strftime('%Y-%m-%d')
 
             # ── Limpieza diaria y reseteo de notificaciones de día-de-lanzamiento ──
             if today_str != _last_cleanup_date:
@@ -763,52 +751,29 @@ class WeeklyNotificationService:
                     logger.warning(f"Error en limpieza diaria: {e}")
                 _last_cleanup_date = today_str
 
-            # ── Fase 1: búsqueda 2 horas antes ──────────────────────────────
-            search_users = self._users_for_search_phase(current_day, current_time)
-            for user in search_users:
-                uid = user['id']
-                if self._last_searched_week.get(uid) == current_week:
-                    continue
-                try:
-                    await self.search_for_user(user)
-                    self._last_searched_week[uid] = current_week
-                except Exception as e:
-                    logger.error(f"Error en búsqueda para usuario {uid}: {e}")
+            # Cada usuario, a la hora de su país. Se mira el intervalo desde la vuelta anterior:
+            # una búsqueda larga retrasa los avisos de los demás, pero no los pierde.
+            since, until = until, datetime.now(timezone.utc)
+            due = [(user, self.user_timezone(user)) for user in self.get_active_users()]
 
-            # ── Fase 2: notificación semanal ─────────────────────────────────
-            notify_users = self.get_users_for_time(current_day, current_time)
-            for user in notify_users:
-                uid = user['id']
-                if self._last_notified_week.get(uid) == current_week:
-                    continue
-                try:
-                    await self.process_user(user)
-                    self._last_notified_week[uid] = current_week
-                except Exception as e:
-                    logger.error(f"Error procesando usuario {uid}: {e}")
+            async def phase(name, action, **when):
+                for user, tz in due:
+                    day = when.get('day', True) and (user.get('notification_day') or 0)
+                    if not horario.toca(since, until, tz, user.get('notification_time'),
+                                        None if day is False else day, when.get('before', timedelta(0))):
+                        continue
+                    try:
+                        await action(user, tz)
+                    except Exception as e:
+                        logger.error(f"Error en {name} para usuario {user['id']}: {e}")
 
-            # ── Fase 3: notificación de día de lanzamiento (diaria) ──────────
-            await self._check_release_day_notifications(current_time)
+            # Fase 1: búsqueda, 2 horas antes. Fase 2: resumen semanal. Fase 3: discos de hoy (diaria)
+            await phase('búsqueda', lambda u, tz: self.search_for_user(u), before=timedelta(hours=2))
+            await phase('resumen', lambda u, tz: self.process_user(u))
+            await phase('discos de hoy', lambda u, tz: self._check_release_day_notifications(
+                u, until.astimezone(tz).date().isoformat()), day=False)
 
             await asyncio.sleep(60 - datetime.now().second)
-
-    def _users_for_search_phase(self, current_day: int, current_time: str) -> List[Dict]:
-        """
-        Devuelve los usuarios cuya hora de notificación menos 2 horas coincide
-        con current_day y current_time.
-        """
-        try:
-            search_dt = datetime.strptime(current_time, '%H:%M') + timedelta(hours=2)
-            # Si pasar las 24h, el día de búsqueda es el anterior al de notificación
-            notif_day = current_day
-            notif_time = search_dt.strftime('%H:%M')
-            # Si la suma supera el día, ajustar
-            if search_dt.day != datetime.strptime(current_time, '%H:%M').day:
-                notif_day = (current_day + 1) % 7
-        except Exception:
-            return []
-
-        return self.get_users_for_time(notif_day, notif_time)
 
 
 # ─── Utilidades ──────────────────────────────────────────────────────────────

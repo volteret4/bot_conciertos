@@ -5,7 +5,7 @@ import sqlite3
 import sys
 import tempfile
 import unittest
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -13,6 +13,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+import horario
 from apis import agenda, listenbrainz, mb_artist_info, mb_pendientes, songkick
 from apis.muspy_service import MuspyService
 from database import ArtistTrackerDatabase
@@ -265,6 +266,60 @@ class ListenBrainzTest(DbTest):
         with mock.patch.object(listenbrainz.requests, 'get', side_effect=requests.ConnectionError):
             self.assertIn('no responde', service.get_top_artists('x')[1])
             self.assertRaises(requests.RequestException, service.get_user_info, 'x')
+
+
+
+class HorarioTest(unittest.TestCase):
+    def test_zones(self):
+        self.assertEqual([str(horario.zona(c)) for c in ('ES', None, 'uk', 'MX', 'AU', '??')],
+                         ['Europe/Madrid', 'Europe/Madrid', 'Europe/London', 'America/Mexico_City',
+                          'Australia/Sydney', 'Europe/Madrid'])
+
+    def due(self, start, minutes, country='ES', **kw):
+        since = datetime.fromisoformat(start).replace(tzinfo=timezone.utc)
+        return horario.toca(since, since + timedelta(minutes=minutes), horario.zona(country), '09:00', **kw)
+
+    def test_local_time_winter_and_summer(self):
+        self.assertTrue(self.due('2027-01-04T07:59', 1, dia=0))
+        self.assertFalse(self.due('2027-01-04T08:59', 1, dia=0))
+        self.assertTrue(self.due('2027-07-05T06:59', 1, dia=0))
+        self.assertTrue(self.due('2027-01-04T14:59', 1, 'MX', dia=0))
+        self.assertFalse(self.due('2027-01-05T07:59', 1, dia=0))   # martes
+
+    def test_late_loop_and_no_repeat(self):
+        self.assertTrue(self.due('2027-01-04T07:30', 60, dia=0))
+        self.assertFalse(self.due('2027-01-04T08:00', 60, dia=0))
+
+    def test_search_before_crosses_midnight(self):
+        # Lunes 09:00 en Sídney; 2 h antes son las 07:00 del lunes allí y el domingo en UTC
+        self.assertTrue(self.due('2027-01-03T19:59', 1, 'AU', dia=0, antes=timedelta(hours=2)))
+
+    def test_parse(self):
+        self.assertEqual([horario.parse_hora(t) for t in ('9:00', '21:30', '25:00', 'x')], ['09:00', '21:30', None, None])
+
+
+class LoopTest(DbTest):
+    def test_run_calls_each_phase_for_due_user(self):
+        for chat, country in ((10, 'ES'), (20, 'MX')):
+            self.db.add_user(f'u{chat}', chat)
+        con = sqlite3.connect(self.path)
+        con.execute("UPDATE users SET country_filter='ES', notification_day=0 WHERE chat_id=10")
+        con.execute("UPDATE users SET country_filter='MX', notification_day=0 WHERE chat_id=20")
+        con.commit()
+        service = WeeklyNotificationService(db_path=self.path, telegram_token='t')
+        service.process_user = mock.AsyncMock()
+        service.search_for_user = mock.AsyncMock()
+        times = iter([datetime(2027, 1, 4, 7, 59, tzinfo=timezone.utc), datetime(2027, 1, 4, 8, 0, 5, tzinfo=timezone.utc)])
+
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return next(times) if tz else datetime(2027, 1, 4, 8, 0, 5)
+        with mock.patch('notifications.datetime', Clock), \
+             mock.patch('notifications.asyncio.sleep', side_effect=asyncio.CancelledError):
+            self.assertRaises(asyncio.CancelledError, asyncio.run, service.run())
+        self.assertEqual([c.args[0]['chat_id'] for c in service.process_user.call_args_list], [10])
+        service.search_for_user.assert_not_called()
 
 
 if __name__ == '__main__':

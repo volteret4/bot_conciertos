@@ -49,7 +49,7 @@ Two independent processes:
 /muspy            → connect Muspy account → import/export artists
 /country          → configure countries for concert filtering
 /notify HH:MM     → set weekly notification time
-/notify day N     → set notification day (0=Mon … 6=Sun)
+/notify day N     → set notification day (1=Mon … 7=Sun; en la BD, 0-6)
 /radicale         → configure Radicale CalDAV server (URL, user, pass, calendar)
 /cal              → download ICS or push to Radicale
 ```
@@ -57,12 +57,13 @@ Two independent processes:
 ### Weekly Notification Logic (`notifications.py`)
 
 - Runs as a loop sleeping ~60s between iterations.
-- On match of `(weekday, HH:MM)` for a user → `process_user()`:
+- La hora es la local del país del usuario (`horario.py`; sin país, España). Se comprueba el intervalo
+  desde la vuelta anterior, no el minuto exacto, para no perder avisos si una búsqueda se alarga.
+- When a user is due → `process_user()`:
   1. Fetch followed artists from DB.
   2. Search Ticketmaster per artist × per configured country.
   3. Fetch Muspy releases for next 90 days (if Muspy configured).
   4. Send one Markdown summary message.
-  5. Record `_last_notified_week[user_id]` to skip the rest of the week.
 
 ### Motores de conciertos (`apis/agenda.py`)
 
