@@ -16,6 +16,9 @@ logger = logging.getLogger(__name__)
 class MuspyService:
     """Servicio para interactuar con la API de Muspy"""
 
+    PAGE_SIZE = 100
+    MAX_PAGES = 20
+
     def __init__(self):
         self.base_url = "https://muspy.com/api/1"
         self.session = requests.Session()
@@ -104,13 +107,24 @@ class MuspyService:
         try:
             url = f"{self.base_url}/releases/{userid}"
             auth = (email, password)
+            today = date.today().isoformat()
+            releases: List[Dict] = []
 
-            response = self.session.get(url, auth=auth, timeout=30)
+            # Muspy da 40 por defecto (100 como mucho) de más nuevo a más viejo: hay que
+            # pasar páginas hasta llegar a los ya publicados o faltarían los más próximos
+            for page in range(self.MAX_PAGES):
+                response = self.session.get(url, auth=auth, timeout=30,
+                                            params={'limit': self.PAGE_SIZE, 'offset': page * self.PAGE_SIZE})
+                if response.status_code != 200:
+                    break
+                rows = response.json()
+                releases.extend(rows)
+                if len(rows) < self.PAGE_SIZE or (rows[-1].get('date') or '') < today:
+                    break
 
             if response.status_code == 200:
-                releases = response.json()
-                # Ordenar por fecha
-                releases.sort(key=lambda x: x.get('date', '9999-99-99'))
+                releases = list({r.get('mbid') or id(r): r for r in releases}.values())
+                releases.sort(key=lambda x: x.get('date') or '9999-99-99')
                 return releases, f"Se obtuvieron {len(releases)} lanzamientos"
             elif response.status_code == 401:
                 return [], "Credenciales incorrectas"

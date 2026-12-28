@@ -1,0 +1,137 @@
+"""python -m unittest discover tests   (sin red)"""
+import json
+import sqlite3
+import sys
+import tempfile
+import unittest
+from datetime import date, timedelta
+from pathlib import Path
+from unittest import mock
+
+import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from apis import agenda, mb_artist_info, mb_pendientes
+from apis.muspy_service import MuspyService
+from database import ArtistTrackerDatabase
+
+MBID = 'a74b1b7f-71a5-4011-9441-d0b5e4122711'
+
+
+def reply(data, status=200):
+    r = mock.Mock(status_code=status, text=data if isinstance(data, str) else '', json=lambda: data)
+    if status >= 400:
+        r.raise_for_status.side_effect = requests.HTTPError(response=r)
+    return r
+
+
+class DbTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.path = str(Path(tmp.name) / 'a.db')
+        self.db = ArtistTrackerDatabase(self.path)
+        self.db.init_muspy_tables()
+        for p in (mock.patch.object(mb_pendientes, 'encolar'), mock.patch.object(mb_artist_info, 'mb_cache', None)):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def test_add_user_keeps_existing_data(self):
+        self.db.add_user('ana', 10)
+        user = self.db.get_user_by_chat_id(10)
+        self.db.save_muspy_credentials(user['id'], 'e', 'p', 'u')
+        self.db.add_user('ana', 10)      # se repite el registro
+        self.db.add_user('ana', -99)     # misma persona escribiendo desde un grupo
+        again = self.db.get_user_by_chat_id(10)
+        self.assertEqual((again['id'], again['muspy_userid'], again['username']), (user['id'], 'u', 'ana'))
+        self.assertEqual(self.db.get_user_by_chat_id(-99)['username'], 'ana_-99')
+
+    def test_local_index_avoids_musicbrainz(self):
+        with mock.patch.object(mb_artist_info.requests, 'get',
+                               return_value=reply({'mbid': MBID, 'name': 'Radiohead', 'ambiguous': False})) as get:
+            found, = self.db.search_artist_candidates('radiohead')
+        self.assertEqual(found['mbid'], MBID)
+        self.assertEqual(get.call_count, 1)
+        self.assertIn('/local/artist', get.call_args.args[0])
+
+    def test_single_musicbrainz_search(self):
+        artists = {'artists': [{'id': MBID, 'name': 'Radiohead', 'score': 100, 'life-span': {'begin': '1991'}}]}
+        with mock.patch.object(mb_artist_info.requests, 'get',
+                               side_effect=[reply({}, 404), reply(artists)]) as get:
+            found, = self.db.search_artist_candidates('Radiohead')
+        self.assertEqual((found['mbid'], found['formed_year'], get.call_count), (MBID, '1991', 2))
+
+    def test_not_found_is_not_the_same_as_down(self):
+        with mock.patch.object(mb_artist_info.requests, 'get', side_effect=[reply({}, 404), reply({'artists': []})]):
+            self.assertEqual(self.db.search_artist_candidates('zzz'), [])
+
+    def test_musicbrainz_down_adds_by_name_and_completes_later(self):
+        with mock.patch.object(mb_artist_info.requests, 'get', side_effect=requests.ConnectionError):
+            candidate, = self.db.search_artist_candidates('Radiohead')
+        artist = self.db.create_artist_from_candidate(candidate)
+        self.assertEqual(self.db.create_artist_from_candidate(dict(candidate, name='radiohead')), artist)
+        mb_pendientes.encolar.assert_called_once_with(self.path, artist)
+        with mock.patch.object(mb_artist_info, 'mbid_local', return_value={'mbid': MBID, 'ambiguous': False}), \
+             mock.patch.object(mb_artist_info, 'get_artist_from_musicbrainz',
+                               return_value={'country': 'GB', 'life-span': {'begin': '1991-01'}}):
+            mb_pendientes.completar(self.path, artist)
+        row = sqlite3.connect(self.path).execute('SELECT mbid, country, formed_year FROM artists').fetchall()
+        self.assertEqual(row, [(MBID, 'GB', 1991)])
+
+    def test_late_mbid_merges_with_existing_artist(self):
+        self.db.add_user('ana', 10)
+        user = self.db.get_user_by_chat_id(10)['id']
+        good = self.db.create_artist_from_candidate({'mbid': MBID, 'name': 'Radiohead'})
+        dup = self.db.create_artist_from_candidate({'mbid': None, 'name': 'Radio Head'})
+        self.db.add_followed_artist(user, dup)
+        self.assertEqual(mb_pendientes._asignar_mbid(self.path, dup, MBID), good)
+        con = sqlite3.connect(self.path)
+        self.assertEqual(con.execute('SELECT user_id, artist_id FROM user_followed_artists').fetchall(), [(user, good)])
+        self.assertEqual(con.execute('SELECT COUNT(*) FROM artists').fetchone()[0], 1)
+
+
+class MuspyTest(unittest.TestCase):
+    def pages(self, days):
+        rows = [{'mbid': str(i), 'date': str(date.today() + timedelta(days=d))} for i, d in enumerate(days)]
+        service = MuspyService()
+
+        def get(url, auth, timeout, params):
+            return reply(rows[params['offset']:params['offset'] + params['limit']])
+        service.session = mock.Mock(get=mock.Mock(side_effect=get))
+        return service
+
+    def test_pages_until_today(self):
+        service = self.pages(range(250, -250, -1))
+        releases, _ = service.get_user_releases('e', 'p', 'u')
+        self.assertEqual(service.session.get.call_count, 3)
+        self.assertIn(str(date.today()), [r['date'] for r in releases])
+        self.assertEqual(releases, sorted(releases, key=lambda r: r['date']))
+
+    def test_bad_credentials(self):
+        service = MuspyService()
+        service.session = mock.Mock(get=mock.Mock(return_value=reply({}, 401)))
+        self.assertEqual(service.get_user_releases('e', 'p', 'u'), ([], 'Credenciales incorrectas'))
+
+
+class ConciertosClubTest(unittest.TestCase):
+    ROW = {'id': 1, 'url': '/madrid/conciertos/1-x', 'artista': 'Repion + Puño Dragón', 'evento': None,
+           'fecha_dia': '2099-01-02', 'hora': '21:00', 'local': {'nombre': 'El Sol', 'ciudad': 'Madrid'}}
+
+    def test_parse(self):
+        html = '<script>window.CONCIERTOS_DATA = ' + json.dumps([self.ROW]) + '; otra()</script>'
+        with mock.patch.object(agenda.requests, 'get', return_value=reply(html)) as get:
+            concert, = agenda.ConciertosClubAgenda().fetch('ES')
+            self.assertEqual(agenda.ConciertosClubAgenda().fetch('FR'), [])
+        self.assertEqual(get.call_count, 1)
+        self.assertIn('Puño Dragón', concert['performers'])
+        self.assertEqual((concert['venue'], concert['city'], concert['url']),
+                         ('El Sol', 'Madrid', 'https://conciertos.club/madrid/conciertos/1-x'))
+
+    def test_page_changed(self):
+        with mock.patch.object(agenda.requests, 'get', return_value=reply('<html></html>')):
+            self.assertRaises(RuntimeError, agenda.ConciertosClubAgenda().fetch, 'ES')
+
+
+if __name__ == '__main__':
+    unittest.main()

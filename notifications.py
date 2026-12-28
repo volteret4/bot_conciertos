@@ -262,6 +262,7 @@ class WeeklyNotificationService:
         user: Dict,
         concerts_by_artist: Dict[str, List[Dict]],
         releases: List[Dict],
+        muspy_note: str = "Sin lanzamientos próximos en Muspy.",
     ) -> str:
         """Genera el mensaje resumen semanal."""
         today = date.today()
@@ -320,7 +321,7 @@ class WeeklyNotificationService:
                     f"  • {formatted_date}: *{_esc(artist_name)}* — {_esc(title)}{_esc(type_str)}"
                 )
         else:
-            lines.append("\n💿 *Lanzamientos:* Sin lanzamientos próximos en Muspy.")
+            lines.append(f"\n💿 *Lanzamientos:* {_esc(muspy_note)}")
 
         lines.append(
             f"\n_Próxima actualización: el {day_name} que viene a las {notification_time}_"
@@ -443,11 +444,16 @@ class WeeklyNotificationService:
 
         # Discos de Muspy: obtener TODOS los futuros, guardar en BD y filtrar a 90 días para el resumen
         releases: List[Dict] = []
+        muspy_note = "Sin lanzamientos próximos en Muspy."
         muspy_creds = self.get_muspy_credentials(user_id)
         if muspy_creds and self.muspy_service:
             email, password, userid = muspy_creds
             try:
-                future_releases, _ = self.muspy_service.get_user_releases(email, password, userid)
+                future_releases, status = await asyncio.to_thread(
+                    self.muspy_service.get_user_releases, email, password, userid)
+                if not future_releases:
+                    logger.warning(f"Muspy, usuario {user_id}: {status}")
+                    muspy_note = f"Muspy no ha dado lanzamientos ({status})."
                 today = date.today()
                 cutoff = today + timedelta(days=90)
 
@@ -465,12 +471,15 @@ class WeeklyNotificationService:
                 releases.sort(key=lambda r: r.get('date', ''))
             except Exception as e:
                 logger.error(f"Error obteniendo lanzamientos Muspy para usuario {user_id}: {e}")
+                muspy_note = "Error consultando Muspy."
+        elif not muspy_creds:
+            muspy_note = "Muspy no está conectado. Usa /muspy para recibir los discos nuevos."
 
         if not concerts_by_artist and not releases:
             logger.info(f"Sin novedades para usuario {user_id}, no se envía mensaje")
             return
 
-        message = self.format_weekly_summary(user, concerts_by_artist, releases)
+        message = self.format_weekly_summary(user, concerts_by_artist, releases, muspy_note)
 
         if len(message) > 4000:
             for chunk in _split_message(message):
@@ -736,6 +745,8 @@ class WeeklyNotificationService:
                     from database import ArtistTrackerDatabase
                     _db = ArtistTrackerDatabase(self.db_path)
                     _db.cleanup_expired_releases()
+                    from apis import mb_pendientes
+                    mb_pendientes.encolar_sin_mbid(self.db_path)
                     removed = _db.deduplicate_concerts()
                     if removed:
                         logger.info(f"Limpieza diaria: {removed} conciertos duplicados eliminados")

@@ -363,7 +363,7 @@ async def handle_lastfm_do_sync(query, user: Dict, period: str, database, servic
 
                 # Estrategia 2: Si no hay MBID o falló, usar búsqueda tradicional
                 if not artist_id:
-                    candidates = database.search_artist_candidates(artist_name)
+                    candidates = await asyncio.to_thread(database.search_artist_candidates, artist_name)
 
                     if not candidates:
                         skipped_count += 1
@@ -696,7 +696,7 @@ async def handle_spotify_add_artists(query, user: Dict, database):
 
             try:
                 # Buscar candidatos en MusicBrainz
-                candidates = database.search_artist_candidates(artist_name)
+                candidates = await asyncio.to_thread(database.search_artist_candidates, artist_name)
 
                 if not candidates:
                     skipped_count += 1
@@ -1883,7 +1883,7 @@ async def handle_spotify_playlist_follow_all(query, user: Dict, playlist_id: str
 
             try:
                 # Buscar candidatos en MusicBrainz
-                candidates = database.search_artist_candidates(artist_name)
+                candidates = await asyncio.to_thread(database.search_artist_candidates, artist_name)
 
                 if not candidates:
                     skipped_count += 1

@@ -8,6 +8,7 @@ de un país (unas pocas peticiones, en caché) y los artistas se buscan en local
 Motores:
   - Ticketmaster: todos los eventos de música del país.
   - Resident Advisor (ra.co): electrónica, clubes y festivales con su cartel.
+  - Conciertos.Club: salas de toda España, también las pequeñas (solo ES, ~3 meses).
 """
 
 import json
@@ -217,6 +218,44 @@ class ResidentAdvisorAgenda:
         }
 
 
+class ConciertosClubAgenda:
+    """Agenda de España de conciertos.club: su portada la trae entera en JSON (una petición)."""
+
+    name = 'conciertosclub'
+    URL = 'https://conciertos.club'
+    HEADERS = {'User-Agent': ResidentAdvisorAgenda.HEADERS['User-Agent']}
+    MARKER = 'window.CONCIERTOS_DATA ='
+
+    def fetch(self, country_code: str) -> List[Dict]:
+        if country_code.upper() != 'ES':
+            return []
+        response = requests.get(self.URL + '/', headers=self.HEADERS, timeout=60)
+        response.raise_for_status()
+        response.encoding = 'utf-8'
+        _, found, data = response.text.partition(self.MARKER)
+        if not found:
+            raise RuntimeError('la portada ya no trae CONCIERTOS_DATA')
+        rows, _ = json.JSONDecoder().raw_decode(data.lstrip())
+        return [self._convert(row) for row in rows if row.get('artista')]
+
+    def _convert(self, row: Dict) -> Dict:
+        title = row['artista']
+        venue = row.get('local') or {}
+        return {
+            'name': row.get('evento') or title,
+            'venue': venue.get('nombre') or '',
+            'city': venue.get('ciudad') or venue.get('provincia') or '',
+            'country': 'Spain',
+            'country_code': 'ES',
+            'date': row.get('fecha_dia') or '',
+            'time': row.get('hora') or '',
+            'url': self.URL + (row.get('url') or ''),
+            'source': 'Conciertos.Club',
+            'id': f"cc-{row.get('id')}",
+            'performers': [p for p in [title] + _TITLE_SEPARATORS.split(title) if p],
+        }
+
+
 class AgendaService:
     """Busca artistas en las agendas por país, con caché en disco."""
 
@@ -302,12 +341,14 @@ class AgendaService:
 
 
 def build_agenda(ticketmaster, cache_dir) -> Optional[AgendaService]:
-    """Agenda con los motores disponibles. AGENDA_MOTORES elige cuáles (ticketmaster,ra)."""
+    """Agenda con los motores disponibles. AGENDA_MOTORES elige cuáles (ticketmaster,ra,conciertosclub)."""
     wanted = {m.strip().lower()
-              for m in os.environ.get('AGENDA_MOTORES', 'ticketmaster,ra').split(',')}
+              for m in os.environ.get('AGENDA_MOTORES', 'ticketmaster,ra,conciertosclub').split(',')}
     engines = []
     if 'ticketmaster' in wanted and ticketmaster:
         engines.append(TicketmasterAgenda(ticketmaster))
     if 'ra' in wanted:
         engines.append(ResidentAdvisorAgenda())
+    if 'conciertosclub' in wanted:
+        engines.append(ConciertosClubAgenda())
     return AgendaService(engines, cache_dir) if engines else None

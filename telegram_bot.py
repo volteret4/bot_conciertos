@@ -62,6 +62,7 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     level=logging.INFO
 )
+logging.getLogger("httpx").setLevel(logging.WARNING)  # escribe la URL con el token del bot
 logger = logging.getLogger(__name__)
 
 # Variables globales
@@ -1819,7 +1820,7 @@ async def playlist_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
             try:
                 # Buscar candidatos en MusicBrainz
-                candidates = db.search_artist_candidates(artist_name)
+                candidates = await asyncio.to_thread(db.search_artist_candidates, artist_name)
 
                 if not candidates:
                     skipped_count += 1
@@ -3964,7 +3965,7 @@ async def addartist_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     )
 
     # Buscar candidatos
-    candidates = db.search_artist_candidates(artist_name)
+    candidates = await asyncio.to_thread(db.search_artist_candidates, artist_name)
 
     if not candidates:
         await status_message.edit_text(
@@ -4095,7 +4096,7 @@ async def cargar_txt_command(update: Update, context: ContextTypes.DEFAULT_TYPE)
                 pass
 
         try:
-            candidates = db.search_artist_candidates(artist_name)
+            candidates = await asyncio.to_thread(db.search_artist_candidates, artist_name)
         except Exception as e:
             logger.error(f"Error buscando '{artist_name}': {e}")
             errors.append(artist_name)

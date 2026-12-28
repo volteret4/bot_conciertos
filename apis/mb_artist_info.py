@@ -435,6 +435,58 @@ def get_artist_from_musicbrainz(mbid: str) -> Optional[Dict]:
         logger.error(f"Error al consultar MusicBrainz para artista con MBID {mbid}: {e}")
         return None
 
+MB_WS = os.environ.get("MB_BASE_URL", "http://127.0.0.1:8800/ws/2").rstrip("/")  # mb_proxy
+MB_ESPERA = float(os.environ.get("MB_ESPERA", "20"))  # s que se hace esperar a un usuario
+MB_HEADERS = {"User-Agent": "bot_conciertos/1.0"}     # el proxy lo usa para su /status
+
+
+class MusicBrainzNoDisponible(Exception):
+    """MusicBrainz (o mb_proxy) no ha contestado a tiempo. No significa «no existe»."""
+
+
+def mbid_local(artist_name: str, solo_local: bool = True, timeout: float = 5) -> Optional[Dict]:
+    """
+    Artista según mb_proxy (/local/artist): {'mbid', 'name', 'ambiguous'} o None.
+    Con solo_local no se llama a MusicBrainz; sin él, puede esperar turno en la cola.
+    """
+    params = {"name": artist_name}
+    if solo_local:
+        params["local_only"] = 1
+    try:
+        r = requests.get(f"{MB_WS.removesuffix('/ws/2')}/local/artist", params=params, timeout=timeout,
+                         headers={**MB_HEADERS, "X-Priority": "baja"})
+        if r.status_code != 200:
+            return None
+        data = r.json()
+    except (requests.RequestException, ValueError) as e:
+        logger.warning(f"Índice local de mb_proxy no disponible: {type(e).__name__}")
+        return None
+    if not data.get("mbid"):
+        return None
+    return {"mbid": data["mbid"], "name": data.get("name") or artist_name,
+            "ambiguous": bool(data.get("ambiguous"))}
+
+
+def buscar_artistas(artist_name: str) -> List[Dict]:
+    """Búsqueda en MusicBrainz con espera limitada. Lanza MusicBrainzNoDisponible si no contesta."""
+    key = {"type": "artist-search", "query": artist_name}
+    cached = mb_cache.get(key) if mb_cache else None
+    if cached:
+        return cached
+    escaped = artist_name.replace("\\", "\\\\").replace('"', '\\"')
+    try:
+        r = requests.get(f"{MB_WS}/artist", timeout=MB_ESPERA, headers=MB_HEADERS,
+                         params={"query": f'artist:"{escaped}"', "limit": 15, "fmt": "json"})
+        r.raise_for_status()
+        artists = r.json().get("artists", [])
+    except (requests.RequestException, ValueError) as e:
+        status = getattr(getattr(e, "response", None), "status_code", None)
+        raise MusicBrainzNoDisponible(f"HTTP {status}" if status else type(e).__name__) from e
+    if mb_cache and artists:
+        mb_cache.put(key, artists)
+    return artists
+
+
 def search_artist_in_musicbrainz(artist_name: str) -> List[Dict]:
     """
     Busca un artista en MusicBrainz por nombre

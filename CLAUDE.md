@@ -72,7 +72,10 @@ más artistas no cuesta más peticiones.
 
 - Motor nuevo: clase con `name` y `fetch(country_code)` que devuelva conciertos
   con `performers` (lista de nombres), y añadirla en `build_agenda()`.
-- `AGENDA_MOTORES=ticketmaster,ra` (por defecto, los dos) elige los motores.
+- `AGENDA_MOTORES=ticketmaster,ra,conciertosclub` (por defecto, los tres) elige los motores.
+- Conciertos.Club (solo ES): la portada trae en `window.CONCIERTOS_DATA` los próximos
+  ~3 meses de toda España, salas pequeñas incluidas. Una petición al día. Su aviso legal
+  solo admite uso personal no comercial. No cubre Sevilla (la lleva otra web).
 - Los nombres se comparan con `normalize_name()` (sin acentos ni puntuación).
 - RA usa el GraphQL de su web, sin documentar: puede cambiar. Si una descarga
   falla se usa la última agenda (hasta 7 días) y se reintenta pasada 1 h.
@@ -82,9 +85,27 @@ más artistas no cuesta más peticiones.
   más de 60 peticiones (US) se renuncia a la agenda y queda la búsqueda por artista.
 - Descartados (dic. 2026): Bandsintown (403, solo da acceso a artistas),
   Songkick y Last.fm (bloquean bots), Wegow (sus páginas no traen los
-  conciertos), agenda de datos abiertos de Madrid (sin coincidencias).
+  conciertos), agenda de datos abiertos de Madrid (sin coincidencias), La Ganzúa
+  y Dice (su robots.txt veta a los bots de IA).
 
 Tests sin red: `python -m unittest discover tests`.
+
+### MusicBrainz sin esperas
+
+Al añadir un artista: 1) índice local de mb_proxy (`/local/artist?local_only=1`, no gasta
+llamada); 2) una sola búsqueda en MusicBrainz, `MB_ESPERA` s como mucho (20); 3) si no
+contesta, se guarda por nombre, que basta para los conciertos. MBID, país y años los
+completa `apis/mb_pendientes.py` en segundo plano, y los que sigan sin MBID se reintentan
+cada día. Sin MBID no se pueden sincronizar con Muspy.
+
+### Muspy
+
+`/releases/<userid>` da 40 por defecto (100 máximo), de más nuevo a más viejo: hay que
+paginar o faltan los más próximos. El resumen semanal avisa si la cuenta no está conectada
+o si Muspy falla.
+
+`add_user` no debe volver a usar `INSERT OR REPLACE`: borra la fila del usuario y con ella
+Muspy, países y artistas seguidos.
 
 ### Database Schema (key tables)
 

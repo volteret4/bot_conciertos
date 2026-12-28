@@ -356,9 +356,16 @@ class ArtistTrackerDatabase:
         cursor = conn.cursor()
 
         try:
+            # Nunca INSERT OR REPLACE: borra la fila y con ella Muspy, países y artistas seguidos.
+            # chat_id identifica al usuario; el mismo username puede llegar desde un grupo.
+            cursor.execute("SELECT 1 FROM users WHERE username = ? AND chat_id <> ?", (username, chat_id))
+            if cursor.fetchone():
+                username = f"{username}_{chat_id}"
             cursor.execute("""
-                INSERT OR REPLACE INTO users (username, chat_id, last_activity)
+                INSERT INTO users (username, chat_id, last_activity)
                 VALUES (?, ?, CURRENT_TIMESTAMP)
+                ON CONFLICT(chat_id) DO UPDATE SET
+                    username = excluded.username, last_activity = CURRENT_TIMESTAMP
             """, (username, chat_id))
 
             conn.commit()
@@ -507,171 +514,33 @@ class ArtistTrackerDatabase:
         Returns:
             Lista de candidatos encontrados, ordenados por relevancia
         """
-        # Esta función necesitará acceso a las APIs de MusicBrainz
-        # Se mantendrá aquí pero se adaptará para recibir las dependencias
-        logger.info(f"Buscando candidatos para '{artist_name}' en MusicBrainz...")
+        from apis.mb_artist_info import MusicBrainzNoDisponible, buscar_artistas, mbid_local
 
+        # 1) Índice local de mb_proxy: responde al momento y no gasta llamada a MusicBrainz
+        local = mbid_local(artist_name)
+        if local and not local['ambiguous']:
+            return _filter_mb_placeholders([self._local_candidate(local)])
+
+        # 2) MusicBrainz, sin esperar más de MB_ESPERA segundos
         try:
-            # Importar funciones de MusicBrainz
-            from apis.mb_artist_info import search_artist_in_musicbrainz, get_artist_from_musicbrainz
+            results = buscar_artistas(artist_name)
+        except MusicBrainzNoDisponible as e:
+            # 3) No contesta: se sigue por nombre (basta para los conciertos) y el
+            # MBID se completa después en segundo plano
+            logger.warning(f"MusicBrainz no disponible ({e}): '{artist_name}' se añade sin confirmar")
+            if local:
+                return _filter_mb_placeholders([self._local_candidate(local)])
+            return [{'mbid': None, 'name': artist_name.strip(), 'type': '', 'country': '',
+                     'disambiguation': '', 'score': 100}]
 
-            candidates = []
+        candidates = _filter_mb_placeholders([self._parse_search_result(r, boost_score=20) for r in results])
+        candidates = self._filter_candidates_by_relevance(candidates, artist_name)
+        return self._rank_candidates(candidates, artist_name)[:10]
 
-            # Estrategia 1: Búsqueda exacta con comillas
-            exact_results = self._search_exact_artist(artist_name)
-            if exact_results:
-                candidates.extend(exact_results)
-                logger.info(f"Búsqueda exacta: {len(exact_results)} resultados")
-
-            # Estrategia 2: Búsqueda por campo artist específico
-            if len(candidates) < 5:
-                field_results = self._search_artist_field(artist_name)
-                candidates.extend(field_results)
-                logger.info(f"Búsqueda por campo: {len(field_results)} resultados adicionales")
-
-            # Estrategia 3: Búsqueda básica solo si es necesario
-            if len(candidates) < 3:
-                basic_results = self._search_basic_artist(artist_name)
-                candidates.extend(basic_results)
-                logger.info(f"Búsqueda básica: {len(basic_results)} resultados adicionales")
-
-            # Eliminar duplicados basándose en MBID
-            seen_mbids = set()
-            unique_candidates = []
-            for candidate in candidates:
-                mbid = candidate.get('mbid')
-                if mbid and mbid not in seen_mbids:
-                    seen_mbids.add(mbid)
-                    unique_candidates.append(candidate)
-                elif not mbid:
-                    unique_candidates.append(candidate)
-
-            # Filtrar entidades placeholder de MusicBrainz
-            unique_candidates = _filter_mb_placeholders(unique_candidates)
-
-            # Aplicar filtros de relevancia
-            filtered_candidates = self._filter_candidates_by_relevance(unique_candidates, artist_name)
-
-            # Ordenar por score y relevancia
-            final_candidates = self._rank_candidates(filtered_candidates, artist_name)
-
-            logger.info(f"Candidatos finales para '{artist_name}': {len(final_candidates)}")
-            return final_candidates[:10]
-
-        except Exception as e:
-            logger.error(f"Error al buscar candidatos para '{artist_name}': {e}")
-            return self._fallback_search(artist_name)
-
-    def _search_exact_artist(self, artist_name: str) -> List[Dict]:
-        """Búsqueda exacta usando comillas"""
-        try:
-            from apis.mb_artist_info import search_artist_in_musicbrainz
-
-            search_results = search_artist_in_musicbrainz(artist_name)
-
-            if not search_results:
-                return []
-
-            candidates = []
-            for result in search_results[:10]:
-                candidate = self._parse_search_result(result, boost_score=20)
-                candidates.append(candidate)
-
-            return candidates
-
-        except Exception as e:
-            logger.error(f"Error en búsqueda exacta: {e}")
-            return []
-
-    def _search_basic_artist(self, artist_name: str) -> List[Dict]:
-        """Búsqueda básica como último recurso"""
-        try:
-            from apis.mb_artist_info import search_artist_in_musicbrainz
-
-            search_results = search_artist_in_musicbrainz(artist_name)
-
-            if not search_results:
-                return []
-
-            candidates = []
-            for result in search_results[:15]:
-                candidate = self._parse_search_result(result, boost_score=0)
-                candidates.append(candidate)
-
-            return candidates
-
-        except Exception as e:
-            logger.error(f"Error en búsqueda básica: {e}")
-            return []
-
-    def _search_artist_field(self, artist_name: str) -> List[Dict]:
-        """Búsqueda específica en el campo artist"""
-        try:
-            from apis.mb_artist_info import search_artist_in_musicbrainz
-
-            search_results = search_artist_in_musicbrainz(artist_name)
-
-            if not search_results:
-                return []
-
-            candidates = []
-            for result in search_results[:10]:
-                candidate = self._parse_search_result(result, boost_score=10)
-                candidates.append(candidate)
-
-            return candidates
-
-        except Exception as e:
-            logger.error(f"Error en búsqueda por campo: {e}")
-            return []
-
-    def _fallback_search(self, artist_name: str) -> List[Dict]:
-        """Búsqueda de fallback usando el método original"""
-        try:
-            from apis.mb_artist_info import search_artist_in_musicbrainz
-
-            logger.info(f"Usando búsqueda de fallback para '{artist_name}'")
-            search_results = search_artist_in_musicbrainz(artist_name)
-
-            if not search_results:
-                return []
-
-            candidates = []
-            for result in search_results[:10]:
-                score = 0
-                try:
-                    score_value = result.get('ext:score', result.get('score', 0))
-                    if isinstance(score_value, str):
-                        score = int(float(score_value))
-                    elif isinstance(score_value, (int, float)):
-                        score = int(score_value)
-                except (ValueError, TypeError):
-                    score = 0
-
-                candidate = {
-                    'mbid': result.get('id'),
-                    'name': result.get('name', artist_name),
-                    'type': result.get('type', ''),
-                    'country': result.get('country', ''),
-                    'disambiguation': result.get('disambiguation', ''),
-                    'score': score
-                }
-
-                if 'life-span' in result:
-                    life_span = result['life-span']
-                    if 'begin' in life_span and life_span['begin']:
-                        candidate['formed_year'] = life_span['begin'][:4]
-                    if 'end' in life_span and life_span['end']:
-                        candidate['ended_year'] = life_span['end'][:4]
-
-                candidates.append(candidate)
-
-            candidates.sort(key=lambda x: x['score'], reverse=True)
-            return candidates
-
-        except Exception as e:
-            logger.error(f"Error en búsqueda de fallback: {e}")
-            return []
+    @staticmethod
+    def _local_candidate(local: Dict) -> Dict:
+        return {'mbid': local['mbid'], 'name': local['name'], 'type': '', 'country': '',
+                'disambiguation': '', 'score': 100}
 
     def _parse_search_result(self, result: Dict, boost_score: int = 0) -> Dict:
         """Convierte un resultado de MusicBrainz en un candidato"""
@@ -812,53 +681,22 @@ class ArtistTrackerDatabase:
                 return None
 
             # Verificar si ya existe
-            cursor.execute("SELECT id FROM artists WHERE mbid = ?", (mbid,))
+            if mbid:
+                cursor.execute("SELECT id FROM artists WHERE mbid = ?", (mbid,))
+            else:
+                cursor.execute("SELECT id FROM artists WHERE LOWER(name) = LOWER(?) ORDER BY mbid IS NULL", (name,))
             row = cursor.fetchone()
             if row:
                 return row[0]
 
-            # Obtener datos detallados del artista
-            from apis.mb_artist_info import get_artist_from_musicbrainz
-            artist_data = get_artist_from_musicbrainz(mbid) if mbid else None
-
-            # Extraer información relevante
-            # name already validated above
+            # Solo lo que ya se sabe: el resto lo rellena apis/mb_pendientes.py sin hacer esperar
             country = candidate.get('country')
             artist_type = candidate.get('type')
             disambiguation = candidate.get('disambiguation')
-            formed_year = None
-            ended_year = None
+            formed_year = candidate.get('formed_year')
+            ended_year = candidate.get('ended_year')
             total_works = None
             musicbrainz_url = f"https://musicbrainz.org/artist/{mbid}" if mbid else None
-
-            if artist_data:
-                country = artist_data.get('country') or country
-                artist_type = artist_data.get('type') or artist_type
-                disambiguation = artist_data.get('disambiguation') or disambiguation
-
-                if 'life-span' in artist_data:
-                    life_span = artist_data['life-span']
-                    if 'begin' in life_span and life_span['begin']:
-                        try:
-                            formed_year = int(life_span['begin'][:4])
-                        except (ValueError, TypeError):
-                            pass
-                    if 'end' in life_span and life_span['end']:
-                        try:
-                            ended_year = int(life_span['end'][:4])
-                        except (ValueError, TypeError):
-                            pass
-
-                if 'release-group-count' in artist_data:
-                    try:
-                        total_works = int(artist_data['release-group-count'])
-                    except (ValueError, TypeError):
-                        pass
-                elif 'work-count' in artist_data:
-                    try:
-                        total_works = int(artist_data['work-count'])
-                    except (ValueError, TypeError):
-                        pass
 
             # Insertar artista
             cursor.execute("""
@@ -871,7 +709,9 @@ class ArtistTrackerDatabase:
             artist_id = cursor.lastrowid
             conn.commit()
 
-            logger.info(f"Artista '{name}' creado con datos de MusicBrainz (MBID: {mbid})")
+            logger.info(f"Artista '{name}' creado (MBID: {mbid or 'pendiente'})")
+            from apis import mb_pendientes
+            mb_pendientes.encolar(self.db_path, artist_id)
             return artist_id
 
         except sqlite3.Error as e:
