@@ -20,7 +20,7 @@ Busca de dónde a dónde quieres llevar tus artistas. Salvo donde pone «bot», 
 | Airsonic, qBittorrent, ListenBrainz | Muspy | [artist-sync](#artist-sync-comparar-y-elegir) | Web propia | No |
 | Last.fm | Muspy | [artist-sync](#artist-sync-comparar-y-elegir) | Web propia | Last.fm Pro |
 | Muspy, ListenBrainz | Un `.txt` | [artistas_a_txt.py](#sacar-tus-artistas-a-un-txt) | Script | No |
-| Un `.txt` | Songkick | [Audios mudos](#songkick-muchos-artistas-de-golpe-android) | Script y móvil Android | No |
+| ListenBrainz, Discogs, RateYourMusic, carpeta de música, un `.txt` | Songkick | [Importar a Songkick](#songkick-muchos-artistas-de-golpe-android) | Web y móvil Android | No |
 | Last.fm, Spotify | ListenBrainz | [Importadores de ListenBrainz](#listenbrainz-traer-tu-historial) | Web | No |
 
 El `.txt`, con un artista por línea, sirve de puente. Por ejemplo, de Muspy a Songkick: sácalos con
@@ -160,32 +160,20 @@ escuchados primero, y puede tardar unos minutos.
 La app de Songkick importa los artistas de la música guardada en el móvil. Si ya tienes allí tu
 música, basta con importarla desde la app y dar permiso para leer el audio.
 
-Si no, se puede crear un audio mudo por artista. Lo más fácil es
-[hacerlo desde el navegador del móvil](https://volteret4.github.io/bot_conciertos/artistas/a-songkick/). Para
-hacerlo con el script hacen falta un ordenador con Python y
-[ffmpeg](https://ffmpeg.org/), y este repositorio descargado:
+Si no, se crea un audio mudo por artista con **[Importar a Songkick](https://volteret4.github.io/bot_conciertos/songkick/)**. Admite los CSV
+de Discogs, RateYourMusic y [muspy_import](#muspy_import-web-y-programa), un usuario de ListenBrainz o un
+`.txt`. Los audios salen en zips de 150, porque Songkick solo mira unos pocos artistas en cada importación:
+hay que importar uno, borrarlo del móvil y seguir con el siguiente.
 
-1. Escribe `artistas.txt` con un artista por línea, los más importantes primero, o
-   [sácalo de Muspy o ListenBrainz](#sacar-tus-artistas-a-un-txt).
-2. Crea los audios. Salen en carpetas de 150 (`01`, `02`…), porque Songkick solo mira unos pocos
-   artistas en cada importación:
-
-```bash
-python3 tools/audios_songkick.py tandas < artistas.txt
-```
-
-3. Copia **solo la carpeta `01`** dentro de `Music` en el móvil. Espera a que un reproductor de música
-   muestre esos artistas.
-4. Importa desde la app de Songkick.
-5. Borra esa carpeta del móvil, copia la siguiente y repite. Si dejas todas a la vez, Songkick no pasa
-   de las primeras.
-
-Con el móvil conectado por USB, la depuración activada y `adb` instalado, esta orden hace el cambio de
-carpeta (aquí, la tanda 2); con `fin` en vez del número, quita los audios del móvil:
+**Por USB**: con Python, `adb` y la depuración USB activada,
+[`songkick_adb.py`](../guia/static/songkick/songkick_adb.py) copia cada tanda, abre Songkick y borra los
+audios al terminar. Solo hay que importar en la app y pulsar Intro:
 
 ```bash
-tools/tanda_songkick.sh tandas 2
+python3 guia/static/songkick/songkick_adb.py artistas.txt
 ```
+
+La lista se puede guardar desde la web o [sacar de Muspy o ListenBrainz](#sacar-tus-artistas-a-un-txt).
 
 De cada 150 suelen entrar entre 110 y 140: parece que Songkick descarta a los artistas inactivos.
 Solo se guía por el nombre, así que puede elegir a un homónimo. La importación no se repite sola.

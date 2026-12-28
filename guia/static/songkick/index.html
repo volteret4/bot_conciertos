@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Importar a Songkick</title>
+<meta name="description" content="Lleva a Songkick tus artistas de Discogs, RateYourMusic, ListenBrainz o tu carpeta de música.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Importar a Songkick</h1>
+    <p class="lead">Songkick no deja subir una lista, pero su app sigue a los artistas de la música guardada en tu móvil. Esta página crea un archivo sin sonido por cada artista, para que la app los encuentre. Hace falta un móvil <b>Android</b>. Tus archivos no salen de tu navegador.</p>
+  </header>
+
+  <section>
+    <h2><span class="num">1</span> Reúne a tus artistas</h2>
+    <div class="sources">
+      <article>
+        <h3>ListenBrainz</h3>
+        <p>Los que más escuchas. No hace falta contraseña.</p>
+        <label for="lb-user">Tu usuario</label>
+        <input id="lb-user" type="text" autocapitalize="none" autocomplete="off" spellcheck="false">
+        <label for="lb-count">Cuántos</label>
+        <select id="lb-count"><option>100</option><option selected>300</option><option>1000</option></select>
+        <button id="lb-go">Traer artistas</button>
+      </article>
+      <article>
+        <h3>Discogs</h3>
+        <p>Exporta tu colección en CSV y súbela aquí abajo.</p>
+        <a class="button" href="https://www.discogs.com/users/export" target="_blank" rel="noopener">Exportar desde Discogs</a>
+      </article>
+      <article>
+        <h3>RateYourMusic</h3>
+        <p>Entra en tu perfil y, al final de la página, usa el enlace para exportar tus datos (<code>…-music-export.csv</code>).</p>
+        <a class="button" href="https://rateyourmusic.com/" target="_blank" rel="noopener">Ir a RateYourMusic</a>
+      </article>
+      <article>
+        <h3>Tu carpeta de música</h3>
+        <p>Este programa de ordenador lee tu música y crea un CSV. Es el mismo que se usa para Muspy.</p>
+        <div class="row">
+          <a class="button" href="https://github.com/volteret4/muspy_import/releases/latest/download/muspy_import.exe">Windows (.exe)</a>
+          <a class="button" href="https://github.com/volteret4/muspy_import/releases/latest/download/muspy_import.py">Linux (.py)</a>
+        </div>
+      </article>
+    </div>
+    <p></p>
+    <label id="drop" class="drop">
+      <input id="file" class="visually-hidden" type="file" accept=".csv,.txt,text/csv,text/plain" multiple>
+      <strong>Elige tus archivos</strong> o arrástralos aquí
+      <small>CSV de Discogs, de RateYourMusic o del programa, o un .txt con un artista por línea. Puedes subir varios.</small>
+    </label>
+    <ul id="log" class="file-list" role="status"></ul>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span> Revisa la lista</h2>
+    <p class="hint">Un artista por línea. Pon primero los que más te importen y borra los que no quieras. También puedes escribirla a mano.</p>
+    <label for="list" class="visually-hidden">Lista de artistas</label>
+    <textarea id="list" rows="12" spellcheck="false" placeholder="Los Enemigos&#10;Triana&#10;Kase.O"></textarea>
+    <div class="row">
+      <b id="count">0 artistas</b>
+      <button id="save" disabled>Guardar lista (.txt)</button>
+      <button id="clear" class="link">Vaciar</button>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span> Pásalos a Songkick</h2>
+    <p class="hint">Van en tandas de 150, porque la app de Songkick solo mira unos pocos cada vez. Hazlas de una en una. Lo más cómodo es abrir esta página en el propio móvil.</p>
+    <ol class="steps">
+      <li><b>Descarga la primera tanda.</b><div id="batches" class="tandas"><span class="hint">Aún no hay artistas en la lista.</span></div></li>
+      <li><b>Descomprímela.</b> Abre la app de archivos del móvil, toca el archivo descargado y elige extraer. Si te pregunta dónde, elige la carpeta <b>Music</b> o <b>Música</b>.</li>
+      <li><b>Importa tus artistas desde la app de Songkick.</b> Si no encuentra nada, espera un minuto y repite: el móvil tarda en ver los archivos nuevos.</li>
+      <li><b>Borra esa carpeta y sigue con la siguiente tanda.</b> Si las dejas juntas, Songkick no pasa de las primeras.</li>
+    </ol>
+    <p class="hint">Songkick no añade a todos: parece que se salta a los que ya no están en activo. También puede confundirse con otro que se llame igual.</p>
+  </section>
+
+  <section>
+    <details>
+      <summary>Modo avanzado: con el ordenador y adb</summary>
+      <p>Con el móvil conectado por USB, un script hace casi todo: crea cada tanda, la copia, espera a que el móvil la vea, abre Songkick y, al terminar, borra lo que copió. Tú solo pulsas importar en la app y luego Intro en el ordenador.</p>
+      <h3>Qué necesitas</h3>
+      <ul>
+        <li><a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python 3</a> y <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">adb</a> en el ordenador.</li>
+        <li>La <a href="https://developer.android.com/studio/debug/dev-options" target="_blank" rel="noopener">depuración por USB</a> activada en el móvil. Desactívala al acabar.</li>
+        <li>La app de Songkick instalada y con tu cuenta abierta.</li>
+      </ul>
+      <h3>Pasos</h3>
+      <ol class="steps">
+        <li>Guarda la lista con el botón del paso 2 y <a href="songkick_adb.py" download>descarga el script</a> en la misma carpeta.</li>
+        <li>Conecta el móvil y acepta el aviso que sale en su pantalla.</li>
+        <li>En una terminal, dentro de esa carpeta:<pre><code>python3 songkick_adb.py artistas.txt</code></pre>En Windows, escribe <code>py</code> en vez de <code>python3</code>.</li>
+      </ol>
+      <p>Si lo dejas a medias, te dice cómo seguir por la misma tanda.</p>
+    </details>
+  </section>
+  <p class="hint">Después, <a href="../conciertos/#añadir-songkick">conecta Songkick con el bot</a> · <a href="../">Volver a la guía</a></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

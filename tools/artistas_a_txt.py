@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Guarda en un .txt, uno por línea, los artistas que sigues en Muspy o los que más escuchas
-según ListenBrainz. Ese .txt sirve para /cargar_txt y para tools/audios_songkick.py.
+según ListenBrainz. Ese .txt sirve para /cargar_txt y para la web de Songkick.
 
     artistas_a_txt.py muspy <user id> > artistas.txt            # pide correo y contraseña
     artistas_a_txt.py listenbrainz <usuario> > artistas.txt     # hasta 1000; tarda unos minutos

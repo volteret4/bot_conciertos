@@ -8,7 +8,7 @@ Si ya tienes a tus artistas en otro sitio, no hace falta volver a escribirlos. T
 {{< cards cols="2" >}}
   {{< card link="al-bot" title="Al bot" icon="chat" subtitle="Desde ListenBrainz, Muspy, una lista, Spotify, Last.fm, Discogs o tu carpeta de música." >}}
   {{< card link="a-muspy" title="A Muspy" icon="music-note" subtitle="Desde el bot, Discogs, RateYourMusic, tu carpeta de música, Last.fm o Spotify." >}}
-  {{< card link="a-songkick" title="A Songkick" icon="ticket" subtitle="Desde la música de tu móvil o desde una lista." >}}
+  {{< card link="a-songkick" title="A Songkick" icon="ticket" subtitle="Desde la música de tu móvil, ListenBrainz, Discogs, RateYourMusic, una carpeta o una lista." >}}
   {{< card link="a-listenbrainz" title="A ListenBrainz" icon="collection" subtitle="Desde Spotify, Last.fm y otros. Es el paso intermedio para llegar al bot." >}}
 {{< /cards >}}
 

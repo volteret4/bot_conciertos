@@ -17,23 +17,16 @@ Solo cuentan las canciones guardadas como archivos en el móvil, no lo que escuc
 
 Si son pocos, lo más sencillo es seguirlos a mano, desde la web o la app.
 
-Si son muchos y tienes un Android, crea aquí un archivo sin sonido para cada uno. Songkick los toma por tu música. Puedes hacerlo todo desde el propio móvil.
+Si son muchos y tienes un Android, usa nuestra web, **[Importar a Songkick](https://volteret4.github.io/bot_conciertos/songkick/)**. Crea un archivo sin sonido para cada artista, y Songkick los toma por tu música. Puedes traer a tus artistas desde:
 
-**1. Pon tu lista**, con los más importantes primero.
+- ListenBrainz, solo con tu nombre de usuario
+- Discogs o RateYourMusic, con el archivo que exportan
+- tu carpeta de música del ordenador
+- una lista escrita
 
-{{< audios-songkick >}}
+Ábrela en el propio móvil si puedes, y sigue los pasos de la página. También tiene un modo avanzado que lo hace casi todo desde el ordenador.
 
-**2. Descarga solo la primera tanda.** Lleva 150 artistas como mucho, porque Songkick solo mira unos pocos cada vez.
-
-**3. Descomprímela.** Abre la app de archivos del móvil, toca el archivo descargado y elige extraer. Si te pregunta dónde, elige la carpeta **Music** o **Música**.
-
-**4. Importa desde la app de Songkick.** Si no encuentra nada, espera un minuto y repite: el móvil tarda en ver los archivos nuevos.
-
-**5. Borra esa carpeta y sigue con la siguiente tanda.** Si las dejas todas juntas, Songkick no pasa de las primeras.
-
-Al terminar, borra las carpetas y los archivos descargados. Los artistas se quedan en Songkick.
-
-¿No tienes la lista? [Sácala de otro servicio](../).
+¿Los tienes en Spotify o Last.fm? [Llévalos antes a ListenBrainz](../a-listenbrainz).
 
 ## Elige tus ciudades
 

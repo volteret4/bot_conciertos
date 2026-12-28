@@ -209,7 +209,7 @@ python email_concerts.py --dry-run   # imprime por stdout, no envía/marca nada
 ## Conciertos
 
 - `concert_search.user_concerts` junta BD, agendas y Songkick. Lo usan `/show`, `/showartist`, `/search`, `/searchartist` y `/cal`. Hace red: llamarla con `asyncio.to_thread`.
-- La página de audios mudos de la guía (`guia/static/js/audios-songkick.js`) hace en el navegador lo mismo que `tools/audios_songkick.py`.
+- `guia/static/songkick/`: página aparte de la guía que crea audios mudos para importar artistas en Songkick, y `songkick_adb.py`, que hace lo mismo por USB. Los lectores de CSV vienen de `muspy_import`.
 
 ## Menús y comandos
 
