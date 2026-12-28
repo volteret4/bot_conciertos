@@ -3497,6 +3497,16 @@ async def show_config_menu(update, user: Dict, edit_message: bool = False):
     connected = [name.split(':')[0] for name, _, active in menu_handlers.cuentas(user) if active]
     config_lines.append(f"🔌 *Cuentas conectadas:* {', '.join(connected) or 'ninguna'}")
 
+    agenda = services.get('agenda_service')
+    sources = agenda.sources((user_services_config or {}).get('countries', set())) if agenda else []
+    sources.append("Songkick: los de las ciudades que sigues allí" if user.get('songkick_user')
+                   else "Songkick: sin conectar, se añade en Cuentas")
+    has_muspy = db.get_muspy_credentials(user['id'])
+    config_lines.append("")
+    config_lines.append("🔎 *Dónde busco conciertos:*")
+    config_lines.extend(f"   • {source}" for source in sources)
+    config_lines.append(f"💿 *Dónde busco discos:* Muspy{'' if has_muspy else ' (sin conectar)'}")
+
     # Artistas seguidos
     followed_artists = db.get_user_followed_artists(user['id'])
     config_lines.append("")

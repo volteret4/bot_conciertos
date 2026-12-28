@@ -160,6 +160,22 @@ class MenuTest(unittest.IsolatedAsyncioTestCase):
         self.assertIn('Conciertos.Club', one[-1])
         self.assertEqual(len(events), 4)
 
+    async def test_config_lists_the_sources_of_the_countries(self):
+        await self.write('/start')
+        uid = telegram_bot.db.get_user_by_chat_id(UID)['id']
+        telegram_bot.db.set_songkick_user(uid, None)
+        await self.write('/country PT')
+        text = (await self.write('/config'))[-1]['text']
+        self.assertIn('Resident Advisor', text)
+        self.assertNotIn('Conciertos.Club', text)
+        self.assertIn('Songkick: sin conectar', text)
+        await self.write('/addcountry España')
+        telegram_bot.db.set_songkick_user(uid, 'ana')
+        text = (await self.write('/config'))[-1]['text']
+        for source in ('Ticketmaster', 'Resident Advisor', 'Conciertos.Club', 'EscenaenSevilla', 'ciudades que sigues'):
+            self.assertIn(source, text)
+        telegram_bot.db.set_songkick_user(uid, None)
+
     async def test_muspy_panel(self):
         await self.write('/start')
         uid = telegram_bot.db.get_user_by_chat_id(UID)['id']

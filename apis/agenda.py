@@ -75,6 +75,7 @@ class TicketmasterAgenda:
     """Todos los eventos de música de un país en Ticketmaster."""
 
     name = 'ticketmaster'
+    label = 'Ticketmaster: giras y salas grandes'
     PAGE_SIZE = 200
     MAX_RESULTS = 1000   # la API no pagina más allá: hay que partir por fechas
     MAX_REQUESTS = 60    # los países enormes (US) se quedan en la búsqueda por artista
@@ -142,6 +143,7 @@ class ResidentAdvisorAgenda:
     """Agenda de un país en ra.co, por el GraphQL que usa su propia web (sin clave)."""
 
     name = 'ra'
+    label = 'Resident Advisor: electrónica y clubes'
     URL = 'https://ra.co/graphql'
     PAGE_SIZE = 100
     MAX_PAGES = 20  # por zona
@@ -224,6 +226,8 @@ class ConciertosClubAgenda:
     """Agenda de España de conciertos.club: su portada la trae entera en JSON (una petición)."""
 
     name = 'conciertosclub'
+    label = 'Conciertos.Club: salas de España'
+    country = 'ES'
     URL = 'https://conciertos.club'
     HEADERS = {'User-Agent': ResidentAdvisorAgenda.HEADERS['User-Agent']}
     MARKER = 'window.CONCIERTOS_DATA ='
@@ -262,6 +266,8 @@ class EscenaSevillaAgenda:
     """Agenda de Sevilla de escenaensevilla.es: una página HTML con microdatos MusicEvent."""
 
     name = 'escenaensevilla'
+    label = 'EscenaenSevilla: Sevilla'
+    country = 'ES'
     URL = 'https://www.escenaensevilla.es'
     HEADERS = ConciertosClubAgenda.HEADERS
 
@@ -323,6 +329,11 @@ class AgendaService:
         self._memory: Dict[Tuple[str, str], Tuple[float, Dict[str, List[Dict]]]] = {}
         self._locks: Dict[Tuple[str, str], threading.Lock] = {}
         self._guard = threading.Lock()
+
+    def sources(self, countries) -> List[str]:
+        """Descripción de los motores que cubren alguno de esos países."""
+        wanted = {c.upper() for c in countries if c}
+        return [e.label for e in self.engines if wanted and getattr(e, 'country', None) in {None, *wanted}]
 
     def search_concerts(self, artist_name: str, country_code: str) -> List[Dict]:
         """Conciertos futuros del artista en el país, según todas las agendas."""
