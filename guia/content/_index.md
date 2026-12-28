@@ -13,10 +13,6 @@ layout: hextra-home
 {{< /hextra/hero-subtitle >}}
 </div>
 
-<div class="hx:mb-10">
-{{< hextra/hero-button text="Empezar" link="empezar" >}}
-</div>
-
 <div class="flujo">
 
 ```mermaid
@@ -71,6 +67,10 @@ flowchart LR
 
 <p class="nota">Para enterarte de los discos hace falta <a href="discos">conectar Muspy</a>, que es gratis.</p>
 
+<div class="empezar">
+{{< hextra/hero-button text="Empezar" link="empezar" >}}
+</div>
+
 {{< hextra/feature-grid cols="3" >}}
   {{< hextra/feature-card link="empezar" title="Primeros pasos" icon="play" subtitle="Elige país, añade artistas y pide tus primeros conciertos." >}}
   {{< hextra/feature-card link="artistas" title="Mover tus artistas" icon="refresh" subtitle="Trae los que ya sigues o escuchas en Spotify, Last.fm, Discogs…" >}}
@@ -88,7 +88,8 @@ El bot no es público: para usarlo necesitas el enlace que te haya pasado quien 
   .flujo { width: 100%; max-width: 52rem; margin: 0 auto; }
   .flujo .image-shape, .flujo .image-shape .label * { background: none !important; }
   .flujo .image-shape rect { fill: none !important; stroke: none !important; }
-  .nota { margin: 0 auto 2.5rem; text-align: center; }
+  .empezar { margin: 0 auto 2.5rem; text-align: center; }
+  .nota { margin: 0 auto 1.5rem; text-align: center; }
   .nota a { text-decoration: underline; }
   .flujo .mermaid { display: flex; justify-content: center; margin: 0; background: none; }
   .flujo .mermaid svg { width: 100%; height: auto; }
