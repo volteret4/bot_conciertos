@@ -34,6 +34,13 @@ weight: 1
 
 El bot los busca y te dice cuáles no ha encontrado. También te avisa si un nombre es dudoso: añade esos con `/addartist`.
 
+## Desde Resident Advisor
+
+1. Descarga tus datos personales desde tu cuenta de [ra.co](https://ra.co/). Es un archivo que empieza por «Personal Data for» y acaba en `.csv`.
+2. Envíalo al chat del bot sin cambiarlo.
+
+El bot solo usa la lista de artistas que sigues. El archivo trae también tu correo y tus compras, así que bórralo del chat al terminar.
+
 ## Desde Spotify o Last.fm
 
 Pasa primero por ListenBrainz: [desde Spotify](../a-listenbrainz#desde-spotify) o [desde Last.fm](../a-listenbrainz#desde-lastfm). Después, sigue los pasos de [arriba](#desde-listenbrainz).

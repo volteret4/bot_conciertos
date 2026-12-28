@@ -53,7 +53,7 @@ Si a uno le falta un dato, te lo pregunto.
 /list: ver tu lista
 /info: ver la ficha de un artista
 /listenbrainz: importar los que más escuchas
-/cargar_txt: importar una lista en un archivo
+/cargar_txt: importar una lista en un archivo, o el CSV de ra.co
 
 💿 <b>Discos</b>
 /muspy: ver los discos nuevos y conectar Muspy
@@ -137,7 +137,7 @@ class MenuHandlers:
                     'Para que el bot siga a los que tienes en otro sitio, o para llevar los del bot a Muspy.', [
                 [_boton('📥 Traer de ListenBrainz', 'listenbrainz')],
                 [InlineKeyboardButton('📥 Traer de Muspy', callback_data=f"muspy_import_artists_{user['id']}")],
-                [_boton('📥 Traer de una lista', 'cargar_txt')],
+                [_boton('📥 Traer de una lista o de ra.co', 'cargar_txt')],
                 [InlineKeyboardButton('📤 Enviar a Muspy', callback_data=f"muspy_add_artists_{user['id']}")],
                 [InlineKeyboardButton('🌐 Spotify, Last.fm, Discogs…', url=GUIA + 'artistas/')],
                 [_boton('⬅️ Volver', 'ver_artistas')],

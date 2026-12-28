@@ -39,11 +39,12 @@ import admin_notify
 import horario
 from apis import songkick
 from apis.muspy_service import MuspyService
+from apis.ra_export import ra_artists
 from apis.country_state_city import CountryCityService
 # MÓDULOS
 from database import ArtistTrackerDatabase
 from user_services import UserServices, initialize_concert_services, initialize_country_service, initialize_listenbrainz_service, validate_services, get_services
-from concert_search import search_concerts_for_artist, format_concerts_message, format_single_artist_concerts_complete, split_long_message, user_concerts, concert_messages
+from concert_search import search_concerts_for_artist, format_concerts_message, format_single_artist_concerts_complete, split_long_message, user_concerts, concert_messages, _esc
 # cal
 from handlers.calendar_handlers import CalendarHandlers
 # muspy
@@ -3839,7 +3840,7 @@ async def addartist_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 async def cargar_txt_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """Comando /cargar_txt — carga masiva de artistas desde un archivo .txt"""
+    """Comando /cargar_txt — carga masiva de artistas desde un .txt o el CSV de ra.co"""
     user = _get_or_register(update)
     if not user:
         await update.message.reply_text("❌ Error interno. Inténtalo de nuevo.")
@@ -3849,13 +3850,15 @@ async def cargar_txt_command(update: Update, context: ContextTypes.DEFAULT_TYPE)
     if not doc:
         await update.message.reply_text(
             "📄 *Importar una lista*\n\n"
-            "Envíame aquí un archivo `.txt` con un artista por línea.",
+            "Envíame aquí un archivo `.txt` con un artista por línea, o el `.csv` con tus datos "
+            "que se descarga de ra.co (Resident Advisor). De ese solo leo los artistas que sigues.",
             parse_mode='Markdown'
         )
         return
 
-    if not doc.file_name or not doc.file_name.lower().endswith('.txt'):
-        await update.message.reply_text("❌ Solo se aceptan archivos `.txt`.", parse_mode='Markdown')
+    extension = os.path.splitext(doc.file_name or '')[1].lower()
+    if extension not in ('.txt', '.csv'):
+        await update.message.reply_text("❌ Solo se aceptan archivos `.txt` o el `.csv` de ra.co.", parse_mode='Markdown')
         return
 
     status = await update.message.reply_text("⏳ Descargando archivo...")
@@ -3863,13 +3866,22 @@ async def cargar_txt_command(update: Update, context: ContextTypes.DEFAULT_TYPE)
     try:
         tg_file = await doc.get_file()
         data = await tg_file.download_as_bytearray()
-        text = data.decode('utf-8', errors='replace')
+        text = data.decode('utf-8-sig', errors='replace')
     except Exception as e:
-        logger.error(f"Error descargando archivo txt: {e}")
+        logger.error(f"Error descargando la lista de artistas: {e}")
         await status.edit_text("❌ No se pudo descargar el archivo.")
         return
 
-    lines = [l.strip() for l in text.splitlines() if l.strip()]
+    if extension == '.csv':
+        lines = ra_artists(text)
+        if lines is None:
+            await status.edit_text(
+                "❌ Este CSV no es el de ra.co: no tiene la lista «Favourite Djs».\n"
+                "Si es de otra web, envíame un .txt con un artista por línea."
+            )
+            return
+    else:
+        lines = [l.strip() for l in text.splitlines() if l.strip()]
     if not lines:
         await status.edit_text("❌ El archivo está vacío o no contiene nombres de artistas.")
         return
@@ -3938,43 +3950,43 @@ async def cargar_txt_command(update: Update, context: ContextTypes.DEFAULT_TYPE)
     if added:
         report.append(f"✅ *Añadidos ({len(added)}):*")
         for name in added:
-            report.append(f"  • {name}")
+            report.append(f"  • {_esc(name)}")
         report.append("")
 
     if already:
         report.append(f"ℹ️ *Ya seguidos ({len(already)}):*")
         for name in already:
-            report.append(f"  • {name}")
+            report.append(f"  • {_esc(name)}")
         report.append("")
 
     if ambiguous:
         report.append(f"⚠️ *Ambiguos ({len(ambiguous)}):*")
         for item in ambiguous:
-            report.append(f"  • {item}")
+            report.append(f"  • {_esc(item)}")
         report.append("_Usa `/addartist` para añadirlos manualmente._")
         report.append("")
 
     if not_found:
         report.append(f"❌ *No encontrados ({len(not_found)}):*")
         for name in not_found:
-            report.append(f"  • {name}")
+            report.append(f"  • {_esc(name)}")
         report.append("")
 
     if errors:
         report.append(f"💥 *Errores ({len(errors)}):*")
         for name in errors:
-            report.append(f"  • {name}")
+            report.append(f"  • {_esc(name)}")
 
-    result_text = "\n".join(report)
-    if len(result_text) > 4000:
-        result_text = result_text[:3950] + "\n\n_…lista truncada_"
-
-    await status.edit_text(result_text, parse_mode='Markdown')
+    # Entera, en varios mensajes si hace falta: los dudosos y no encontrados van al final
+    chunks = split_long_message("\n".join(report).rstrip())
+    await status.edit_text(chunks[0], parse_mode='Markdown')
+    for chunk in chunks[1:]:
+        await update.message.reply_text(chunk, parse_mode='Markdown')
 
     if added:
         await admin_notify.notify_async(
             "carga_masiva",
-            f"{len(added)} artistas añadidos desde TXT",
+            f"{len(added)} artistas añadidos desde {'ra.co' if extension == '.csv' else 'TXT'}",
             username=user.get('username', str(update.effective_chat.id)),
         )
 
@@ -5937,8 +5949,9 @@ def main():
     # Handler genérico de configuración (DEBE IR AL FINAL de los callbacks)
     application.add_handler(CallbackQueryHandler(config_callback_handler, pattern="^(config_|notif_|country_|service_|artist_)"))
 
-    # Handler de documentos .txt para carga masiva de artistas
-    application.add_handler(MessageHandler(filters.Document.FileExtension("txt"), cargar_txt_command))
+    # Listas de artistas (.txt o el CSV de ra.co). Sin bloquear: con cientos tarda minutos
+    application.add_handler(MessageHandler(
+        filters.Document.FileExtension("txt") | filters.Document.FileExtension("csv"), cargar_txt_command, block=False))
 
     # Handler de texto (DEBE SER EL ÚLTIMO)
     application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_text_input))

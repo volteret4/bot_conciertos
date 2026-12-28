@@ -4,6 +4,7 @@ import asyncio
 import json
 import os
 import re
+import sqlite3
 import sys
 import tempfile
 import unittest
@@ -125,6 +126,42 @@ class MenuTest(unittest.IsolatedAsyncioTestCase):
         await self.write('/addcountry Portugal')
         self.assertEqual([b.split('_')[2] for b in self.buttons(await self.write('/removecountry')) if 'delete' in b],
                          ['FR', 'PT'])
+
+    async def send_file(self, name, content):
+        file = mock.Mock(download_as_bytearray=mock.AsyncMock(return_value=bytearray(content.encode())))
+        before = len(self.telegram.sent)
+        with mock.patch('telegram.Document.get_file', mock.AsyncMock(return_value=file)), \
+             mock.patch.object(telegram_bot.asyncio, 'sleep', mock.AsyncMock()), \
+             mock.patch.object(telegram_bot.db, 'search_artist_candidates',
+                               side_effect=lambda n: [] if n.startswith('Nadie') else [{'name': n, 'mbid': None, 'score': 100}]):
+            await self.feed(message={
+                'message_id': self.n + 1, 'date': 1, 'chat': {'id': UID, 'type': 'private'}, 'from': self.who,
+                'document': {'file_id': 'f', 'file_unique_id': 'u', 'file_name': name}})
+            # El importador no bloquea al bot: hay que esperar a su tarea
+            await asyncio.gather(*(t for t in asyncio.all_tasks() if t is not asyncio.current_task()
+                                   and 'process_update' in t.get_name()))
+        return [m['text'] for m in self.telegram.sent[before:]]
+
+    async def test_artists_from_ra(self):
+        def forget():
+            # La base de datos es común a todas las pruebas
+            with sqlite3.connect(os.environ['DB_PATH']) as conn:
+                conn.execute('DELETE FROM user_followed_artists')
+            conn.close()
+        self.addCleanup(forget)
+        export = 'Personal Details\r\n"ana","ana@example.com"\r\n\r\nFavourite Djs\r\n"Kode_9"\r\n"Âme"\r\n%s\r\nFavourite Labels\r\n"Ostgut"\r\n'
+        texts = await self.send_file('Personal Data for ana.csv', export % '')
+        self.assertIn('Añadidos (2)', texts[-1])
+        self.assertIn('Kode\\_9', texts[-1])
+        self.assertNotRegex(' '.join(texts), 'Ostgut|example')
+        # Una lista larga llega entera, repartida en mensajes
+        many = ''.join(f'"Nadie con este nombre tan largo {i}"\r\n' for i in range(200))
+        texts = await self.send_file('ra.csv', export % many)
+        self.assertIn('Ya seguidos (2)', ' '.join(texts))
+        self.assertIn('largo 199', texts[-1])
+        self.assertLessEqual(max(map(len, texts)), 4096)
+        self.assertIn('no es el de ra.co', (await self.send_file('otro.csv', 'Artist,Title\nMoby,Play\n'))[-1])
+        self.assertIn('Ya seguidos (1)', (await self.send_file('lista.txt', 'Âme\n'))[-1])
 
     async def test_show_joins_every_source_once(self):
         day = (date.today() + timedelta(days=30)).isoformat()

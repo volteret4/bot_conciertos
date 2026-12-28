@@ -32,6 +32,7 @@ Un proceso con dos partes (la segunda la arranca la primera):
 | `concert_search.py` | Async Ticketmaster searches per country, deduplication, DB persistence. |
 | `user_services.py` | Singleton initializers for Ticketmaster, ListenBrainz, and country services. `UserServices` class for per-user config. |
 | `apis/ticketmaster.py` | Concert search with 24h file-based JSON cache in `./cache/ticketmaster/`. |
+| `apis/ra_export.py` | Artistas del CSV de datos personales de ra.co (`/cargar_txt`). Trae datos privados: solo se lee «Favourite Djs». |
 | `apis/agenda.py` | Agendas completas por país (Ticketmaster y Resident Advisor), 24h de caché en `./cache/agenda/`; los artistas se cruzan en local. |
 | `apis/muspy_service.py` | Muspy REST API client (artist list, releases, sync). Basic HTTP auth. |
 | `apis/radicale.py` | CalDAV client for Radicale. `RadicaleClient` pushes ICS events via HTTP PUT. `push_events_bulk()` for batch upload. |

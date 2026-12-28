@@ -19,6 +19,7 @@
    - de uno en uno: `/addartist Los Enemigos`
    - los que más escuchas en ListenBrainz: `/listenbrainz`
    - desde un `.txt` con un artista por línea: envía el archivo al chat
+   - los que sigues en ra.co: envía al chat el `.csv` con tus datos que se descarga de allí
 
    Para traerlos de otros servicios, mira [Extras](EXTRAS.md).
 4. Pide los conciertos con `/show`, o espera al resumen de cada semana.

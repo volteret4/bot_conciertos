@@ -12,6 +12,7 @@ Busca de dónde a dónde quieres llevar tus artistas. Salvo donde pone «bot», 
 | Muspy | Bot | [`/artistas` → Traer de Muspy](#desde-el-bot) | Bot | No |
 | Bot | Muspy | [`/artistas` → Enviar a Muspy](#desde-el-bot) | Bot | No |
 | Un `.txt` | Bot | [Enviar el archivo al chat](#desde-el-bot) | Bot | No |
+| Resident Advisor (ra.co) | Bot | [Enviar su `.csv` al chat](#desde-el-bot) | Bot | No |
 | Discogs, RateYourMusic | Muspy | [muspy_import](#muspy_import-web-y-programa) | Web | No |
 | Carpeta de música | Muspy | [muspy_import](#muspy_import-web-y-programa) | Programa y web | No |
 | Last.fm | Muspy | [Importador de Muspy](#importador-de-muspy) | Web | [Ver nota](#importador-de-muspy) |
@@ -36,6 +37,9 @@ RSS y quédate con lo que va detrás de `id=`.
   ([cómo](USO.md#discos-nuevos-muspy)) y pulsa **Traer de Muspy** o **Enviar a Muspy**.
 - **`.txt`**: envía al chat un archivo con un artista por línea. El bot te dice cuáles no ha encontrado y
   cuáles son ambiguos, para añadirlos con `/addartist`.
+- **`.csv` de ra.co**: envía al chat, sin cambiarlo, el archivo «Personal Data for…» que se descarga de tu
+  cuenta. El bot solo usa la lista «Favourite Djs». El archivo trae también tu correo, tu IP y tus compras:
+  bórralo del chat al terminar.
 
 ## muspy_import: web y programa
 
