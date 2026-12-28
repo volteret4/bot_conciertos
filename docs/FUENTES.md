@@ -8,7 +8,7 @@
 | EscenaenSevilla | Sevilla | Nada |
 | Muspy | Discos nuevos | Conectar su cuenta |
 | Correos de Bandsintown | Los artistas que se sigan en Bandsintown | Solo para quien administra el bot |
-| Songkick | — | Aún no está en el bot (ver abajo) |
+| Songkick | Los artistas que se sigan en Songkick | Opcional: crear cuenta y usar `/songkick` |
 
 ## Para empezar (todos los usuarios)
 
@@ -56,17 +56,22 @@ docker exec bot-conciertos python email_concerts.py --dry-run
 Se revisa cada 2 horas. Solo cuentan los correos sin leer de la bandeja de entrada cuyo remitente sea
 Bandsintown: un reenvío manual no sirve, porque cambia el remitente.
 
-Dice, Songkick y Resident Advisor también mandan avisos por correo, pero **el bot aún no los lee**.
+Dice y Resident Advisor también mandan avisos por correo, pero **el bot aún no los lee**.
 Para añadir uno hace falta un correo real de muestra (ver `SOURCE_PARSERS` en `email_concerts.py`).
 
-## Songkick (en estudio, no hace nada todavía)
+## Songkick (opcional)
 
-La idea es leer el calendario de cada usuario, `https://www.songkick.com/users/USUARIO/calendars.ics`.
-Falta confirmar que incluya los conciertos de los artistas seguidos: el que se descarga por defecto se
-llama «Your Plans» y en una cuenta nueva sale vacío.
+Añade los conciertos de los artistas que sigas en Songkick, aunque no los sigas en el bot.
 
-Si se añade, cada usuario tendría que crear una cuenta, seguir allí a sus artistas y dar su nombre de
-usuario al bot.
+1. Crea una cuenta en [songkick.com](https://www.songkick.com/) y sigue a tus artistas.
+2. Envía al bot `/songkick` y tu usuario, o la dirección de tu perfil: `/songkick miusuario`.
+   No pide contraseña. El bot responde con los conciertos que encuentra en tus países.
+
+Salen en el resumen semanal los que no den ya las otras fuentes. `/show`, `/search` y `/cal` no los
+incluyen. `/songkick` a secas los vuelve a consultar, y `/songkick off` lo desconecta.
+
+- La lista de Songkick va aparte: lo que añadas al bot no pasa a Songkick, ni al revés.
+- El calendario se lee sin contraseña: quien sepa tu usuario puede ver a qué artistas sigues.
 
 ## Para quien administra el bot
 

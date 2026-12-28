@@ -81,6 +81,7 @@ sudo systemctl enable --now bot_conciertos bot_notifications
 | `/notify HH:MM` | Establecer hora de notificación semanal |
 | `/notify day N` | Establecer día (0=Lun … 6=Dom) |
 | `/muspy` | Conectar cuenta Muspy (importar/exportar artistas y lanzamientos) |
+| `/songkick <usuario>` | Añadir los conciertos de una cuenta de Songkick |
 | `/cal` | Descargar `.ics` o empujar eventos al calendario |
 | `/radicale` | Configurar servidor CalDAV Radicale |
 

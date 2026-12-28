@@ -36,6 +36,7 @@ from telegram.ext import (
 # Importar módulos propios
 import admin_notify
 # APIS
+from apis import songkick
 from apis.muspy_service import MuspyService
 from apis.country_state_city import CountryCityService
 # MÓDULOS
@@ -3153,6 +3154,56 @@ async def serviceoff_command(update: Update, context: ContextTypes.DEFAULT_TYPE)
 # COMANDOS DE PAÍSES
 # ===========================
 
+async def songkick_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """/songkick [usuario|off] — conciertos de los artistas seguidos en Songkick"""
+    user = _get_or_register(update)
+    if not user:
+        await update.message.reply_text("❌ Error interno. Inténtalo de nuevo.")
+        return
+
+    argument = " ".join(context.args).strip()
+    current = user.get('songkick_user')
+
+    if argument.lower() == 'off':
+        db.set_songkick_user(user['id'], None)
+        await update.message.reply_text("✅ Songkick desconectado.")
+        return
+    if not argument and not current:
+        await update.message.reply_text(
+            "🎸 Añade a tu resumen los conciertos de los artistas que sigues en Songkick.\n\n"
+            "Envía /songkick seguido de tu usuario o de la dirección de tu perfil:\n"
+            "/songkick miusuario"
+        )
+        return
+
+    username = songkick.parse_username(argument) if argument else current
+    if not username:
+        await update.message.reply_text("❌ Eso no parece un usuario de Songkick.")
+        return
+    try:
+        concerts = await asyncio.to_thread(songkick.get_concerts, username)
+    except songkick.SongkickError as e:
+        await update.message.reply_text(f"❌ No se ha podido leer el calendario: {e}.")
+        return
+    if argument and not db.set_songkick_user(user['id'], username):
+        await update.message.reply_text("❌ No se ha podido guardar. Inténtalo de nuevo.")
+        return
+
+    countries = (user_services.get_user_services(user['id']) or {}).get('countries') or set()
+    by_artist = {}
+    total = songkick.merge_into(by_artist, concerts, [], {c for c in countries if c})
+    upcoming = sorted((c for cs in by_artist.values() for c in cs), key=lambda c: c['date'])
+    lines = [f"✅ Songkick conectado: {username}",
+             f"🎤 {total} conciertos en tus países, {len(concerts)} en total.", ""]
+    lines += [f"• {c['date'][8:]}/{c['date'][5:7]}/{c['date'][:4]}: {c['artist_name']} — {c['venue']}, {c['city']}"
+              for c in upcoming[:15]]
+    if total > 15:
+        lines.append(f"…y {total - 15} más")
+    lines += ["", "Saldrán en tu resumen semanal los que no den ya las otras fuentes. "
+                  "Para quitarlo: /songkick off"]
+    await update.message.reply_text("\n".join(lines), disable_web_page_preview=True)
+
+
 async def country_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Comando /country - VERSIÓN LEGACY con redirección al nuevo sistema"""
     services = get_services()
@@ -3874,7 +3925,8 @@ async def commands(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "/show — Ver conciertos guardados\n"
         "/searchartist <artista> — Buscar conciertos de un artista\n"
         "/showartist <artista> — Ver conciertos guardados de un artista\n"
-        "/ticketmaster — Panel de gestión de Ticketmaster\n\n"
+        "/ticketmaster — Panel de gestión de Ticketmaster\n"
+        "/songkick <usuario> — Añadir los conciertos de tu cuenta de Songkick\n\n"
 
         "💿 *Lanzamientos:*\n"
         "/new\\_albums — Ver nuevos lanzamientos de tus artistas\n"
@@ -6512,6 +6564,7 @@ def main():
     application.add_handler(CommandHandler("showartist", showartist_command))
 
     # Resto de handlers (sin cambios)...
+    application.add_handler(CommandHandler("songkick", songkick_command))
     application.add_handler(CommandHandler("country", country_command))
     application.add_handler(CommandHandler("addcountry", addcountry_command))
     application.add_handler(CommandHandler("removecountry", removecountry_command))

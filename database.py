@@ -96,6 +96,9 @@ class ArtistTrackerDatabase:
                 cursor.execute("ALTER TABLE users ADD COLUMN country_filter TEXT DEFAULT NULL")
                 logger.info("Columna country_filter añadida a users")
 
+            if 'songkick_user' not in columns:
+                cursor.execute("ALTER TABLE users ADD COLUMN songkick_user TEXT")
+
             if 'service_ticketmaster' not in columns:
                 cursor.execute("ALTER TABLE users ADD COLUMN service_ticketmaster BOOLEAN DEFAULT 1")
                 logger.info("Columna service_ticketmaster añadida a users")
@@ -374,6 +377,21 @@ class ArtistTrackerDatabase:
 
         except sqlite3.Error as e:
             logger.error(f"Error al añadir usuario {username}: {e}")
+            conn.rollback()
+            return False
+        finally:
+            conn.close()
+
+    def set_songkick_user(self, user_id: int, songkick_user: Optional[str]) -> bool:
+        """Guarda el usuario de Songkick (None para desconectarlo)."""
+        conn = self.get_connection()
+        try:
+            cursor = conn.cursor()
+            cursor.execute("UPDATE users SET songkick_user = ? WHERE id = ?", (songkick_user, user_id))
+            conn.commit()
+            return cursor.rowcount > 0
+        except sqlite3.Error as e:
+            logger.error(f"Error guardando el usuario de Songkick: {e}")
             conn.rollback()
             return False
         finally:

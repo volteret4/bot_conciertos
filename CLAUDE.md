@@ -93,6 +93,13 @@ más artistas no cuesta más peticiones.
 
 Tests sin red: `python -m unittest discover tests`.
 
+### Songkick (por usuario)
+
+`apis/songkick.py` lee `calendars.ics?filter=tracked_artist` (sin el filtro da «Your Plans», los
+conciertos marcados). `users.songkick_user` guarda el usuario. Se une al resumen semanal en
+`process_user` sin guardarse en `concerts`, que es común a todos los usuarios. Songkick veta a
+ClaudeBot: no rastrear su web, solo este calendario, que su robots.txt permite.
+
 ### MusicBrainz sin esperas
 
 Al añadir un artista: 1) índice local de mb_proxy (`/local/artist?local_only=1`, no gasta

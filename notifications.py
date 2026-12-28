@@ -25,6 +25,7 @@ from typing import List, Dict, Optional, Set, Tuple
 
 import requests
 
+from apis import songkick
 from apis.agenda import merge_concerts
 from concert_search import source_label
 
@@ -394,7 +395,7 @@ class WeeklyNotificationService:
         chat_id = user['chat_id']
 
         artists = self.get_followed_artists(user_id)
-        if not artists:
+        if not artists and not user.get('songkick_user'):
             logger.info(f"Usuario {user_id} sin artistas seguidos, omitiendo")
             return
 
@@ -441,6 +442,14 @@ class WeeklyNotificationService:
             logger.error(f"Error leyendo conciertos de BD para usuario {user_id}: {e}")
         finally:
             conn.close()
+
+        if user.get('songkick_user'):
+            try:
+                found = await asyncio.to_thread(songkick.get_concerts, user['songkick_user'])
+                added = songkick.merge_into(concerts_by_artist, found, sorted(artist_names), countries)
+                logger.info(f"Songkick, usuario {user_id}: {added} conciertos que no estaban")
+            except songkick.SongkickError as e:
+                logger.warning(f"Songkick, usuario {user_id}: {e}")
 
         # Discos de Muspy: obtener TODOS los futuros, guardar en BD y filtrar a 90 días para el resumen
         releases: List[Dict] = []

@@ -1,4 +1,5 @@
 """python -m unittest discover tests   (sin red)"""
+import asyncio
 import json
 import sqlite3
 import sys
@@ -12,9 +13,10 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from apis import agenda, mb_artist_info, mb_pendientes
+from apis import agenda, mb_artist_info, mb_pendientes, songkick
 from apis.muspy_service import MuspyService
 from database import ArtistTrackerDatabase
+from notifications import WeeklyNotificationService
 
 MBID = 'a74b1b7f-71a5-4011-9441-d0b5e4122711'
 
@@ -154,6 +156,68 @@ class EscenaSevillaTest(unittest.TestCase):
 
     def test_page_changed(self):
         self.assertRaises(RuntimeError, self.fetch, '<html></html>')
+
+
+
+class SongkickTest(unittest.TestCase):
+    ICS = '\r\n'.join([
+        'BEGIN:VCALENDAR', 'X-WR-CALNAME:Songkick: Your Artists (x)',
+        'BEGIN:VEVENT', 'DTSTART;VALUE=DATE:20270213',
+        'LOCATION:Cartuja Center CITE\\, C/ Leonardo da Vinci\\, 7\\, 41092\\, Seville\\,', '  Spain',
+        'SUMMARY:KaseO at Cartuja Center CITE (13 Feb 27)',
+        'URL;VALUE=URI:https://www.songkick.com/concerts/1-kaseo-at-cartuja-c', ' enter-cite?utm_content=secreto',
+        'END:VEVENT',
+        'BEGIN:VEVENT', 'DTSTART;VALUE=DATE:20270212', 'LOCATION:Bar\\, Paris\\, France',
+        'SUMMARY:Live at Leeds at Bar (12 Feb 27)', 'END:VEVENT', 'END:VCALENDAR', ''])
+
+    def test_parse(self):
+        paris, sevilla = songkick.parse_ics(self.ICS)
+        self.assertEqual(paris['artist_name'], 'Live at Leeds')
+        self.assertEqual({k: sevilla[k] for k in ('artist_name', 'venue', 'city', 'country_code', 'date', 'url')},
+                         {'artist_name': 'KaseO', 'venue': 'Cartuja Center CITE', 'city': 'Seville',
+                          'country_code': 'ES', 'date': '2027-02-13',
+                          'url': 'https://www.songkick.com/concerts/1-kaseo-at-cartuja-center-cite'})
+
+    def test_merge(self):
+        concerts = songkick.parse_ics(self.ICS)
+        known = {'Kase.O': [{'date': '2027-02-13'}]}
+        self.assertEqual(songkick.merge_into(known, concerts, ['Kase.O'], {'ES'}), 0)
+        empty = {}
+        self.assertEqual(songkick.merge_into(empty, concerts, ['Kase.O'], {'ES'}), 1)
+        self.assertEqual(list(empty), ['Kase.O'])
+        self.assertEqual(songkick.merge_into({}, concerts, [], set()), 2)
+
+    def test_username(self):
+        f = songkick.parse_username
+        self.assertEqual(f('https://www.songkick.com/users/ana-1/calendars.ics?filter=x'), 'ana-1')
+        self.assertEqual((f('@ana'), f('ana/../x'), f('')), ('ana', None, None))
+
+    def test_errors(self):
+        for status in (404, 500):
+            with mock.patch.object(songkick.requests, 'get', return_value=reply('', status)):
+                self.assertRaises(songkick.SongkickError, songkick.get_concerts, 'x')
+
+
+class SongkickDbTest(DbTest):
+    def test_save_user(self):
+        self.db.add_user('ana', 10)
+        user = self.db.get_user_by_chat_id(10)['id']
+        self.assertTrue(self.db.set_songkick_user(user, 'ana-1'))
+        self.assertEqual(self.db.get_user_by_chat_id(10)['songkick_user'], 'ana-1')
+
+    def test_weekly_summary_includes_songkick(self):
+        self.db.add_user('ana', 10)
+        user = self.db.get_user_by_chat_id(10)
+        self.db.set_songkick_user(user['id'], 'x')
+        user = dict(self.db.get_user_by_chat_id(10), country_filter='ES')
+        service = WeeklyNotificationService(db_path=self.path, telegram_token='t')
+        service.send_message = mock.AsyncMock()
+        with mock.patch.object(songkick, 'get_concerts', return_value=songkick.parse_ics(SongkickTest.ICS)):
+            asyncio.run(service.process_user(user))
+        text = service.send_message.call_args.args[1]
+        self.assertIn('KaseO', text)
+        self.assertIn('Songkick', text)
+        self.assertNotIn('Leeds', text)
 
 
 if __name__ == '__main__':
