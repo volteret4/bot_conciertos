@@ -1,0 +1,46 @@
+baseURL: https://volteret4.github.io/bot_conciertos/
+title: tumtumpá
+locale: es
+defaultContentLanguage: es
+enableRobotsTXT: true
+
+cascade:
+  type: docs
+
+module:
+  imports:
+    - path: github.com/imfing/hextra
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+
+menu:
+  main:
+    - name: Empezar
+      pageRef: /empezar
+      weight: 1
+    - name: Mover tus artistas
+      pageRef: /artistas
+      weight: 2
+    - name: Comandos
+      pageRef: /comandos
+      weight: 3
+    - name: Buscar
+      weight: 4
+      params:
+        type: search
+
+params:
+  description: Guía del bot de Telegram que te avisa de los conciertos y los discos nuevos de tus artistas.
+  navbar:
+    displayTitle: true
+    displayLogo: false
+  footer:
+    displayCopyright: false
+    displayPoweredBy: false
+  page:
+    width: normal

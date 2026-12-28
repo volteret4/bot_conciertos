@@ -14,6 +14,7 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import horario
+from apis.country_state_city import CountryCityService
 from apis import agenda, listenbrainz, mb_artist_info, mb_pendientes, songkick
 from apis.muspy_service import MuspyService
 from database import ArtistTrackerDatabase
@@ -296,6 +297,55 @@ class HorarioTest(unittest.TestCase):
 
     def test_parse(self):
         self.assertEqual([horario.parse_hora(t) for t in ('9:00', '21:30', '25:00', 'x')], ['09:00', '21:30', None, None])
+
+
+class CountriesTest(DbTest):
+    def setUp(self):
+        super().setUp()
+        self.uid = self.db.add_user('ana', 10)
+        self.sql("UPDATE users SET country_filter='ES' WHERE id=?", self.uid)
+        self.service = CountryCityService(None, self.path)
+
+    def sql(self, query, *args):
+        con = sqlite3.connect(self.path)
+        with con:
+            rows = con.execute(query, args).fetchall()
+        con.close()
+        return rows
+
+    def state(self):
+        main = self.sql('SELECT country_filter FROM users WHERE id=?', self.uid)[0][0]
+        return main, self.service.get_user_country_codes(self.uid)
+
+    def test_existing_country_is_kept(self):
+        self.assertEqual(self.state(), ('ES', {'ES'}))
+
+    def test_add_and_remove_keep_main_country(self):
+        self.assertTrue(self.service.add_user_country(self.uid, 'fr'))
+        self.assertEqual(self.state(), ('ES', {'ES', 'FR'}))
+        self.assertTrue(self.service.remove_user_country(self.uid, 'ES'))
+        self.assertEqual(self.state(), ('FR', {'FR'}))
+        self.assertFalse(self.service.remove_user_country(self.uid, 'ES'))
+
+    def test_country_replaces_all_and_invalid_changes_nothing(self):
+        self.service.add_user_country(self.uid, 'FR')
+        self.assertFalse(self.service.set_only_country(self.uid, 'ZZ'))
+        self.assertEqual(self.state(), ('ES', {'ES', 'FR'}))
+        self.assertTrue(self.service.set_only_country(self.uid, 'UK'))
+        self.assertEqual(self.state(), ('GB', {'GB'}))
+
+    def test_search(self):
+        names = lambda q: [c['code'] for c in self.service.search_countries(q)]
+        self.assertEqual([names(q) for q in ('Francia', 'mexico', 'Spain', 'pt', 'Guinea', 'zzz')],
+                         [['FR'], ['MX'], ['ES'], ['PT'], ['GN'], []])
+        self.assertGreater(len(names('guin')), 2)
+
+    def test_notifications_see_every_country(self):
+        self.service.add_user_country(self.uid, 'FR')
+        weekly = WeeklyNotificationService(db_path=self.path, telegram_token='t')
+        user = weekly.get_active_users()[0]
+        self.assertEqual(weekly.get_user_countries(user), {'ES', 'FR'})
+        self.assertEqual(str(weekly.user_timezone(user)), 'Europe/Madrid')
 
 
 class LoopTest(DbTest):

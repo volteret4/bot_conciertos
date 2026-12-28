@@ -1,0 +1,40 @@
+---
+title: Discos nuevos
+weight: 3
+---
+
+Los discos nuevos vienen de [Muspy](https://muspy.com/), una web gratuita que vigila los lanzamientos de los artistas que sigues. Hay que conectarla una vez.
+
+{{% steps %}}
+
+### Crea una cuenta en Muspy
+
+Regístrate en [muspy.com](https://muspy.com/). Usa una contraseña que no tengas en ningún otro sitio: el bot la guarda sin cifrar.
+
+### Busca tu user ID
+
+Es el código que identifica tu cuenta. Entra en muspy.com, busca el icono naranja de RSS y copia su enlace. Se parece a este, y tu user ID es lo que va detrás de `id=`:
+
+```
+https://muspy.com/feed?id=abcd1234
+```
+
+### Conéctala al bot
+
+En tu chat privado con el bot, nunca en un grupo, envía `/muspy` y pulsa **🔑 Login Muspy**. Te pedirá el correo, la contraseña y el user ID.
+
+### Pasa tus artistas
+
+Envía otra vez `/muspy` y elige:
+
+- **➕ Añadir a Muspy**: envía a Muspy los artistas que sigues en el bot.
+- **⬇️ Seguir artistas de Muspy**: trae al bot los que sigues en Muspy.
+
+{{% /steps %}}
+
+Los discos saldrán en tu resumen semanal. Para verlos cuando quieras, envía `/new_albums`.
+
+## Si algo falla
+
+- **El resumen dice «Muspy no está conectado»**: repite el tercer paso.
+- **No sale ningún disco**: comprueba que sigues a tus artistas en Muspy, y no solo en el bot.

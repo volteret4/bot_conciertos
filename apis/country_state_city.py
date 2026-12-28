@@ -1,16 +1,36 @@
 import requests
-import json
 import sqlite3
 import logging
+import unicodedata
 from typing import List, Dict, Optional, Set
-from datetime import datetime, timedelta
+
+from apis.paises import PAISES
 
 logger = logging.getLogger(__name__)
 
-class CountryCityService:
-    """Servicio para gestionar países y ciudades usando la API countrystatecity.in"""
+ALIAS = {'UK': 'GB', 'EN': 'GB', 'EL': 'GR'}
 
-    def __init__(self, api_key: str, db_path: str):
+
+def normalizar_codigo(code: str) -> str:
+    code = (code or '').strip().upper()
+    return ALIAS.get(code, code)
+
+
+def _plano(texto: str) -> str:
+    """Minúsculas y sin acentos, para comparar nombres."""
+    descompuesto = unicodedata.normalize('NFKD', texto.casefold())
+    return ''.join(c for c in descompuesto if not unicodedata.combining(c)).strip()
+
+
+class CountryCityService:
+    """
+    Países de cada usuario (uno o varios). La lista de países va incluida en apis/paises.py.
+
+    users.country_filter es el país principal: fija la hora de los avisos. Está siempre entre
+    los de user_countries. La clave de countrystatecity.in es opcional y solo añade ciudades.
+    """
+
+    def __init__(self, api_key: Optional[str], db_path: str):
         self.api_key = api_key
         self.db_path = db_path
         self.base_url = "https://api.countrystatecity.in/v1"
@@ -76,6 +96,19 @@ class CountryCityService:
             cursor.execute("CREATE INDEX IF NOT EXISTS idx_user_countries_user ON user_countries(user_id)")
             cursor.execute("CREATE INDEX IF NOT EXISTS idx_user_countries_country ON user_countries(country_code)")
 
+            cursor.executemany("""
+                INSERT INTO countries (code, name) VALUES (?, ?)
+                ON CONFLICT(code) DO UPDATE SET name = excluded.name
+            """, [(code, es) for code, (es, _) in PAISES.items()])
+
+            # Quien solo tenía el país principal lo conserva como primero de su lista
+            if cursor.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='users'").fetchone():
+                cursor.execute("""
+                    INSERT OR IGNORE INTO user_countries (user_id, country_code)
+                    SELECT u.id, u.country_filter FROM users u JOIN countries c ON c.code = u.country_filter
+                    WHERE NOT EXISTS (SELECT 1 FROM user_countries uc WHERE uc.user_id = u.id)
+                """)
+
             conn.commit()
             logger.info("✅ Tablas de países y ciudades inicializadas")
 
@@ -86,47 +119,9 @@ class CountryCityService:
             conn.close()
 
     def get_available_countries(self, force_refresh: bool = False) -> List[Dict]:
-        """
-        Obtiene lista de países disponibles desde la API
-
-        Args:
-            force_refresh: Si True, fuerza actualización desde API
-
-        Returns:
-            Lista de países con código, nombre, etc.
-        """
-        # Verificar caché primero
-        if not force_refresh:
-            cached_countries = self._get_cached_countries()
-            if cached_countries:
-                logger.info(f"🔄 Usando {len(cached_countries)} países del caché")
-                return cached_countries
-
-        logger.info("🌍 Obteniendo países desde API countrystatecity.in...")
-
-        try:
-            response = requests.get(
-                f"{self.base_url}/countries",
-                headers=self.headers,
-                timeout=10
-            )
-            response.raise_for_status()
-
-            countries = response.json()
-
-            if countries:
-                # Guardar en base de datos
-                self._save_countries_to_db(countries)
-                logger.info(f"✅ {len(countries)} países obtenidos y guardados")
-                return countries
-            else:
-                logger.warning("⚠️ No se obtuvieron países de la API")
-                return []
-
-        except requests.exceptions.RequestException as e:
-            logger.error(f"❌ Error obteniendo países: {e}")
-            # Retornar caché como fallback
-            return self._get_cached_countries()
+        """Todos los países, por orden alfabético."""
+        return sorted(({'iso2': code, 'code': code, 'name': es} for code, (es, _) in PAISES.items()),
+                      key=lambda c: _plano(c['name']))
 
     def get_country_cities(self, country_code: str, force_refresh: bool = False) -> List[Dict]:
         """
@@ -147,6 +142,9 @@ class CountryCityService:
             if cached_cities:
                 logger.info(f"🔄 Usando {len(cached_cities)} ciudades del caché para {country_code}")
                 return cached_cities
+
+        if not self.api_key:
+            return []
 
         logger.info(f"🏙️ Obteniendo ciudades de {country_code} desde API...")
 
@@ -174,96 +172,61 @@ class CountryCityService:
             # Retornar caché como fallback
             return self._get_cached_cities(country_code)
 
-    def add_user_country(self, user_id: int, country_code: str) -> bool:
-        """
-        Añade un país a la configuración del usuario
-
-        Args:
-            user_id: ID del usuario
-            country_code: Código del país a añadir
-
-        Returns:
-            True si se añadió correctamente
-        """
-        country_code = country_code.upper()
-
-        # Verificar que el país existe
-        if not self._country_exists(country_code):
-            # Intentar obtener países actualizados
-            countries = self.get_available_countries(force_refresh=True)
-            if not any(c.get('iso2') == country_code for c in countries):
-                logger.error(f"❌ País {country_code} no encontrado")
-                return False
-
-        # Obtener ciudades del país
-        cities = self.get_country_cities(country_code)
-        if not cities:
-            logger.warning(f"⚠️ No se encontraron ciudades para {country_code}")
-
-        conn = sqlite3.connect(self.db_path)
-        cursor = conn.cursor()
-
+    def _write(self, action) -> bool:
+        """Ejecuta action(cursor) en una transacción y devuelve lo que devuelva."""
+        conn = sqlite3.connect(self.db_path, timeout=30)
         try:
-            cursor.execute("""
-                INSERT OR IGNORE INTO user_countries (user_id, country_code)
-                VALUES (?, ?)
-            """, (user_id, country_code))
-
-            was_added = cursor.rowcount > 0
-            conn.commit()
-
-            if was_added:
-                logger.info(f"✅ País {country_code} añadido para usuario {user_id}")
-            else:
-                logger.info(f"ℹ️ Usuario {user_id} ya tenía el país {country_code}")
-
-            return True
-
+            with conn:
+                return action(conn.cursor())
         except sqlite3.Error as e:
-            logger.error(f"❌ Error añadiendo país: {e}")
-            conn.rollback()
+            logger.error(f"❌ Error guardando los países del usuario: {e}")
             return False
         finally:
             conn.close()
+
+    def add_user_country(self, user_id: int, country_code: str) -> bool:
+        """Añade un país al usuario. True si es válido (aunque ya lo tuviera)."""
+        code = normalizar_codigo(country_code)
+        if code not in PAISES:
+            return False
+        if self.api_key:
+            self.get_country_cities(code)
+
+        def action(cursor):
+            cursor.execute("INSERT OR IGNORE INTO user_countries (user_id, country_code) VALUES (?, ?)",
+                           (user_id, code))
+            cursor.execute("UPDATE users SET country_filter = ? WHERE id = ? AND COALESCE(country_filter, '') = ''",
+                           (code, user_id))
+            return True
+        return self._write(action)
+
+    def set_only_country(self, user_id: int, country_code: str) -> bool:
+        """Deja este país como único y principal. Si el código no es válido, no cambia nada."""
+        code = normalizar_codigo(country_code)
+        if code not in PAISES:
+            return False
+
+        def action(cursor):
+            cursor.execute("DELETE FROM user_countries WHERE user_id = ?", (user_id,))
+            cursor.execute("INSERT INTO user_countries (user_id, country_code) VALUES (?, ?)", (user_id, code))
+            cursor.execute("UPDATE users SET country_filter = ? WHERE id = ?", (code, user_id))
+            return True
+        return self._write(action)
 
     def remove_user_country(self, user_id: int, country_code: str) -> bool:
-        """
-        Elimina un país de la configuración del usuario
+        """Quita un país. Si era el principal, pasa a serlo el más antiguo de los que quedan."""
+        code = normalizar_codigo(country_code)
 
-        Args:
-            user_id: ID del usuario
-            country_code: Código del país a eliminar
-
-        Returns:
-            True si se eliminó correctamente
-        """
-        country_code = country_code.upper()
-
-        conn = sqlite3.connect(self.db_path)
-        cursor = conn.cursor()
-
-        try:
+        def action(cursor):
+            cursor.execute("DELETE FROM user_countries WHERE user_id = ? AND country_code = ?", (user_id, code))
+            removed = cursor.rowcount > 0
             cursor.execute("""
-                DELETE FROM user_countries
-                WHERE user_id = ? AND country_code = ?
-            """, (user_id, country_code))
-
-            was_removed = cursor.rowcount > 0
-            conn.commit()
-
-            if was_removed:
-                logger.info(f"✅ País {country_code} eliminado para usuario {user_id}")
-            else:
-                logger.info(f"ℹ️ Usuario {user_id} no tenía el país {country_code}")
-
-            return was_removed
-
-        except sqlite3.Error as e:
-            logger.error(f"❌ Error eliminando país: {e}")
-            conn.rollback()
-            return False
-        finally:
-            conn.close()
+                UPDATE users SET country_filter = (
+                    SELECT country_code FROM user_countries WHERE user_id = ? ORDER BY added_at, id LIMIT 1)
+                WHERE id = ? AND country_filter = ?
+            """, (user_id, user_id, code))
+            return removed
+        return self._write(action)
 
     def get_user_countries(self, user_id: int) -> List[Dict]:
         """
@@ -556,118 +519,18 @@ class CountryCityService:
 
 
     def get_country_info(self, country_code: str) -> Optional[Dict]:
-        """
-        Obtiene información completa de un país
-
-        Args:
-            country_code: Código del país
-
-        Returns:
-            Diccionario con información del país o None
-        """
-        conn = sqlite3.connect(self.db_path)
-        cursor = conn.cursor()
-
-        try:
-            cursor.execute("""
-                SELECT code, name, phone_code, currency
-                FROM countries WHERE code = ?
-            """, (country_code.upper(),))
-
-            row = cursor.fetchone()
-            if row:
-                return {
-                    'code': row[0],
-                    'name': row[1],
-                    'phone_code': row[2],
-                    'currency': row[3]
-                }
-            return None
-
-        except sqlite3.Error as e:
-            logger.error(f"❌ Error obteniendo info del país: {e}")
-            return None
-        finally:
-            conn.close()
+        code = normalizar_codigo(country_code)
+        return {'code': code, 'name': PAISES[code][0]} if code in PAISES else None
 
     def search_countries(self, query: str) -> List[Dict]:
-        """
-        Busca países por nombre o código
-
-        Args:
-            query: Texto a buscar
-
-        Returns:
-            Lista de países que coinciden
-        """
-        conn = sqlite3.connect(self.db_path)
-        cursor = conn.cursor()
-
-        try:
-            cursor.execute("""
-                SELECT code, name, phone_code, currency
-                FROM countries
-                WHERE LOWER(name) LIKE LOWER(?) OR LOWER(code) LIKE LOWER(?)
-                ORDER BY name
-            """, (f"%{query}%", f"%{query}%"))
-
-            rows = cursor.fetchall()
-            countries = []
-
-            for row in rows:
-                countries.append({
-                    'code': row[0],
-                    'name': row[1],
-                    'phone_code': row[2],
-                    'currency': row[3]
-                })
-
-            return countries
-
-        except sqlite3.Error as e:
-            logger.error(f"❌ Error buscando países: {e}")
+        """Países cuyo código o nombre (en español o en inglés) coincide; si uno es exacto, solo ese."""
+        buscado = _plano(query)
+        if not buscado:
             return []
-        finally:
-            conn.close()
-
-    def _get_cached_countries(self) -> List[Dict]:
-        """Obtiene países del caché de la base de datos"""
-        conn = sqlite3.connect(self.db_path)
-        cursor = conn.cursor()
-
-        try:
-            # Verificar si los datos son recientes (menos de 7 días)
-            cursor.execute("""
-                SELECT COUNT(*) FROM countries
-                WHERE updated_at > datetime('now', '-7 days')
-            """)
-
-            if cursor.fetchone()[0] == 0:
-                return []
-
-            cursor.execute("""
-                SELECT code, name, phone_code, currency
-                FROM countries ORDER BY name
-            """)
-
-            rows = cursor.fetchall()
-            countries = []
-
-            for row in rows:
-                countries.append({
-                    'iso2': row[0],  # Formato compatible con API
-                    'name': row[1],
-                    'phone_code': row[2],
-                    'currency': row[3]
-                })
-
-            return countries
-
-        except sqlite3.Error as e:
-            logger.error(f"❌ Error obteniendo países del caché: {e}")
-            return []
-        finally:
-            conn.close()
+        exact = [c for c, nombres in PAISES.items()
+                 if c == normalizar_codigo(query) or buscado in map(_plano, nombres)]
+        codes = exact or [c for c, nombres in PAISES.items() if any(buscado in _plano(n) for n in nombres)]
+        return sorted((self.get_country_info(c) for c in codes), key=lambda c: _plano(c['name']))
 
     def _get_cached_cities(self, country_code: str) -> List[Dict]:
         """Obtiene ciudades del caché de la base de datos"""
@@ -701,33 +564,6 @@ class CountryCityService:
         finally:
             conn.close()
 
-    def _save_countries_to_db(self, countries: List[Dict]):
-        """Guarda países en la base de datos"""
-        conn = sqlite3.connect(self.db_path)
-        cursor = conn.cursor()
-
-        try:
-            for country in countries:
-                cursor.execute("""
-                    INSERT OR REPLACE INTO countries
-                    (code, name, phone_code, currency, updated_at)
-                    VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)
-                """, (
-                    country.get('iso2', ''),
-                    country.get('name', ''),
-                    country.get('phonecode', ''),
-                    country.get('currency', '')
-                ))
-
-            conn.commit()
-            logger.info(f"✅ {len(countries)} países guardados en BD")
-
-        except sqlite3.Error as e:
-            logger.error(f"❌ Error guardando países: {e}")
-            conn.rollback()
-        finally:
-            conn.close()
-
     def _save_cities_to_db(self, country_code: str, cities: List[Dict]):
         """Guarda ciudades en la base de datos"""
         conn = sqlite3.connect(self.db_path)
@@ -754,19 +590,6 @@ class CountryCityService:
         except sqlite3.Error as e:
             logger.error(f"❌ Error guardando ciudades: {e}")
             conn.rollback()
-        finally:
-            conn.close()
-
-    def _country_exists(self, country_code: str) -> bool:
-        """Verifica si un país existe en la base de datos"""
-        conn = sqlite3.connect(self.db_path)
-        cursor = conn.cursor()
-
-        try:
-            cursor.execute("SELECT 1 FROM countries WHERE code = ?", (country_code,))
-            return cursor.fetchone() is not None
-        except sqlite3.Error:
-            return False
         finally:
             conn.close()
 

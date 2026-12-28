@@ -1,6 +1,8 @@
-# Extras: llevar tus artistas de un servicio a otro
+# Herramientas para llevar tus artistas de un servicio a otro
 
-[Inicio](../README.md) · [Instalación](INSTALACION.md) · [Uso](USO.md) · **Extras**
+[Inicio](../README.md) · [Instalación](INSTALACION.md) · [Uso](USO.md) · **Herramientas**
+
+> Página técnica. Si solo usas el bot, tienes una guía más sencilla en **[volteret4.github.io/bot_conciertos](https://volteret4.github.io/bot_conciertos/artistas/)**.
 
 Busca de dónde a dónde quieres llevar tus artistas. Salvo donde pone «bot», no hace falta tenerlo.
 

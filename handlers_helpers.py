@@ -85,7 +85,7 @@ async def handle_country_callback(query, action: str, user_id: int, parts: list,
         message = (
             "➕ *Añadir país*\n\n"
             "Envía el código o nombre del país que quieres añadir.\n"
-            "Ejemplos: ES, Spain, FR, France\n\n"
+            "Ejemplos: FR, Francia, Portugal\n\n"
             "Responde a este mensaje con el país deseado."
         )
         context.user_data['waiting_for_country_add'] = user_id

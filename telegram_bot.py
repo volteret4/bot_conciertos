@@ -419,8 +419,7 @@ async def country_selection_callback(update: Update, context: ContextTypes.DEFAU
 
     # Añadir país
     await query.edit_message_text(
-        f"⏳ Añadiendo país {selected_country['name']} ({selected_country['code']})...\n"
-        f"Esto puede tardar un momento mientras obtenemos las ciudades..."
+        f"⏳ Añadiendo país {selected_country['name']} ({selected_country['code']})..."
     )
 
     try:
@@ -431,12 +430,10 @@ async def country_selection_callback(update: Update, context: ContextTypes.DEFAU
 
         if success:
             # Obtener estadísticas
-            cities = country_state_city.get_country_cities(selected_country['code'])
             user_countries = country_state_city.get_user_countries(user['id'])
 
             await query.edit_message_text(
                 f"✅ País añadido: {selected_country['name']} ({selected_country['code']})\n"
-                f"🏙️ {len(cities)} ciudades cargadas\n"
                 f"🌍 Total países configurados: {len(user_countries)}\n\n"
                 f"Usa `/mycountries` para ver tu configuración actual."
             )
@@ -3243,18 +3240,7 @@ async def country_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     if services.get('country_state_city'):
         # Usar nuevo sistema
-        await update.message.reply_text(
-            f"🔄 Configurando país usando el nuevo sistema...\n"
-            f"Esto reemplazará tu configuración actual de países."
-        )
-
-        # Limpiar países existentes
-        user_countries = services['country_state_city'].get_user_countries(user['id'])
-        for country in user_countries:
-            services['country_state_city'].remove_user_country(user['id'], country['code'])
-
-        # Añadir nuevo país
-        success = services['country_state_city'].add_user_country(user['id'], country_code)
+        success = services['country_state_city'].set_only_country(user['id'], country_code)
 
         if success:
             country_info = services['country_state_city'].get_country_info(country_code)
@@ -3288,7 +3274,7 @@ async def addcountry_command(update: Update, context: ContextTypes.DEFAULT_TYPE)
     if not context.args:
         await update.message.reply_text(
             "❌ Uso incorrecto. Debes especificar el código o nombre del país.\n"
-            "Ejemplo: `/addcountry ES` o `/addcountry Spain`\n"
+            "Ejemplo: `/addcountry FR` o `/addcountry Francia`\n"
             "Usa `/listcountries` para ver países disponibles"
         )
         return
@@ -3354,20 +3340,17 @@ async def addcountry_command(update: Update, context: ContextTypes.DEFAULT_TYPE)
 
         # Añadir país
         await status_message.edit_text(
-            f"⏳ Añadiendo país {selected_country['name']} ({selected_country['code']})...\n"
-            f"Esto puede tardar un momento mientras obtenemos las ciudades..."
+            f"⏳ Añadiendo país {selected_country['name']} ({selected_country['code']})..."
         )
 
         success = country_state_city.add_user_country(user['id'], selected_country['code'])
 
         if success:
             # Obtener estadísticas
-            cities = country_state_city.get_country_cities(selected_country['code'])
             user_countries = country_state_city.get_user_countries(user['id'])
 
             await status_message.edit_text(
                 f"✅ País añadido: {selected_country['name']} ({selected_country['code']})\n"
-                f"🏙️ {len(cities)} ciudades cargadas\n"
                 f"🌍 Total países configurados: {len(user_countries)}\n\n"
                 f"Usa `/mycountries` para ver tu configuración actual."
             )
@@ -3566,52 +3549,6 @@ async def listcountries_command(update: Update, context: ContextTypes.DEFAULT_TY
         await status_message.edit_text(
             "❌ Error al cargar continentes. Inténtalo de nuevo más tarde."
         )
-
-
-async def refreshcountries_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """Comando /refreshcountries - actualiza la base de datos de países (solo admins)"""
-    if not country_state_city:
-        await update.message.reply_text(
-            "❌ Servicio de países no disponible."
-        )
-        return
-
-    chat_id = update.effective_chat.id
-
-    # Verificar que el usuario esté registrado
-    user = _get_or_register(update)
-    if not user:
-        await update.message.reply_text("❌ Error interno. Inténtalo de nuevo.")
-        return
-
-    # Mensaje de estado
-    status_message = await update.message.reply_text(
-        "🔄 Actualizando base de datos de países desde API...\n"
-        "Esto puede tardar un momento..."
-    )
-
-    try:
-        # Forzar actualización desde API
-        countries = country_state_city.get_available_countries(force_refresh=True)
-
-        if countries:
-            await status_message.edit_text(
-                f"✅ Base de datos actualizada correctamente.\n"
-                f"📊 {len(countries)} países disponibles.\n\n"
-                f"Usa `/listcountries` para ver la lista actualizada."
-            )
-        else:
-            await status_message.edit_text(
-                "❌ No se pudieron actualizar los países.\n"
-                "Verifica la conexión y la API key."
-            )
-
-    except Exception as e:
-        logger.error(f"Error en comando refreshcountries: {e}")
-        await status_message.edit_text(
-            "❌ Error al actualizar países. Inténtalo de nuevo más tarde."
-        )
-
 
 
 # ===========================
@@ -3950,8 +3887,7 @@ async def commands(update: Update, context: ContextTypes.DEFAULT_TYPE):
             "/addcountry <país> — Añadir país\n"
             "/removecountry <código> — Eliminar país\n"
             "/mycountries — Ver países configurados\n"
-            "/listcountries — Ver países disponibles\n"
-            "/refreshcountries — Refrescar lista de países\n\n"
+            "/listcountries — Ver países disponibles\n\n"
         )
     else:
         help_text += (
@@ -6570,7 +6506,6 @@ def main():
     application.add_handler(CommandHandler("removecountry", removecountry_command))
     application.add_handler(CommandHandler("mycountries", mycountries_command))
     application.add_handler(CommandHandler("listcountries", listcountries_command))
-    application.add_handler(CommandHandler("refreshcountries", refreshcountries_command))
     application.add_handler(CommandHandler("config", config_command))
     application.add_handler(CommandHandler("ticketmaster", ticketmaster_command))
     application.add_handler(CallbackQueryHandler(ticketmaster_callback_handler, pattern="^tm_"))

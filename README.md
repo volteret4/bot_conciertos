@@ -2,11 +2,11 @@
 
 Bot de Telegram que te avisa de los conciertos y los discos nuevos de tus artistas.
 
-**[Instalación](docs/INSTALACION.md) · [Uso](docs/USO.md) · [Extras](docs/EXTRAS.md)**
+**[Guía de uso](https://volteret4.github.io/bot_conciertos/)** · **[Mover tus artistas](https://volteret4.github.io/bot_conciertos/artistas/)** · [Montar tu propio bot](docs/INSTALACION.md)
 
 ## Funcionalidades
 
-- **Conciertos**: busca en Ticketmaster y Resident Advisor los de tus artistas en los países que elijas.
+- **Conciertos**: busca en Ticketmaster y Resident Advisor los de tus artistas en uno o varios países.
   En España, también en Conciertos.Club y EscenaenSevilla, con muchas salas pequeñas.
 - **Songkick**: añade los conciertos de los artistas y ciudades que sigas allí.
 - **Discos nuevos**: conecta tu cuenta de Muspy y recibe un aviso el día que salen.
@@ -16,14 +16,19 @@ Bot de Telegram que te avisa de los conciertos y los discos nuevos de tus artist
 - **Importar artistas**: desde ListenBrainz, Muspy o un `.txt`.
 - **Ficha de cada artista**: géneros, año de formación y vídeos de YouTube.
 
-## Documentación
+## Si usas el bot
 
-| Página | Qué hay |
-|---|---|
-| **[Instalación](docs/INSTALACION.md)** | Montar tu propio bot: claves, Docker, systemd y trabajos programados |
-| **[Uso](docs/USO.md)** | Primeros pasos, comandos, de dónde salen los conciertos, y cómo conectar Muspy y Songkick |
-| **[Extras](docs/EXTRAS.md)** | Llevar tus artistas de un servicio a otro |
+En la **[guía](https://volteret4.github.io/bot_conciertos/)** está todo explicado paso a paso, sin tecnicismos: cómo empezar, los comandos y cómo
+conectar Muspy, Songkick o tu calendario.
 
-En **Extras** están reunidas las webs, los programas y los scripts para mover tu lista de artistas entre
-Muspy, ListenBrainz, Last.fm, Spotify, Songkick, Discogs, RateYourMusic y tu propia carpeta de música.
-Varios funcionan sin instalar el bot. También indica cuáles piden una cuenta de pago.
+En **[Mover tus artistas](https://volteret4.github.io/bot_conciertos/artistas/)** están las formas de traer los que ya sigues o escuchas en Spotify,
+Last.fm, ListenBrainz, Discogs, RateYourMusic o tu carpeta de música, según adónde quieras llevarlos.
+
+El bot no es público: para usarlo necesitas el enlace de quien lo lleva.
+
+## Si quieres montar el tuyo
+
+- **[Instalación](docs/INSTALACION.md)**: claves, Docker, systemd y trabajos programados.
+- **[Herramientas](docs/EXTRAS.md)**: scripts para mover artistas entre servicios, incluidos los que piden
+  una cuenta de pago de Spotify o Last.fm.
+- **[Referencia de uso](docs/USO.md)**: todos los comandos y fuentes en una página.

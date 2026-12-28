@@ -17,6 +17,7 @@ El proceso principal ejecuta un bucle que:
 """
 
 import os
+import sqlite3
 import asyncio
 import logging
 import time
@@ -142,16 +143,16 @@ class WeeklyNotificationService:
 
     def get_user_countries(self, user: Dict) -> Set[str]:
         """Países configurados para el usuario."""
+        conn = self._get_db()
         try:
-            from apis.country_state_city import CountryCityService
-            ccs_key = os.environ.get("COUNTRY_CITY_API_KEY")
-            if ccs_key:
-                ccs = CountryCityService(api_key=ccs_key, db_path=self.db_path)
-                codes = ccs.get_user_country_codes(user['id'])
-                if codes:
-                    return codes
-        except Exception:
+            codes = {row[0] for row in conn.execute(
+                "SELECT country_code FROM user_countries WHERE user_id = ?", (user['id'],))}
+            if codes:
+                return codes
+        except sqlite3.Error:   # sin la tabla de países múltiples
             pass
+        finally:
+            conn.close()
         cf = user.get('country_filter') or None
         return {cf} if cf else set()
 

@@ -12,7 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 python telegram_bot.py      # Bot + notificaciones (no lances notifications.py a la vez: duplica avisos)
 ```
 
-Required `.env` variables: `TELEGRAM_BOT_CONCIERTOS`, `TICKETMASTER_API_KEY`, `COUNTRY_CITY_API_KEY` (optional).
+Required `.env` variables: `TELEGRAM_BOT_CONCIERTOS`, `TICKETMASTER_API_KEY`, `COUNTRY_CITY_API_KEY` (optional, solo añade ciudades; los países van en `apis/paises.py`).
 
 `telegram_bot.py` arranca también el servicio de notificaciones, así que basta con `bot_conciertos.service`.
 
@@ -208,4 +208,5 @@ python email_concerts.py --dry-run   # imprime por stdout, no envía/marca nada
 
 ## Documentación
 
-`README.md` (funcionalidades y enlaces) → `docs/INSTALACION.md`, `docs/USO.md` y `docs/EXTRAS.md` (llevar artistas entre servicios). `docs/FUENTES.md` solo redirige: su enlace se envió a los usuarios, no la borres.
+- `guia/`: guía para usuarios sin conocimientos técnicos (Hugo + Hextra). Se publica sola en https://volteret4.github.io/bot_conciertos/ al subir cambios. No poner ahí nada de instalación, claves ni cuentas de pago, ni el enlace o el nombre del bot, que no es público.
+- `docs/`: páginas técnicas para quien monta su propio bot. `docs/FUENTES.md` solo redirige: su enlace se envió a los usuarios, no la borres.

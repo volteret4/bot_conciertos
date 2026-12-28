@@ -52,15 +52,9 @@ def initialize_country_service(db_path: str = "artist_tracker.db"):
     """Inicializa el servicio de países y ciudades."""
     global country_state_city
 
-    COUNTRY_API_KEY = os.environ.get("COUNTRY_CITY_API_KEY")
-
-    if not COUNTRY_API_KEY:
-        logger.warning("⚠️ COUNTRY_CITY_API_KEY no configurada — filtro por país deshabilitado")
-        return False
-
     try:
         from apis.country_state_city import CountryCityService
-        country_state_city = CountryCityService(api_key=COUNTRY_API_KEY, db_path=db_path)
+        country_state_city = CountryCityService(api_key=os.environ.get("COUNTRY_CITY_API_KEY"), db_path=db_path)
         logger.info("✅ Servicio de países inicializado")
         return True
     except Exception as e:
@@ -172,10 +166,7 @@ class UserServices:
 
     def set_country_filter(self, user_id: int, country_code: str) -> bool:
         if country_state_city:
-            user_countries = country_state_city.get_user_countries(user_id)
-            for country in user_countries:
-                country_state_city.remove_user_country(user_id, country['code'])
-            return country_state_city.add_user_country(user_id, country_code)
+            return country_state_city.set_only_country(user_id, country_code)
         else:
             conn = self.db.get_connection()
             cursor = conn.cursor()
@@ -211,7 +202,8 @@ class UserServices:
                 user_countries = country_state_city.get_user_country_codes(user_id)
                 services['countries'] = user_countries
                 if user_countries:
-                    services['country_filter'] = list(user_countries)[0]
+                    if country_filter not in user_countries:
+                        services['country_filter'] = min(user_countries)
                 elif country_filter:
                     services['countries'] = {country_filter}
                 else:

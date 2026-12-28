@@ -1,6 +1,8 @@
 # Uso
 
-[Inicio](../README.md) · [Instalación](INSTALACION.md) · **Uso** · [Extras](EXTRAS.md)
+[Inicio](../README.md) · [Instalación](INSTALACION.md) · **Uso** · [Herramientas](EXTRAS.md)
+
+> Página técnica. Si solo usas el bot, tienes una guía más sencilla en **[volteret4.github.io/bot_conciertos](https://volteret4.github.io/bot_conciertos/)**.
 
 - [Primeros pasos](#primeros-pasos)
 - [Comandos](#comandos)
@@ -45,8 +47,8 @@ antes de comprar.
 | `/songkick <usuario>` | Añadir los conciertos de tu cuenta de Songkick |
 | `/new_albums` | Ver los lanzamientos |
 | **País, avisos y calendario** | |
-| `/country ES` | Elegir país |
-| `/addcountry`, `/removecountry`, `/mycountries` | Seguir varios países, si el bot lo tiene activado |
+| `/country ES` | Dejar un solo país |
+| `/addcountry`, `/removecountry`, `/mycountries` | Seguir varios países |
 | `/notify` | Día y hora del resumen |
 | `/cal` | Descargar un `.ics` o enviar los eventos a tu calendario |
 | `/gcal`, `/radicale` | Conectar Google Calendar o un servidor CalDAV |

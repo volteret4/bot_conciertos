@@ -1,8 +1,8 @@
 # Instalación
 
-[Inicio](../README.md) · **Instalación** · [Uso](USO.md) · [Extras](EXTRAS.md)
+[Inicio](../README.md) · **Instalación** · [Uso](USO.md) · [Herramientas](EXTRAS.md)
 
-Esta página es para montar tu propio bot. Si solo quieres usar uno que ya funciona, ve a [Uso](USO.md).
+> Página técnica. Si solo usas el bot, tienes una guía más sencilla en **[volteret4.github.io/bot_conciertos](https://volteret4.github.io/bot_conciertos/)**.
 
 - [Qué necesitas](#qué-necesitas)
 - [Configuración](#configuración)
@@ -47,7 +47,6 @@ Variables opcionales más útiles (están todas en `.env.example`):
 
 | Variable | Para qué |
 |---|---|
-| `COUNTRY_CITY_API_KEY` | Elegir varios países por usuario |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google Calendar |
 | `ADMIN_BOT_TOKEN`, `ADMIN_CHAT_ID` | Recibir avisos de administración en otro bot |
 | `AGENDA_MOTORES` | Elegir [las fuentes de conciertos](#fuentes-de-conciertos) |
