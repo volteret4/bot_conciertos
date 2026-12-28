@@ -3894,7 +3894,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     welcome = (
         f"👋 Hola, *{name}*! Bienvenido a *tumtumpá*.\n\n"
         "Recibirás cada semana:\n"
-        "• 🎤 Conciertos próximos (Ticketmaster)\n"
+        "• 🎤 Conciertos próximos (Ticketmaster, Resident Advisor, Conciertos.Club y más)\n"
         "• 💿 Nuevos lanzamientos (Muspy)\n\n"
         "Añade artistas con `/addartist <nombre>` o importa desde `/listenbrainz` o `/muspy`.\n"
         "Usa `/commands` para ver todos los comandos."

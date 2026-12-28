@@ -8,7 +8,7 @@
 | EscenaenSevilla | Sevilla | Nada |
 | Muspy | Discos nuevos | Conectar su cuenta |
 | Correos de Bandsintown | Los artistas que se sigan en Bandsintown | Solo para quien administra el bot |
-| Songkick | Los artistas que se sigan en Songkick | Opcional: crear cuenta y usar `/songkick` |
+| Songkick | Los artistas y ciudades que se sigan en Songkick | Opcional: crear cuenta y usar `/songkick` |
 
 ## Para empezar (todos los usuarios)
 
@@ -66,16 +66,48 @@ Para añadir uno hace falta un correo real de muestra (ver `SOURCE_PARSERS` en `
 Añade los conciertos de los artistas que sigas en Songkick, aunque no los sigas en el bot.
 
 1. Crea una cuenta en [songkick.com](https://www.songkick.com/) y sigue a tus artistas.
+   Añade también en tu cuenta **todas las ciudades** que te interesen: el calendario solo trae esas.
 2. Envía al bot `/songkick` y tu usuario, o la dirección de tu perfil: `/songkick miusuario`.
    No pide contraseña. El bot responde con los conciertos que encuentra en tus países.
 
 Salen en el resumen semanal los que no den ya las otras fuentes. `/show`, `/search` y `/cal` no los
 incluyen. `/songkick` a secas los vuelve a consultar, y `/songkick off` lo desconecta.
 
-- Para no seguirlos uno a uno, la app de Songkick importa los artistas de la música guardada en el
-  móvil. `tools/audios_songkick.py carpeta < artistas.txt` crea un audio mudo por artista.
 - La lista de Songkick va aparte: lo que añadas al bot no pasa a Songkick, ni al revés.
+- Songkick guarda el calendario hasta 6 horas: los artistas recién añadidos tardan en salir.
 - El calendario se lee sin contraseña: quien sepa tu usuario puede ver a qué artistas sigues.
+
+### Añadir muchos artistas de golpe (Android)
+
+La app de Songkick importa los artistas de la música guardada en el móvil. Si ya tienes allí tu
+música, basta con importarla desde la app y dar permiso para leer el audio.
+
+Si no, se puede crear un audio mudo por artista. Hacen falta un ordenador con Python y
+[ffmpeg](https://ffmpeg.org/), y este repositorio descargado:
+
+1. Escribe `artistas.txt` con un artista por línea, los más importantes primero.
+2. Crea los audios. Salen en carpetas de 150 (`01`, `02`…), porque Songkick solo mira unos pocos
+   artistas en cada importación:
+
+```bash
+python3 tools/audios_songkick.py tandas < artistas.txt
+```
+
+3. Copia **solo la carpeta `01`** dentro de `Music` en el móvil. Espera a que un reproductor de música
+   muestre esos artistas.
+4. Importa desde la app de Songkick.
+5. Borra esa carpeta del móvil, copia la siguiente y repite. Si dejas todas a la vez, Songkick no pasa
+   de las primeras.
+
+Con el móvil conectado por USB, la depuración activada y `adb` instalado, esta orden hace el cambio de
+carpeta (aquí, la tanda 2); con `fin` en vez del número, quita los audios del móvil:
+
+```bash
+tools/tanda_songkick.sh tandas 2
+```
+
+De cada 150 suelen entrar entre 110 y 140: parece que Songkick descarta a los artistas inactivos.
+Solo se guía por el nombre, así que puede elegir a un homónimo. La importación no se repite sola.
 
 ## Para quien administra el bot
 

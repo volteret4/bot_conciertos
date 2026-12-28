@@ -5,6 +5,9 @@ Songkick los importe como si fueran la música guardada en el móvil.
 
     audios_songkick.py <carpeta> < artistas.txt     # un artista por línea
 
+Los reparte en subcarpetas de 150 (01, 02...): Songkick solo mira unos pocos artistas en
+cada importación. Pon primero en la lista los que más te importen.
+
 Necesita ffmpeg.
 """
 
@@ -15,9 +18,12 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 SEGUNDOS = 5
+TANDA = 150
 
 
 def crear(carpeta: Path, numero: int, artista: str) -> None:
+    carpeta = carpeta / f'{(numero - 1) // TANDA + 1:02d}'
+    carpeta.mkdir(exist_ok=True)
     nombre = re.sub(r'[\\/:*?"<>|\x00-\x1f]', '_', artista).strip(' .')[:100]
     subprocess.run(
         ['ffmpeg', '-v', 'error', '-nostdin', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=22050:cl=mono',
@@ -35,7 +41,7 @@ def main() -> None:
     artistas = list(dict.fromkeys(a.strip() for a in sys.stdin if a.strip()))
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(lambda par: crear(carpeta, *par), enumerate(artistas, 1)))
-    print(f'{len(artistas)} audios en {carpeta}')
+    print(f'{len(artistas)} audios en {-(-len(artistas) // TANDA)} tandas, en {carpeta}')
 
 
 if __name__ == '__main__':

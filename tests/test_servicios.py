@@ -187,6 +187,17 @@ class SongkickTest(unittest.TestCase):
         self.assertEqual(list(empty), ['Kase.O'])
         self.assertEqual(songkick.merge_into({}, concerts, [], set()), 2)
 
+    def test_shared_bill(self):
+        concert = {'artist_name': 'Panda Bear & Sonic Boom, Panda Bear, and Sonic Boom', 'date': '2027-01-29',
+                   'country': 'Spain', 'country_code': 'ES'}
+        found = {}
+        songkick.merge_into(found, [concert], ['Sonic Boom'], {'ES'})
+        self.assertEqual(list(found), ['Sonic Boom'])
+        self.assertEqual(songkick.merge_into(found, [concert], ['Sonic Boom'], {'ES'}), 0)
+        whole = {}
+        songkick.merge_into(whole, [dict(concert, artist_name='Simon & Garfunkel')], ['Simon & Garfunkel'], {'ES'})
+        self.assertEqual(list(whole), ['Simon & Garfunkel'])
+
     def test_username(self):
         f = songkick.parse_username
         self.assertEqual(f('https://www.songkick.com/users/ana-1/calendars.ics?filter=x'), 'ana-1')

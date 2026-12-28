@@ -106,6 +106,12 @@ def _key(name: str) -> str:
     return normalize_name(name).replace(' ', '')  # «KaseO» = «Kase.O»
 
 
+def _keys(name: str) -> List[str]:
+    """Clave del nombre entero y, en carteles compartidos («A, B, and C»), las de cada parte."""
+    parts = re.split(r',\s*(?:and\s+)?|\s+(?:and|&|with)\s+', name)
+    return list(dict.fromkeys(k for k in map(_key, [name, *parts]) if k))
+
+
 def merge_into(by_artist: Dict[str, List[Dict]], concerts: List[Dict],
                followed: List[str], countries: set) -> int:
     """
@@ -117,11 +123,12 @@ def merge_into(by_artist: Dict[str, List[Dict]], concerts: List[Dict],
     seen = {(_key(a), c.get('date')) for a, cs in by_artist.items() for c in cs}
     added = 0
     for concert in concerts:
-        key = (_key(concert['artist_name']), concert['date'])
-        if key in seen or (wanted and not wanted & {concert['country_code'], concert['country'].upper()}):
+        keys = _keys(concert['artist_name'])
+        if any((k, concert['date']) in seen for k in keys) or (wanted and not wanted & {concert['country_code'], concert['country'].upper()}):
             continue
-        seen.add(key)
-        name = names.setdefault(key[0], concert['artist_name'])
+        key = next((k for k in keys if k in names), keys[0] if keys else '')
+        seen.add((key, concert['date']))
+        name = names.setdefault(key, concert['artist_name'])
         by_artist.setdefault(name, []).append({**concert, 'artist_name': name})
         by_artist[name].sort(key=lambda c: c.get('date') or '')
         added += 1

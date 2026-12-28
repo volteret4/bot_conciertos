@@ -103,7 +103,7 @@ que no se reutilizan porque en ListenBrainz el mismo nombre puede ser de otra pe
 ### Songkick (por usuario)
 
 `apis/songkick.py` lee `calendars.ics?filter=tracked_artist` (sin el filtro da «Your Plans», los
-conciertos marcados). `users.songkick_user` guarda el usuario. Se une al resumen semanal en
+conciertos marcados). Solo trae las ciudades de la cuenta y su CDN lo guarda 6 h. `users.songkick_user` guarda el usuario. Se une al resumen semanal en
 `process_user` sin guardarse en `concerts`, que es común a todos los usuarios. Songkick veta a
 ClaudeBot: no rastrear su web, solo este calendario, que su robots.txt permite.
 
