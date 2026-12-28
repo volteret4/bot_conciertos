@@ -33,12 +33,18 @@ menu:
       weight: 4
       params:
         type: search
+    - name: Tema
+      weight: 5
+      params:
+        type: theme-toggle
 
 params:
   description: Guía del bot de Telegram que te avisa de los conciertos y los discos nuevos de tus artistas.
   navbar:
     displayTitle: true
     displayLogo: false
+  theme:
+    displayToggle: false  # ya está en la barra superior
   footer:
     displayCopyright: false
     displayPoweredBy: false

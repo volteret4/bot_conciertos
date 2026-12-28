@@ -72,11 +72,6 @@ flowchart LR
 <p class="leyenda"><span class="fija">Funciona solo</span> <span class="opcional">Opcional: lo conectas tú</span></p>
 </div>
 
-<p class="nota">Para enterarte de los discos hace falta <a href="discos">conectar Muspy</a>, que es gratis.</p>
-
-<div class="empezar">
-{{< hextra/hero-button text="Empezar" link="empezar" >}}
-</div>
 
 {{< hextra/feature-grid cols="3" >}}
   {{< hextra/feature-card link="empezar" title="Primeros pasos" icon="play" subtitle="Elige país, añade artistas y pide tus primeros conciertos." >}}
@@ -86,10 +81,6 @@ flowchart LR
   {{< hextra/feature-card link="conciertos" title="Conciertos y Songkick" icon="ticket" subtitle="Dónde busca el bot y cómo añadir más." >}}
   {{< hextra/feature-card link="calendario" title="Calendario" icon="calendar" subtitle="Lleva los conciertos y los discos a tu calendario." >}}
 {{< /hextra/feature-grid >}}
-
-<div class="hx:mt-10"></div>
-
-El bot no es público: para usarlo necesitas el enlace que te haya pasado quien lo lleva.
 
 <style>
   .flujo { width: 100%; max-width: 52rem; margin: 0 auto; }
@@ -103,12 +94,9 @@ El bot no es público: para usarlo necesitas el enlace que te haya pasado quien 
   .icono-muspy .nodeLabel p { background-image: url(iconos/muspy.png); }
   .flujo .image-shape, .flujo .image-shape .label * { background: none !important; }
   .flujo .image-shape rect { fill: none !important; stroke: none !important; }
-  .empezar { margin: 0 auto 2.5rem; text-align: center; }
-  .nota { margin: 0 auto 1.5rem; text-align: center; }
-  .nota a { text-decoration: underline; }
   .flujo .mermaid { display: flex; justify-content: center; margin: 0; background: none; }
   .flujo .mermaid svg { width: 100%; height: auto; }
-  .leyenda { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: .75rem 0 1.25rem; font-size: .875rem; }
+  .leyenda { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: .75rem 0 2.5rem; font-size: .875rem; }
   .leyenda span { padding: .15rem .75rem; border-radius: 99px; border: 2px solid; }
   .leyenda .fija { border-color: #16a34a; }
   .leyenda .opcional { border-color: #d97706; border-style: dashed; }
