@@ -13,7 +13,7 @@ python telegram_bot.py      # Main bot process (long-polling)
 python notifications.py     # Weekly notification scheduler (separate process)
 ```
 
-Required `.env` variables: `TELEGRAM_BOT_CONCIERTOS`, `TICKETMASTER_API_KEY`, `LASTFM_API_KEY`, `COUNTRY_CITY_API_KEY` (optional).
+Required `.env` variables: `TELEGRAM_BOT_CONCIERTOS`, `TICKETMASTER_API_KEY`, `COUNTRY_CITY_API_KEY` (optional).
 
 Production uses two systemd services: `bot_conciertos.service` and `bot_notifications.service`.
 
@@ -31,12 +31,12 @@ Two independent processes:
 |--------|------|
 | `database.py` | SQLite via `ArtistTrackerDatabase`, wrapped in `DatabaseConcurrentWrapper` for thread safety. Holds users, artists, concerts, notifications_sent, muspy creds, Radicale config. |
 | `concert_search.py` | Async Ticketmaster searches per country, deduplication, DB persistence. |
-| `user_services.py` | Singleton initializers for Ticketmaster, Last.fm, and country services. `UserServices` class for per-user config. |
+| `user_services.py` | Singleton initializers for Ticketmaster, ListenBrainz, and country services. `UserServices` class for per-user config. |
 | `apis/ticketmaster.py` | Concert search with 24h file-based JSON cache in `./cache/ticketmaster/`. |
 | `apis/agenda.py` | Agendas completas por país (Ticketmaster y Resident Advisor), 24h de caché en `./cache/agenda/`; los artistas se cruzan en local. |
 | `apis/muspy_service.py` | Muspy REST API client (artist list, releases, sync). Basic HTTP auth. |
 | `apis/radicale.py` | CalDAV client for Radicale. `RadicaleClient` pushes ICS events via HTTP PUT. `push_events_bulk()` for batch upload. |
-| `apis/lastfm.py` | Last.fm API — used only for artist metadata enrichment (genres, listeners), **not** for importing artists. |
+| `apis/listenbrainz.py` | Artistas más escuchados de un usuario (`/listenbrainz`, alias `/lastfm`). API pública sin clave; tarda unos 8 s. |
 | `apis/mb_artist_info.py` | MusicBrainz artist lookup and metadata (MBID, formed year, etc.). 30-day persistent JSON cache. |
 | `handlers/muspy_handlers.py` | Muspy login ConversationHandler (3-step: email → password → userid) and Muspy panel callbacks. |
 | `handlers/calendar_handlers.py` | `/cal` command: generates ICS files for concerts and releases, and pushes events to Radicale via `RadicaleClient`. |
@@ -93,6 +93,13 @@ más artistas no cuesta más peticiones.
 
 Tests sin red: `python -m unittest discover tests`.
 
+### Last.fm
+
+Desde dic. 2026 su API solo sirve para enviar scrobbles. La importación usa ListenBrainz y la
+ficha de `/info`, `lastfm-compat` (`LASTFM_API_URL`). La tabla `user_lastfm`, los callbacks y los
+campos conservan el nombre; `user_lastfm.servicio` distingue los usuarios antiguos de Last.fm,
+que no se reutilizan porque en ListenBrainz el mismo nombre puede ser de otra persona.
+
 ### Songkick (por usuario)
 
 `apis/songkick.py` lee `calendars.ics?filter=tracked_artist` (sin el filtro da «Your Plans», los
@@ -136,7 +143,6 @@ Calendar URL format: `{base_url}/{username}/{calendar}/`.
 
 File-based JSON cache in `./cache/`:
 - `ticketmaster/`: per-artist per-country, 24h TTL
-- `lastfm/`: per-username per-period, 24h TTL
 - MusicBrainz: single persistent JSON file, 30-day TTL
 
 ## `email_concerts.py` — conciertos por correo (Bandsintown/Dice.fm/RA)

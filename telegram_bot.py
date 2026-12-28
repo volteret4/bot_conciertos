@@ -41,7 +41,7 @@ from apis.muspy_service import MuspyService
 from apis.country_state_city import CountryCityService
 # MÓDULOS
 from database import ArtistTrackerDatabase
-from user_services import UserServices, initialize_concert_services, initialize_country_service, initialize_lastfm_service, validate_services, get_services
+from user_services import UserServices, initialize_concert_services, initialize_country_service, initialize_listenbrainz_service, validate_services, get_services
 from concert_search import search_concerts_for_artist, format_concerts_message, format_single_artist_concerts_complete, split_long_message
 # cal
 from handlers.calendar_handlers import CalendarHandlers
@@ -1107,29 +1107,29 @@ async def config_callback_handler(update: Update, context: ContextTypes.DEFAULT_
         await query.edit_message_text("❌ Error procesando la solicitud.")
 
 
-# CORRECCIÓN CON DEBUG para Last.fm
+# CORRECCIÓN CON DEBUG para ListenBrainz
 
 # ===========================
 # 1. CORRECCIÓN en handle_lastfm_period_selection en handlers_helpers.py
 # ===========================
 
 async def handle_lastfm_period_selection(query, user: Dict, period: str, services, database):
-    """Maneja la selección de período de Last.fm - VERSIÓN CON DEBUG"""
+    """Maneja la selección de período de ListenBrainz - VERSIÓN CON DEBUG"""
     import logging
     logger = logging.getLogger(__name__)
 
     logger.info(f"=== handle_lastfm_period_selection: usuario {user['id']}, período {period} ===")
 
-    lastfm_service = services.get('lastfm_service')
+    listenbrainz_service = services.get('listenbrainz_service')
 
-    if not lastfm_service:
-        await query.edit_message_text("❌ Servicio de Last.fm no disponible.")
+    if not listenbrainz_service:
+        await query.edit_message_text("❌ Servicio de ListenBrainz no disponible.")
         return
 
-    # Obtener usuario de Last.fm
+    # Obtener usuario de ListenBrainz
     lastfm_user = database.get_user_lastfm(user['id'])
     if not lastfm_user:
-        await query.edit_message_text("❌ No tienes usuario de Last.fm configurado.")
+        await query.edit_message_text("❌ No tienes usuario de ListenBrainz configurado.")
         return
 
     username = lastfm_user['lastfm_username']
@@ -1138,7 +1138,7 @@ async def handle_lastfm_period_selection(query, user: Dict, period: str, service
     logger.info(f"Usuario: {username}, límite: {sync_limit}")
 
     # Mensaje de estado
-    period_name = lastfm_service.get_period_display_name(period)
+    period_name = listenbrainz_service.get_period_display_name(period)
     await query.edit_message_text(
         f"🔍 Obteniendo top artistas de {username} ({period_name})...\n"
         f"Esto puede tardar un momento."
@@ -1146,8 +1146,9 @@ async def handle_lastfm_period_selection(query, user: Dict, period: str, service
 
     try:
         logger.info("Llamando a get_top_artists...")
-        # Obtener artistas de Last.fm
-        artists, status_message = lastfm_service.get_top_artists(username, period, sync_limit)
+        # Obtener artistas de ListenBrainz
+        artists, status_message = await asyncio.to_thread(
+            listenbrainz_service.get_top_artists, username, period, sync_limit)
 
         logger.info(f"Resultado get_top_artists: {len(artists)} artistas")
         logger.info(f"Status: {status_message}")
@@ -1173,7 +1174,7 @@ async def handle_lastfm_period_selection(query, user: Dict, period: str, service
         logger.info("Página mostrada correctamente")
 
     except Exception as e:
-        logger.error(f"Error obteniendo artistas de Last.fm: {e}")
+        logger.error(f"Error obteniendo artistas de ListenBrainz: {e}")
         import traceback
         logger.error(f"Traceback completo: {traceback.format_exc()}")
 
@@ -1189,7 +1190,7 @@ async def handle_lastfm_period_selection(query, user: Dict, period: str, service
 
 async def show_lastfm_artists_page(query, user: Dict, period: str, artists: List[Dict],
                                   page: int = 0, services: Dict = None):
-    """Muestra una página de artistas de Last.fm con paginación - VERSIÓN CON DEBUG"""
+    """Muestra una página de artistas de ListenBrainz con paginación - VERSIÓN CON DEBUG"""
     import logging
     logger = logging.getLogger(__name__)
 
@@ -1197,7 +1198,7 @@ async def show_lastfm_artists_page(query, user: Dict, period: str, artists: List
 
     from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 
-    lastfm_service = services.get('lastfm_service') if services else None
+    listenbrainz_service = services.get('listenbrainz_service') if services else None
 
     artists_per_page = 15
     total_pages = (len(artists) + artists_per_page - 1) // artists_per_page
@@ -1214,7 +1215,7 @@ async def show_lastfm_artists_page(query, user: Dict, period: str, artists: List
     logger.info(f"Mostrando artistas {start_idx}-{end_idx} de {len(artists)}")
 
     # Obtener nombre del período
-    period_name = lastfm_service.get_period_display_name(period) if lastfm_service else period
+    period_name = listenbrainz_service.get_period_display_name(period) if listenbrainz_service else period
 
     # Obtener username de la base de datos
     try:
@@ -1319,12 +1320,12 @@ async def show_lastfm_artists_page(query, user: Dict, period: str, artists: List
             parse_mode='Markdown',
             reply_markup=InlineKeyboardMarkup(keyboard)
         )
-        logger.info("Mensaje de Last.fm enviado correctamente")
+        logger.info("Mensaje de ListenBrainz enviado correctamente")
     except Exception as e:
-        logger.error(f"Error enviando mensaje de Last.fm: {e}")
+        logger.error(f"Error enviando mensaje de ListenBrainz: {e}")
         import traceback
         logger.error(f"Traceback: {traceback.format_exc()}")
-        await query.edit_message_text("❌ Error mostrando artistas de Last.fm.")
+        await query.edit_message_text("❌ Error mostrando artistas de ListenBrainz.")
 
 # ===========================
 # 3. VERIFICAR en lastfm_callback_handler en telegram_bot.py
@@ -1332,12 +1333,12 @@ async def show_lastfm_artists_page(query, user: Dict, period: str, artists: List
 
 # Asegúrate de que esta función esté en telegram_bot.py:
 async def lastfm_callback_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """Maneja todos los callbacks de Last.fm - VERSIÓN CON DEBUG"""
+    """Maneja todos los callbacks de ListenBrainz - VERSIÓN CON DEBUG"""
     query = update.callback_query
     await query.answer()
 
     callback_data = query.data
-    logger.info(f"Last.fm callback recibido: {callback_data}")
+    logger.info(f"ListenBrainz callback recibido: {callback_data}")
 
     # Parsear callback data
     parts = callback_data.split("_")
@@ -1364,7 +1365,7 @@ async def lastfm_callback_handler(update: Update, context: ContextTypes.DEFAULT_
 
     try:
         if action == "cancel":
-            await query.edit_message_text("❌ Configuración de Last.fm cancelada.")
+            await query.edit_message_text("❌ Configuración de ListenBrainz cancelada.")
 
         elif action == "period":
             period = parts[2] if len(parts) > 2 else ""
@@ -1417,7 +1418,7 @@ async def lastfm_callback_handler(update: Update, context: ContextTypes.DEFAULT_
                 await query.edit_message_text(message, parse_mode='Markdown')
 
         elif action == "menu":
-            # Volver al menú principal de Last.fm
+            # Volver al menú principal de ListenBrainz
             lastfm_user = db.get_user_lastfm(user['id']) if db else None
             if lastfm_user:
                 # Crear fake_update para show_lastfm_menu
@@ -1427,7 +1428,7 @@ async def lastfm_callback_handler(update: Update, context: ContextTypes.DEFAULT_
                 })()
                 await show_lastfm_menu(fake_update, user, lastfm_user)
             else:
-                await query.edit_message_text("❌ No tienes usuario de Last.fm configurado.")
+                await query.edit_message_text("❌ No tienes usuario de ListenBrainz configurado.")
 
         else:
             await query.edit_message_text("❌ Acción no reconocida.")
@@ -2035,7 +2036,7 @@ async def handle_text_input(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
         return
 
-    # PRIORIDAD 4: Usuario de Last.fm
+    # PRIORIDAD 4: Usuario de ListenBrainz
     elif 'waiting_for_lastfm_user' in context.user_data:
         user_id = context.user_data['waiting_for_lastfm_user']
         lastfm_username = update.message.text.strip()
@@ -2045,31 +2046,30 @@ async def handle_text_input(update: Update, context: ContextTypes.DEFAULT_TYPE):
             pass
 
         if not lastfm_username:
-            await _lastfm_edit(context, "🎵 *Configuración de Last.fm*\n\n❌ Nombre de usuario no válido. Inténtalo de nuevo:")
+            await _lastfm_edit(context, "🎵 *Configuración de ListenBrainz*\n\n❌ Nombre de usuario no válido. Inténtalo de nuevo:")
             return
 
-        if not services.get('lastfm_service'):
-            await _lastfm_edit(context, "❌ Servicio de Last.fm no disponible.")
+        if not services.get('listenbrainz_service'):
+            await _lastfm_edit(context, "❌ Servicio de ListenBrainz no disponible.")
             del context.user_data['waiting_for_lastfm_user']
             return
 
-        await _lastfm_edit(context, f"🎵 *Configuración de Last.fm*\n\n🔍 Verificando usuario `{lastfm_username}`...")
+        await _lastfm_edit(context, f"🎵 *Configuración de ListenBrainz*\n\n🔍 Verificando usuario `{lastfm_username}`...")
 
         try:
-            if not services['lastfm_service'].check_user_exists(lastfm_username):
+            user_info = await asyncio.to_thread(services['listenbrainz_service'].get_user_info, lastfm_username)
+            if not user_info:
                 await _lastfm_edit(
                     context,
-                    f"🎵 *Configuración de Last.fm*\n\n"
-                    f"❌ El usuario `{lastfm_username}` no existe en Last.fm.\n"
+                    f"🎵 *Configuración de ListenBrainz*\n\n"
+                    f"❌ El usuario `{lastfm_username}` no existe en ListenBrainz.\n"
                     f"Verifica el nombre e inténtalo de nuevo:",
                 )
                 del context.user_data['waiting_for_lastfm_user']
                 return
 
-            user_info = services['lastfm_service'].get_user_info(lastfm_username)
-
             if db.set_user_lastfm(user_id, lastfm_username, user_info):
-                msg = f"✅ Usuario de Last.fm configurado: `{lastfm_username}`"
+                msg = f"✅ Usuario de ListenBrainz configurado: `{lastfm_username}`"
                 if user_info and user_info.get('playcount', 0) > 0:
                     msg += f"\n📊 Reproducciones: {user_info['playcount']:,}"
 
@@ -2077,21 +2077,21 @@ async def handle_text_input(update: Update, context: ContextTypes.DEFAULT_TYPE):
                     context,
                     msg,
                     reply_markup=InlineKeyboardMarkup([[
-                        InlineKeyboardButton("🎵 Abrir Last.fm", callback_data=f"lastfm_menu_{user_id}")
+                        InlineKeyboardButton("🎵 Abrir ListenBrainz", callback_data=f"lastfm_menu_{user_id}")
                     ]])
                 )
                 tg_user = update.effective_user
                 tg_username = (tg_user.username or str(tg_user.id)) if tg_user else str(user_id)
                 await admin_notify.notify_async(
                     "lastfm_conectado",
-                    f"Last.fm: `{lastfm_username}`",
+                    f"ListenBrainz: `{lastfm_username}`",
                     username=tg_username,
                 )
             else:
-                await _lastfm_edit(context, "❌ Error al configurar el usuario de Last.fm.")
+                await _lastfm_edit(context, "❌ Error al configurar el usuario de ListenBrainz.")
 
         except Exception as e:
-            logger.error(f"Error configurando usuario Last.fm: {e}")
+            logger.error(f"Error configurando usuario ListenBrainz: {e}")
             await _lastfm_edit(context, "❌ Error verificando el usuario. Inténtalo de nuevo.")
 
         del context.user_data['waiting_for_lastfm_user']
@@ -2174,7 +2174,7 @@ async def handle_text_input(update: Update, context: ContextTypes.DEFAULT_TYPE):
         del context.user_data['waiting_for_spotify_code']
         return
 
-    # PRIORIDAD 5: Cambio de límites (Last.fm/Spotify)
+    # PRIORIDAD 5: Cambio de límites (ListenBrainz/Spotify)
     elif 'waiting_for_lastfm_limit' in context.user_data:
         user_id = context.user_data['waiting_for_lastfm_limit']
         limit_text = update.message.text.strip()
@@ -2196,7 +2196,7 @@ async def handle_text_input(update: Update, context: ContextTypes.DEFAULT_TYPE):
                     context,
                     f"✅ Límite de sincronización establecido a {limit} artistas.",
                     reply_markup=InlineKeyboardMarkup([[
-                        InlineKeyboardButton("🔙 Volver a Last.fm", callback_data=f"lastfm_menu_{user_id}")
+                        InlineKeyboardButton("🔙 Volver a ListenBrainz", callback_data=f"lastfm_menu_{user_id}")
                     ]])
                 )
             else:
@@ -2239,7 +2239,7 @@ async def handle_text_input(update: Update, context: ContextTypes.DEFAULT_TYPE):
         return
 
 
-    # PRIORIDAD 4: Cambio de usuario de Last.fm
+    # PRIORIDAD 4: Cambio de usuario de ListenBrainz
     elif 'waiting_for_lastfm_change_user' in context.user_data:
         user_id = context.user_data['waiting_for_lastfm_change_user']
         lastfm_username = update.message.text.strip()
@@ -2249,31 +2249,31 @@ async def handle_text_input(update: Update, context: ContextTypes.DEFAULT_TYPE):
             pass
 
         if not lastfm_username:
-            await _lastfm_edit(context, "👤 *Cambiar usuario de Last.fm*\n\n❌ Nombre de usuario no válido. Inténtalo de nuevo:")
+            await _lastfm_edit(context, "👤 *Cambiar usuario de ListenBrainz*\n\n❌ Nombre de usuario no válido. Inténtalo de nuevo:")
             return
 
-        if not lastfm_service:
-            await _lastfm_edit(context, "❌ Servicio de Last.fm no disponible.")
+        listenbrainz_service = get_services().get('listenbrainz_service')
+        if not listenbrainz_service:
+            await _lastfm_edit(context, "❌ Servicio de ListenBrainz no disponible.")
             del context.user_data['waiting_for_lastfm_change_user']
             return
 
-        await _lastfm_edit(context, f"👤 *Cambiar usuario de Last.fm*\n\n🔍 Verificando usuario `{lastfm_username}`...")
+        await _lastfm_edit(context, f"👤 *Cambiar usuario de ListenBrainz*\n\n🔍 Verificando usuario `{lastfm_username}`...")
 
         try:
-            if not lastfm_service.check_user_exists(lastfm_username):
+            user_info = await asyncio.to_thread(listenbrainz_service.get_user_info, lastfm_username)
+            if not user_info:
                 await _lastfm_edit(
                     context,
-                    f"👤 *Cambiar usuario de Last.fm*\n\n"
-                    f"❌ El usuario `{lastfm_username}` no existe en Last.fm.\n"
+                    f"👤 *Cambiar usuario de ListenBrainz*\n\n"
+                    f"❌ El usuario `{lastfm_username}` no existe en ListenBrainz.\n"
                     f"Verifica el nombre e inténtalo de nuevo:",
                 )
                 del context.user_data['waiting_for_lastfm_change_user']
                 return
 
-            user_info = lastfm_service.get_user_info(lastfm_username)
-
             if db.set_user_lastfm(user_id, lastfm_username, user_info):
-                msg = f"✅ Usuario de Last.fm actualizado: `{lastfm_username}`"
+                msg = f"✅ Usuario de ListenBrainz actualizado: `{lastfm_username}`"
                 if user_info and user_info.get('playcount', 0) > 0:
                     msg += f"\n📊 Reproducciones: {user_info['playcount']:,}"
 
@@ -2281,14 +2281,14 @@ async def handle_text_input(update: Update, context: ContextTypes.DEFAULT_TYPE):
                     context,
                     msg,
                     reply_markup=InlineKeyboardMarkup([[
-                        InlineKeyboardButton("🔙 Volver a Last.fm", callback_data=f"lastfm_menu_{user_id}")
+                        InlineKeyboardButton("🔙 Volver a ListenBrainz", callback_data=f"lastfm_menu_{user_id}")
                     ]])
                 )
             else:
-                await _lastfm_edit(context, "❌ Error al actualizar el usuario de Last.fm.")
+                await _lastfm_edit(context, "❌ Error al actualizar el usuario de ListenBrainz.")
 
         except Exception as e:
-            logger.error(f"Error actualizando usuario Last.fm: {e}")
+            logger.error(f"Error actualizando usuario ListenBrainz: {e}")
             await _lastfm_edit(context, "❌ Error verificando el usuario. Inténtalo de nuevo.")
 
         del context.user_data['waiting_for_lastfm_change_user']
@@ -3741,13 +3741,12 @@ async def show_config_menu(update, user: Dict, edit_message: bool = False):
 # ===========================
 
 async def lastfm_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """Comando /lastfm - gestión de sincronización con Last.fm"""
+    """Comando /listenbrainz - gestión de sincronización con ListenBrainz"""
     services = get_services()
 
-    if not services.get('lastfm_service'):
+    if not services.get('listenbrainz_service'):
         await update.message.reply_text(
-            "❌ Servicio de Last.fm no disponible.\n"
-            "Contacta al administrador para configurar la API key."
+            "❌ Servicio de ListenBrainz no disponible."
         )
         return
 
@@ -3759,7 +3758,7 @@ async def lastfm_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text("❌ Error interno. Inténtalo de nuevo.")
         return
 
-    # Verificar si ya tiene usuario de Last.fm configurado
+    # Verificar si ya tiene usuario de ListenBrainz configurado
     lastfm_user = db.get_user_lastfm(user['id'])
 
     if not lastfm_user:
@@ -3771,12 +3770,13 @@ async def lastfm_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await show_lastfm_menu(update, user, lastfm_user)
 
 async def show_lastfm_setup(update, user: Dict, context = None):
-    """Muestra el setup inicial de Last.fm"""
+    """Muestra el setup inicial de ListenBrainz"""
     message = (
-        "🎵 *Configuración de Last.fm*\n\n"
-        "Para sincronizar tus artistas más escuchados desde Last.fm, "
+        "🎵 *Configuración de ListenBrainz*\n\n"
+        "Para sincronizar tus artistas más escuchados desde ListenBrainz, "
         "necesito tu nombre de usuario.\n\n"
-        "Envía tu nombre de usuario de Last.fm:"
+        "Envía tu nombre de usuario de ListenBrainz (listenbrainz.org). No vale el de Last.fm: "
+        "su API ya no deja leer datos, y aquí ese nombre puede ser de otra persona."
     )
 
     keyboard = [[InlineKeyboardButton("❌ Cancelar", callback_data=f"lastfm_cancel_{user['id']}")]]
@@ -3791,13 +3791,13 @@ async def show_lastfm_setup(update, user: Dict, context = None):
         context.user_data['lastfm_panel_msg'] = sent
 
 async def show_lastfm_menu(update, user: Dict, lastfm_user: Dict):
-    """Muestra el menú principal de Last.fm"""
+    """Muestra el menú principal de ListenBrainz"""
     username = lastfm_user['lastfm_username']
     playcount = lastfm_user.get('lastfm_playcount', 0)
     sync_limit = lastfm_user.get('sync_limit', 20)
 
     message = (
-        f"🎵 *Last.fm - {username}*\n\n"
+        f"🎵 *ListenBrainz - {username}*\n\n"
         f"📊 Reproducciones: {playcount:,}\n"
         f"🔢 Límite de sincronización: {sync_limit} artistas\n\n"
         f"Selecciona el período para sincronizar:"
@@ -3806,11 +3806,11 @@ async def show_lastfm_menu(update, user: Dict, lastfm_user: Dict):
     keyboard = [
         [
             InlineKeyboardButton("🌟 De siempre", callback_data=f"lastfm_period_overall_{user['id']}"),
-            InlineKeyboardButton("📅 Último año", callback_data=f"lastfm_period_12month_{user['id']}")
+            InlineKeyboardButton("📅 Este año", callback_data=f"lastfm_period_12month_{user['id']}")
         ],
         [
-            InlineKeyboardButton("📊 Último mes", callback_data=f"lastfm_period_1month_{user['id']}"),
-            InlineKeyboardButton("⚡ Última semana", callback_data=f"lastfm_period_7day_{user['id']}")
+            InlineKeyboardButton("📊 Mes pasado", callback_data=f"lastfm_period_1month_{user['id']}"),
+            InlineKeyboardButton("⚡ Semana pasada", callback_data=f"lastfm_period_7day_{user['id']}")
         ],
         [
             InlineKeyboardButton("🔢 Cambiar cantidad", callback_data=f"lastfm_limit_{user['id']}"),
@@ -3896,7 +3896,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "Recibirás cada semana:\n"
         "• 🎤 Conciertos próximos (Ticketmaster)\n"
         "• 💿 Nuevos lanzamientos (Muspy)\n\n"
-        "Añade artistas con `/addartist <nombre>` o importa desde `/lastfm` o `/muspy`.\n"
+        "Añade artistas con `/addartist <nombre>` o importa desde `/listenbrainz` o `/muspy`.\n"
         "Usa `/commands` para ver todos los comandos."
     )
     await update.message.reply_text(welcome, parse_mode='Markdown')
@@ -3934,7 +3934,7 @@ async def commands(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "/playlist — Generar playlist de lanzamientos recientes\n\n"
 
         "📥 *Importar artistas:*\n"
-        "/lastfm — Importar desde tus más escuchados en Last.fm\n\n"
+        "/listenbrainz — Importar desde tus más escuchados en ListenBrainz\n\n"
 
         "🔔 *Notificaciones semanales:*\n"
         "/notify — Ver configuración actual\n"
@@ -4819,7 +4819,7 @@ _SETUP_DONE_TEXT = (
     "• <code>/addcountry</code> — añadir más países\n"
     "• <code>/notify</code> — cambiar hora/día de notificaciones\n"
     "• <code>/muspy</code> — conectar Muspy (lanzamientos)\n"
-    "• <code>/lastfm</code> — importar artistas desde Last.fm\n"
+    "• <code>/listenbrainz</code> — importar artistas desde ListenBrainz\n"
     "• <code>/gcal</code> — conectar Google Calendar\n"
     "• <code>/radicale</code> — conectar servidor CalDAV\n\n"
     "Usa <code>/commands</code> para ver todos los comandos disponibles."
@@ -4827,10 +4827,10 @@ _SETUP_DONE_TEXT = (
 
 _SETUP_OPT_DESCRIPTIONS = {
     "lastfm": (
-        "🎵 <b>Last.fm</b>\n\n"
-        "Importa automáticamente tus artistas más escuchados en Last.fm directamente al bot, "
+        "🎵 <b>ListenBrainz</b>\n\n"
+        "Importa automáticamente tus artistas más escuchados en ListenBrainz directamente al bot, "
         "sin tener que añadirlos uno a uno.\n\n"
-        "Configúralo con /lastfm"
+        "Configúralo con /listenbrainz"
     ),
     "muspy": (
         "💿 <b>Muspy</b>\n\n"
@@ -4880,7 +4880,7 @@ def _setup_day_keyboard() -> InlineKeyboardMarkup:
 
 def _setup_optionals_keyboard() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup([
-        [InlineKeyboardButton("🎵 Last.fm", callback_data="setup_opt_lastfm"),
+        [InlineKeyboardButton("🎵 ListenBrainz", callback_data="setup_opt_lastfm"),
          InlineKeyboardButton("💿 Muspy", callback_data="setup_opt_muspy")],
         [InlineKeyboardButton("📅 Google Calendar", callback_data="setup_opt_gcal"),
          InlineKeyboardButton("📡 Radicale CalDAV", callback_data="setup_opt_radicale")],
@@ -6457,8 +6457,8 @@ def main():
     global country_state_city
     country_state_city = services.get('country_state_city')
 
-    # Inicializar servicio de Last.fm
-    initialize_lastfm_service()
+    # Inicializar servicio de ListenBrainz
+    initialize_listenbrainz_service()
 
     # Configurar MusicBrainz si está disponible
     user_agent = {
@@ -6575,7 +6575,7 @@ def main():
     application.add_handler(CommandHandler("ticketmaster", ticketmaster_command))
     application.add_handler(CallbackQueryHandler(ticketmaster_callback_handler, pattern="^tm_"))
     application.add_handler(CommandHandler("radicale", radicale_command))
-    application.add_handler(CommandHandler("lastfm", lastfm_command))
+    application.add_handler(CommandHandler(["listenbrainz", "lastfm"], lastfm_command))  # /lastfm: nombre antiguo
     application.add_handler(CallbackQueryHandler(lastfm_callback_handler, pattern="^lastfm_"))
 
     # ConversationHandler de /setup (wizard de configuración inicial)

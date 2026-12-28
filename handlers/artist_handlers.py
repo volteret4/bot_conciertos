@@ -26,7 +26,6 @@ from telegram.ext import ContextTypes
 logger = logging.getLogger(__name__)
 
 GENIUS_KEY = os.getenv('GENIUS_API_KEY', '')
-LASTFM_KEY = os.getenv('LASTFM_API_KEY', '')
 DISCOGS_TOKEN = os.getenv('DISCOGS_TOKEN', '')
 
 _LASTFM_BASE = os.environ.get("LASTFM_API_URL", "http://192.168.1.133:8770/2.0/")
@@ -37,13 +36,10 @@ _DISCOGS_UA = f"tumtumpa-bot/1.0 +{os.environ.get('MB_CONTACT', 'https://github.
 # ── helpers ──────────────────────────────────────────────────────────────────
 
 def _get_lastfm_artist_info(artist_name: str, mbid: str = '') -> Optional[Dict]:
-    """Fetch artist info from Last.fm (image, bio, stats, genres)."""
-    if not LASTFM_KEY:
-        return None
+    """Imagen, bio, estadísticas y géneros, de lastfm-compat (MusicBrainz, ListenBrainz y Wikipedia)."""
     try:
         params = {
             'method': 'artist.getInfo',
-            'api_key': LASTFM_KEY,
             'format': 'json',
             'autocorrect': 1,
         }
@@ -51,7 +47,7 @@ def _get_lastfm_artist_info(artist_name: str, mbid: str = '') -> Optional[Dict]:
             params['mbid'] = mbid
         else:
             params['artist'] = artist_name
-        r = requests.get(_LASTFM_BASE, params=params, timeout=8)
+        r = requests.get(_LASTFM_BASE, params=params, timeout=25)
         data = r.json()
         artist = data.get('artist')
         if not artist:

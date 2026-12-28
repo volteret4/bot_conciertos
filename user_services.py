@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 country_state_city = None
 ticketmaster_service = None
 agenda_service = None
-lastfm_service = None
+listenbrainz_service = None
 
 
 def initialize_concert_services():
@@ -66,42 +66,11 @@ def initialize_country_service(db_path: str = "artist_tracker.db"):
         return False
 
 
-def initialize_lastfm_service():
-    """Inicializa Last.fm (solo para enriquecimiento de metadatos, no para importar artistas)."""
-    global lastfm_service
-
-    LASTFM_API_KEY = os.environ.get("LASTFM_API_KEY")
-
-    if not LASTFM_API_KEY:
-        logger.warning("⚠️ LASTFM_API_KEY no configurada — enriquecimiento Last.fm deshabilitado")
-        return False
-
-    try:
-        from apis.lastfm import LastFmService
-    except ImportError:
-        logger.warning("⚠️ LastFmService no disponible")
-        return False
-
-    try:
-        BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-        CACHE_DIR = os.path.join(BASE_DIR, "cache")
-
-        lastfm_service = LastFmService(
-            api_key=LASTFM_API_KEY,
-            cache_dir=os.path.join(CACHE_DIR, "lastfm")
-        )
-
-        if lastfm_service.setup():
-            logger.info("✅ Servicio de Last.fm inicializado")
-            return True
-        else:
-            logger.error("❌ Error configurando Last.fm")
-            lastfm_service = None
-            return False
-    except Exception as e:
-        logger.error(f"❌ Error inicializando Last.fm: {e}")
-        lastfm_service = None
-        return False
+def initialize_listenbrainz_service():
+    """Importación de los artistas más escuchados. No necesita clave."""
+    global listenbrainz_service
+    from apis.listenbrainz import ListenBrainzService
+    listenbrainz_service = ListenBrainzService()
 
 
 def validate_services():
@@ -117,9 +86,6 @@ def validate_services():
     if not ticketmaster_service:
         issues.append("⚠️ Ticketmaster no inicializado")
 
-    if not lastfm_service:
-        issues.append("⚠️ Last.fm no inicializado (metadatos limitados)")
-
     for issue in issues:
         logger.warning(issue)
 
@@ -132,7 +98,7 @@ def get_services():
         'country_state_city': country_state_city,
         'ticketmaster_service': ticketmaster_service,
         'agenda_service': agenda_service,
-        'lastfm_service': lastfm_service,
+        'listenbrainz_service': listenbrainz_service,
     }
 
 

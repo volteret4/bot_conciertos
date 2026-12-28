@@ -207,22 +207,22 @@ async def handle_service_callback(query, action: str, user_id: int, parts: list,
 # ===========================
 
 async def handle_lastfm_period_selection(query, user: Dict, period: str, services, database):
-    """Maneja la selección de período de Last.fm - VERSIÓN CON DEBUG"""
+    """Maneja la selección de período de ListenBrainz - VERSIÓN CON DEBUG"""
     import logging
     logger = logging.getLogger(__name__)
 
     logger.info(f"=== handle_lastfm_period_selection: usuario {user['id']}, período {period} ===")
 
-    lastfm_service = services.get('lastfm_service')
+    listenbrainz_service = services.get('listenbrainz_service')
 
-    if not lastfm_service:
-        await query.edit_message_text("❌ Servicio de Last.fm no disponible.")
+    if not listenbrainz_service:
+        await query.edit_message_text("❌ Servicio de ListenBrainz no disponible.")
         return
 
-    # Obtener usuario de Last.fm
+    # Obtener usuario de ListenBrainz
     lastfm_user = database.get_user_lastfm(user['id'])
     if not lastfm_user:
-        await query.edit_message_text("❌ No tienes usuario de Last.fm configurado.")
+        await query.edit_message_text("❌ No tienes usuario de ListenBrainz configurado.")
         return
 
     username = lastfm_user['lastfm_username']
@@ -231,7 +231,7 @@ async def handle_lastfm_period_selection(query, user: Dict, period: str, service
     logger.info(f"Usuario: {username}, límite: {sync_limit}")
 
     # Mensaje de estado
-    period_name = lastfm_service.get_period_display_name(period)
+    period_name = listenbrainz_service.get_period_display_name(period)
     await query.edit_message_text(
         f"🔍 Obteniendo top artistas de {username} ({period_name})...\n"
         f"Esto puede tardar un momento."
@@ -239,8 +239,9 @@ async def handle_lastfm_period_selection(query, user: Dict, period: str, service
 
     try:
         logger.info("Llamando a get_top_artists...")
-        # Obtener artistas de Last.fm
-        artists, status_message = lastfm_service.get_top_artists(username, period, sync_limit)
+        # Obtener artistas de ListenBrainz
+        artists, status_message = await asyncio.to_thread(
+            listenbrainz_service.get_top_artists, username, period, sync_limit)
 
         logger.info(f"Resultado get_top_artists: {len(artists)} artistas")
         logger.info(f"Status: {status_message}")
@@ -266,7 +267,7 @@ async def handle_lastfm_period_selection(query, user: Dict, period: str, service
         logger.info("Página mostrada correctamente")
 
     except Exception as e:
-        logger.error(f"Error obteniendo artistas de Last.fm: {e}")
+        logger.error(f"Error obteniendo artistas de ListenBrainz: {e}")
         import traceback
         logger.error(f"Traceback completo: {traceback.format_exc()}")
 
@@ -279,8 +280,8 @@ async def handle_lastfm_period_selection(query, user: Dict, period: str, service
 
 
 async def handle_lastfm_do_sync(query, user: Dict, period: str, database, services):
-    """Realiza la sincronización de artistas de Last.fm usando MBID cuando esté disponible"""
-    lastfm_service = services.get('lastfm_service')
+    """Realiza la sincronización de artistas de ListenBrainz usando MBID cuando esté disponible"""
+    listenbrainz_service = services.get('listenbrainz_service')
 
     # Obtener artistas pendientes
     artists = database.get_pending_lastfm_sync(user['id'], period)
@@ -288,11 +289,11 @@ async def handle_lastfm_do_sync(query, user: Dict, period: str, database, servic
         await query.edit_message_text("❌ No hay sincronización pendiente.")
         return
 
-    period_name = lastfm_service.get_period_display_name(period) if lastfm_service else period
+    period_name = listenbrainz_service.get_period_display_name(period) if listenbrainz_service else period
 
     # Mensaje de estado
     await query.edit_message_text(
-        f"⏳ Sincronizando {len(artists)} artistas de Last.fm...\n"
+        f"⏳ Sincronizando {len(artists)} artistas de ListenBrainz...\n"
         f"Esto puede tardar un momento."
     )
 
@@ -315,7 +316,7 @@ async def handle_lastfm_do_sync(query, user: Dict, period: str, database, servic
             # Actualizar mensaje de progreso cada 5 artistas
             if processed % 5 == 0 or processed == total_artists:
                 progress_msg = (
-                    f"⏳ Sincronizando {total_artists} artistas de Last.fm...\n"
+                    f"⏳ Sincronizando {total_artists} artistas de ListenBrainz...\n"
                     f"Progreso: {processed}/{total_artists}\n"
                     f"✅ Añadidos: {added_count} | ⏭️ Ya seguidos: {skipped_count} | ❌ Errores: {error_count}"
                 )
@@ -347,10 +348,10 @@ async def handle_lastfm_do_sync(query, user: Dict, period: str, database, servic
                             'type': '',
                             'country': '',
                             'disambiguation': '',
-                            'score': 100  # Score alto porque viene de Last.fm
+                            'score': 100  # Score alto porque viene de ListenBrainz
                         }
 
-                        # Añadir información extra de Last.fm si está disponible
+                        # Añadir información extra de ListenBrainz si está disponible
                         if 'genres' in artist_data:
                             candidate['genres'] = artist_data['genres']
                         if 'listeners' in artist_data:
@@ -403,7 +404,7 @@ async def handle_lastfm_do_sync(query, user: Dict, period: str, database, servic
 
         # Mensaje de resultado detallado
         message = (
-            f"✅ *Sincronización de Last.fm completada*\n\n"
+            f"✅ *Sincronización de ListenBrainz completada*\n\n"
             f"📊 Período: {period_name}\n"
             f"➕ Artistas añadidos: {added_count}\n"
             f"⏭️ Ya seguidos: {skipped_count}\n"
@@ -422,12 +423,12 @@ async def handle_lastfm_do_sync(query, user: Dict, period: str, database, servic
 
         message += f"\nUsa `/list` para ver todos tus artistas seguidos."
 
-        keyboard = [[{"text": "🔙 Volver a Last.fm", "callback_data": f"lastfm_menu_{user['id']}"}]]
+        keyboard = [[{"text": "🔙 Volver a ListenBrainz", "callback_data": f"lastfm_menu_{user['id']}"}]]
 
         return message, keyboard
 
     except Exception as e:
-        logger.error(f"Error en sincronización de Last.fm: {e}")
+        logger.error(f"Error en sincronización de ListenBrainz: {e}")
         return "❌ Error durante la sincronización. Inténtalo de nuevo.", []
 
 async def handle_lastfm_change_limit(query, user: Dict, context):
@@ -448,10 +449,10 @@ async def handle_lastfm_change_limit(query, user: Dict, context):
     return message, keyboard
 
 async def handle_lastfm_change_user(query, user: Dict, context):
-    """Maneja el cambio de usuario de Last.fm"""
+    """Maneja el cambio de usuario de ListenBrainz"""
     message = (
-        "👤 *Cambiar usuario de Last.fm*\n\n"
-        "Envía tu nuevo nombre de usuario de Last.fm:"
+        "👤 *Cambiar usuario de ListenBrainz*\n\n"
+        "Envía tu nuevo nombre de usuario de ListenBrainz:"
     )
 
     keyboard = [[{"text": "❌ Cancelar", "callback_data": f"lastfm_cancel_{user['id']}"}]]
@@ -906,7 +907,7 @@ async def show_artists_without_pagination(update, followed_artists: List[Dict], 
 
 async def show_lastfm_artists_page(query, user: Dict, period: str, artists: List[Dict],
                                   page: int = 0, services: Dict = None):
-    """Muestra una página de artistas de Last.fm con paginación - VERSIÓN CON DEBUG"""
+    """Muestra una página de artistas de ListenBrainz con paginación - VERSIÓN CON DEBUG"""
     import logging
     logger = logging.getLogger(__name__)
 
@@ -914,7 +915,7 @@ async def show_lastfm_artists_page(query, user: Dict, period: str, artists: List
 
     from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 
-    lastfm_service = services.get('lastfm_service') if services else None
+    listenbrainz_service = services.get('listenbrainz_service') if services else None
 
     artists_per_page = 15
     total_pages = (len(artists) + artists_per_page - 1) // artists_per_page
@@ -931,7 +932,7 @@ async def show_lastfm_artists_page(query, user: Dict, period: str, artists: List
     logger.info(f"Mostrando artistas {start_idx}-{end_idx} de {len(artists)}")
 
     # Obtener nombre del período
-    period_name = lastfm_service.get_period_display_name(period) if lastfm_service else period
+    period_name = listenbrainz_service.get_period_display_name(period) if listenbrainz_service else period
 
     # Obtener username de la base de datos
     try:
@@ -1036,12 +1037,12 @@ async def show_lastfm_artists_page(query, user: Dict, period: str, artists: List
             parse_mode='Markdown',
             reply_markup=InlineKeyboardMarkup(keyboard)
         )
-        logger.info("Mensaje de Last.fm enviado correctamente")
+        logger.info("Mensaje de ListenBrainz enviado correctamente")
     except Exception as e:
-        logger.error(f"Error enviando mensaje de Last.fm: {e}")
+        logger.error(f"Error enviando mensaje de ListenBrainz: {e}")
         import traceback
         logger.error(f"Traceback: {traceback.format_exc()}")
-        await query.edit_message_text("❌ Error mostrando artistas de Last.fm.")
+        await query.edit_message_text("❌ Error mostrando artistas de ListenBrainz.")
 
 
 

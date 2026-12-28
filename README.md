@@ -6,7 +6,7 @@ Bot de Telegram para seguir conciertos y lanzamientos de álbumes de tus artista
 
 - **Conciertos**: busca próximos conciertos en Ticketmaster, Resident Advisor, Conciertos.Club y EscenaenSevilla, filtrando por país
 - **Lanzamientos**: sincroniza con Muspy para recibir alertas de nuevos álbumes
-- **Metadatos de artistas**: enriquece con Last.fm (géneros, oyentes) y MusicBrainz (MBID, año de formación)
+- **Metadatos de artistas**: enriquece con lastfm-compat (géneros, oyentes) y MusicBrainz (MBID, año de formación)
 - **Calendario**: exporta eventos como archivo `.ics` o los empuja directamente a un servidor CalDAV (Radicale) o a Google Calendar
 - **Notificaciones semanales**: envía un resumen semanal configurable por día y hora
 - **Búsqueda en YouTube**: enlaza vídeos de artistas
@@ -18,7 +18,6 @@ Qué cubre cada fuente y qué tiene que hacer cada usuario: **[docs/FUENTES.md](
 - Python 3.10+
 - Una cuenta de Telegram y un bot creado con [@BotFather](https://t.me/BotFather)
 - API key de [Ticketmaster](https://developer.ticketmaster.com/)
-- API key de [Last.fm](https://www.last.fm/api)
 - *(Opcional)* Cuenta en [Muspy](https://muspy.com/) para lanzamientos
 - *(Opcional)* Servidor [Radicale](https://radicale.org/) para CalDAV
 - *(Opcional)* Credenciales OAuth2 de Google para Google Calendar
@@ -38,7 +37,6 @@ Crea un archivo `.env` en la raíz del proyecto:
 ```env
 TELEGRAM_BOT_CONCIERTOS=<token del bot>
 TICKETMASTER_API_KEY=<api key>
-LASTFM_API_KEY=<api key>
 
 # Opcional — API de países/ciudades
 COUNTRY_CITY_API_KEY=<api key>
@@ -80,6 +78,7 @@ sudo systemctl enable --now bot_conciertos bot_notifications
 | `/country` | Configurar países para filtrar conciertos |
 | `/notify HH:MM` | Establecer hora de notificación semanal |
 | `/notify day N` | Establecer día (0=Lun … 6=Dom) |
+| `/listenbrainz` | Importar tus artistas más escuchados (`/lastfm` sigue funcionando) |
 | `/muspy` | Conectar cuenta Muspy (importar/exportar artistas y lanzamientos) |
 | `/songkick <usuario>` | Añadir los conciertos de una cuenta de Songkick |
 | `/cal` | Descargar `.ics` o empujar eventos al calendario |
@@ -100,7 +99,7 @@ apis/
   muspy_service.py    # Cliente REST de Muspy
   radicale.py         # Cliente CalDAV (WebDAV PUT/PROPFIND)
   google_calendar.py  # Integración Google Calendar via OAuth2
-  lastfm.py           # Metadatos de artistas (géneros, oyentes)
+  listenbrainz.py     # Importar los artistas más escuchados
   mb_artist_info.py   # Lookup MusicBrainz con caché de 30 días
   youtube_search.py   # Búsqueda de vídeos en YouTube
 handlers/
@@ -114,7 +113,6 @@ handlers/
 Los datos se cachean en `./cache/` para evitar llamadas innecesarias a las APIs:
 
 - `cache/ticketmaster/` — por artista y país, TTL de 24 horas
-- `cache/lastfm/` — por usuario y período, TTL de 24 horas
 - MusicBrainz — archivo JSON único, TTL de 30 días
 
 ## Instalación con Docker Compose

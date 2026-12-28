@@ -235,7 +235,12 @@ class ArtistTrackerDatabase:
                 )
             """)
 
-            # Tabla para almacenar selecciones pendientes de Last.fm
+            # Los nombres anteriores a dic. 2026 son de Last.fm: en ListenBrainz pueden ser de otra persona
+            cursor.execute("PRAGMA table_info(user_lastfm)")
+            if 'servicio' not in [col[1] for col in cursor.fetchall()]:
+                cursor.execute("ALTER TABLE user_lastfm ADD COLUMN servicio TEXT DEFAULT 'lastfm'")
+
+            # Tabla para almacenar selecciones pendientes de ListenBrainz
             cursor.execute("""
                 CREATE TABLE IF NOT EXISTS pending_lastfm_sync (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -1341,7 +1346,7 @@ class ArtistTrackerDatabase:
 
     def set_user_lastfm(self, user_id: int, lastfm_username: str, user_info: dict = None) -> bool:
         """
-        Establece el usuario de Last.fm para un usuario
+        Establece el usuario de ListenBrainz (la tabla y los campos conservan el nombre antiguo)
 
         Args:
             user_id: ID del usuario
@@ -1363,9 +1368,13 @@ class ArtistTrackerDatabase:
                 registered = user_info.get('registered', '')
 
             cursor.execute("""
-                INSERT OR REPLACE INTO user_lastfm
-                (user_id, lastfm_username, lastfm_playcount, lastfm_registered, updated_at)
-                VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)
+                INSERT INTO user_lastfm
+                (user_id, lastfm_username, lastfm_playcount, lastfm_registered, servicio, updated_at)
+                VALUES (?, ?, ?, ?, 'listenbrainz', CURRENT_TIMESTAMP)
+                ON CONFLICT(user_id) DO UPDATE SET
+                    lastfm_username = excluded.lastfm_username, lastfm_playcount = excluded.lastfm_playcount,
+                    lastfm_registered = excluded.lastfm_registered, servicio = excluded.servicio,
+                    updated_at = CURRENT_TIMESTAMP
             """, (user_id, lastfm_username, playcount, registered))
 
             conn.commit()
@@ -1380,7 +1389,7 @@ class ArtistTrackerDatabase:
 
     def get_user_lastfm(self, user_id: int) -> Optional[Dict]:
         """
-        Obtiene el usuario de Last.fm asociado
+        Obtiene el usuario de ListenBrainz asociado (None si solo tiene uno antiguo de Last.fm)
 
         Args:
             user_id: ID del usuario
@@ -1392,7 +1401,7 @@ class ArtistTrackerDatabase:
         cursor = conn.cursor()
 
         try:
-            cursor.execute("SELECT * FROM user_lastfm WHERE user_id = ?", (user_id,))
+            cursor.execute("SELECT * FROM user_lastfm WHERE user_id = ? AND servicio = 'listenbrainz'", (user_id,))
             row = cursor.fetchone()
 
             if row:

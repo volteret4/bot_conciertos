@@ -13,7 +13,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from apis import agenda, mb_artist_info, mb_pendientes, songkick
+from apis import agenda, listenbrainz, mb_artist_info, mb_pendientes, songkick
 from apis.muspy_service import MuspyService
 from database import ArtistTrackerDatabase
 from notifications import WeeklyNotificationService
@@ -218,6 +218,42 @@ class SongkickDbTest(DbTest):
         self.assertIn('KaseO', text)
         self.assertIn('Songkick', text)
         self.assertNotIn('Leeds', text)
+
+
+
+class ListenBrainzTest(DbTest):
+    def test_old_lastfm_name_is_not_reused(self):
+        self.db.add_user('ana', 10)
+        user = self.db.get_user_by_chat_id(10)['id']
+        con = sqlite3.connect(self.path)
+        con.execute("INSERT INTO user_lastfm (user_id, lastfm_username, sync_limit) VALUES (?, 'vieja', 150)", (user,))
+        con.commit()
+        self.assertIsNone(self.db.get_user_lastfm(user))
+        self.db.set_user_lastfm(user, 'nueva', {'playcount': 3})
+        row = self.db.get_user_lastfm(user)
+        self.assertEqual((row['lastfm_username'], row['sync_limit'], row['lastfm_playcount']), ('nueva', 150, 3))
+
+    def test_top_artists_pages(self):
+        def get(url, params, headers, timeout):
+            rows = [{'artist_name': f'A{i}', 'artist_mbid': MBID, 'listen_count': 1}
+                    for i in range(params['offset'], min(130, params['offset'] + params['count']))]
+            return reply({'payload': {'artists': rows, 'total_artist_count': 130}})
+        service = listenbrainz.ListenBrainzService()
+        with mock.patch.object(listenbrainz.requests, 'get', side_effect=get) as call:
+            artists, _ = service.get_top_artists('x', '12month', 150)
+        self.assertEqual((len(artists), call.call_count, artists[-1]['rank']), (130, 2, 130))
+        self.assertEqual(call.call_args.kwargs['params']['range'], 'this_year')
+
+    def test_missing_user_empty_period_and_outage(self):
+        service = listenbrainz.ListenBrainzService()
+        with mock.patch.object(listenbrainz.requests, 'get', return_value=reply({}, 404)):
+            self.assertIsNone(service.get_user_info('x'))
+            self.assertIn('no existe', service.get_top_artists('x')[1])
+        with mock.patch.object(listenbrainz.requests, 'get', return_value=reply({}, 204)):
+            self.assertIn('sin estadísticas', service.get_top_artists('x')[1])
+        with mock.patch.object(listenbrainz.requests, 'get', side_effect=requests.ConnectionError):
+            self.assertIn('no responde', service.get_top_artists('x')[1])
+            self.assertRaises(requests.RequestException, service.get_user_info, 'x')
 
 
 if __name__ == '__main__':

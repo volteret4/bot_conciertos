@@ -18,7 +18,9 @@ Las cuatro primeras fuentes funcionan solas. Solo hace falta que el bot sepa a q
 2. Elige tu país, o envía `/country ES`. Conciertos.Club y EscenaenSevilla solo se usan con España.
 3. Añade artistas:
    - de uno en uno: `/addartist Los Enemigos`
-   - desde Last.fm, con los que más escuchas: `/lastfm`
+   - desde [ListenBrainz](https://listenbrainz.org/), con los que más escuchas: `/listenbrainz`.
+     No vale el usuario de Last.fm, que ya no deja leer datos; ListenBrainz permite importar tu
+     historial de Last.fm desde sus ajustes, si esa opción sigue disponible
    - desde un `.txt` con un artista por línea: `/cargar_txt`
 4. Elige cuándo quieres el resumen semanal: `/notify day 0` (0 = lunes … 6 = domingo) y `/notify 09:00`.
 
@@ -70,6 +72,8 @@ Añade los conciertos de los artistas que sigas en Songkick, aunque no los sigas
 Salen en el resumen semanal los que no den ya las otras fuentes. `/show`, `/search` y `/cal` no los
 incluyen. `/songkick` a secas los vuelve a consultar, y `/songkick off` lo desconecta.
 
+- Para no seguirlos uno a uno, la app de Songkick importa los artistas de la música guardada en el
+  móvil. `tools/audios_songkick.py carpeta < artistas.txt` crea un audio mudo por artista.
 - La lista de Songkick va aparte: lo que añadas al bot no pasa a Songkick, ni al revés.
 - El calendario se lee sin contraseña: quien sepa tu usuario puede ver a qué artistas sigues.
 
