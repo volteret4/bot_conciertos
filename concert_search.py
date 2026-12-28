@@ -9,6 +9,7 @@ from datetime import datetime
 from typing import List, Dict, Optional, Tuple
 from telegram import InlineKeyboardMarkup, InlineKeyboardButton
 
+from apis import songkick
 from apis.agenda import merge_concerts
 
 logger = logging.getLogger(__name__)
@@ -83,6 +84,72 @@ async def search_concerts_for_artist(
 
     logger.info(f"Búsqueda completada para {artist_name}: {len(unique)} conciertos únicos")
     return unique
+
+
+def user_concerts(db, user: Dict, artist_names: List[str], countries: set, agenda=None,
+                  found: Optional[List[Dict]] = None) -> Tuple[Dict[str, List[Dict]], str]:
+    """
+    Todos los conciertos futuros de esos artistas en los países del usuario: los guardados en la
+    BD, los de las agendas y los de su Songkick (de cualquier artista que siga allí). Con found se
+    parte de esos conciertos en vez de la BD y las agendas. Un artista y día repetidos en varias
+    fuentes salen una vez.
+
+    Hace peticiones de red: desde el bot, llamarla en un hilo. Devuelve ({artista: conciertos},
+    aviso si Songkick ha fallado).
+    """
+    today = datetime.now().date().isoformat()
+    wanted = {c.upper() for c in countries if c}
+    names = {n.lower(): n for n in artist_names}
+    sources: Dict[str, Dict[str, List[Dict]]] = {}   # artista → fuente → conciertos
+
+    def add(concert: Dict, name: str) -> None:
+        here = {(concert.get('country_code') or '').upper(), (concert.get('country') or '').upper()}
+        if (concert.get('date') or '') >= today and wanted & here:
+            sources.setdefault(name, {}).setdefault(concert.get('source') or '', []).append(
+                {**concert, 'artist_name': name})
+
+    if found is None:
+        with db.get_connection_context() as conn:
+            rows = conn.execute("SELECT * FROM concerts WHERE date >= ? ORDER BY date", (today,)).fetchall()
+        for row in map(dict, rows):
+            name = names.get((row['artist_name'] or '').lower())
+            if name:
+                add(row, name)
+        for name in names.values() if agenda else ():
+            for code in sorted(wanted):
+                for concert in agenda.search_concerts(name, code):
+                    add(concert, name)
+    else:
+        for concert in found:
+            name = concert.get('artist_name') or concert.get('artist') or 'Artista desconocido'
+            add(concert, names.get(name.lower(), name))
+
+    by_artist = {name: sorted(merge_concerts(*by_source.values()), key=lambda c: c['date'])
+                 for name, by_source in sources.items()}
+    note = ''
+    if user.get('songkick_user'):
+        try:
+            upcoming = [c for c in songkick.get_concerts(user['songkick_user']) if c['date'] >= today]
+            songkick.merge_into(by_artist, upcoming, list(artist_names), countries)
+        except songkick.SongkickError as e:
+            logger.warning(f"Songkick, usuario {user.get('id')}: {e}")
+            note = f"⚠️ Faltan los de Songkick: {e}."
+    return by_artist, note
+
+
+def concert_messages(by_artist: Dict[str, List[Dict]], max_length: int = 3900, per_artist: int = 10) -> List[str]:
+    """Los conciertos por artista, el más próximo primero, en los menos mensajes posibles."""
+    messages, current = [], ''
+    for artist, concerts in sorted(by_artist.items(), key=lambda item: item[1][0]['date']):
+        lines = [f"*{_esc(artist)}*"] + [_format_concert_line(c) for c in concerts[:per_artist]]
+        if len(concerts) > per_artist:
+            lines.append(f"...y {len(concerts) - per_artist} más")
+        block = '\n'.join(lines)
+        if current and len(current) + len(block) + 2 > max_length:
+            messages.append(current)
+            current = ''
+        current += ('\n\n' if current else '') + block
+    return messages + ([current] if current else [])
 
 
 async def _search_ticketmaster(artist_name: str, country_code: str, ticketmaster_service) -> List[Dict]:

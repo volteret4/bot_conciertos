@@ -7,6 +7,7 @@ import re
 import sys
 import tempfile
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 from unittest import mock
 
@@ -124,6 +125,40 @@ class MenuTest(unittest.IsolatedAsyncioTestCase):
         await self.write('/addcountry Portugal')
         self.assertEqual([b.split('_')[2] for b in self.buttons(await self.write('/removecountry')) if 'delete' in b],
                          ['FR', 'PT'])
+
+    async def test_show_joins_every_source_once(self):
+        day = (date.today() + timedelta(days=30)).isoformat()
+        base = {'venue': 'Sala', 'city': 'Sevilla', 'country': 'Spain', 'country_code': 'ES', 'date': day, 'time': '', 'url': ''}
+
+        class Agenda:
+            def search_concerts(self, name, code):
+                return [{**base, 'artist': name, 'source': 'Conciertos.Club'}] if name in ('Kase.O', 'Triana') else []
+        await self.write('/start')
+        db = telegram_bot.db
+        uid = db.get_user_by_chat_id(UID)['id']
+        await self.write('/addcountry España')
+        for name in ('Kase.O', 'Triana', 'Los Planetas'):
+            with db.get_connection_context() as conn:
+                artist = conn.execute('INSERT INTO artists (name) VALUES (?)', (name,)).lastrowid
+                conn.execute('INSERT INTO user_followed_artists (user_id, artist_id) VALUES (?, ?)', (uid, artist))
+                conn.commit()
+        db.save_concert({**base, 'artist_name': 'Los Planetas', 'source': 'Resident Advisor'})
+        db.set_songkick_user(uid, 'ana')
+        found = [{**base, 'artist_name': n, 'name': n, 'source': 'Songkick'} for n in ('KaseO', 'Medina Azahara')]
+        found.append({**base, 'artist_name': 'Fuera', 'country': 'Germany', 'country_code': 'DE', 'source': 'Songkick'})
+        with mock.patch.object(telegram_bot, 'get_services', return_value={'agenda_service': Agenda()}), \
+             mock.patch('user_services.get_services', return_value={'agenda_service': Agenda()}), \
+             mock.patch('apis.songkick.get_concerts', return_value=found):
+            sent = [m['text'] for m in await self.write('/show')]
+            one = [m['text'] for m in await self.write('/showartist Triana')]
+            events = await telegram_bot.calendar_handlers._fetch_concerts(UID, uid, {'ES'})
+        self.assertEqual(len(sent), 3)
+        for name in ('Kase.O', 'Triana', 'Los Planetas', 'Medina Azahara'):
+            self.assertEqual(sent[1].count(f'*{name}*'), 1, name)
+        self.assertNotIn('Fuera', sent[1])
+        self.assertIn('4 conciertos de 4 artistas', sent[2])
+        self.assertIn('Conciertos.Club', one[-1])
+        self.assertEqual(len(events), 4)
 
     async def test_command_or_cancel_forgets_the_question(self):
         for step in (lambda: self.write('/help'), lambda: self.press('menu_cancelar')):

@@ -160,7 +160,9 @@ escuchados primero, y puede tardar unos minutos.
 La app de Songkick importa los artistas de la música guardada en el móvil. Si ya tienes allí tu
 música, basta con importarla desde la app y dar permiso para leer el audio.
 
-Si no, se puede crear un audio mudo por artista. Hacen falta un ordenador con Python y
+Si no, se puede crear un audio mudo por artista. Lo más fácil es
+[hacerlo desde el navegador del móvil](https://volteret4.github.io/bot_conciertos/artistas/a-songkick/). Para
+hacerlo con el script hacen falta un ordenador con Python y
 [ffmpeg](https://ffmpeg.org/), y este repositorio descargado:
 
 1. Escribe `artistas.txt` con un artista por línea, los más importantes primero, o

@@ -18,8 +18,8 @@ Para buscarlos, envía `/conciertos` y elige con los botones. También puedes es
 
 | Quiero… | Envía |
 |---|---|
-| Buscar conciertos ahora | `/search` |
-| Ver los que ya ha encontrado | `/show` |
+| Ver los conciertos de mis artistas | `/show` |
+| Buscarlos a fondo, uno por uno (tarda bastante) | `/search` |
 | Buscar los de un solo artista | `/searchartist Metallica` |
 
 ## Añadir Songkick

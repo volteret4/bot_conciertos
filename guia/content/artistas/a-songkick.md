@@ -15,9 +15,29 @@ Solo cuentan las canciones guardadas como archivos en el móvil, no lo que escuc
 
 ## Si no tienes música en el móvil
 
-Lo más sencillo es seguir a mano a los que más te importan, desde la web o la app.
+Si son pocos, lo más sencillo es seguirlos a mano, desde la web o la app.
 
-Si son cientos, hay un truco para Android que crea un archivo sin sonido para cada artista. Hace falta un ordenador y manejarse con la terminal: [instrucciones del truco](https://github.com/volteret4/bot_conciertos/blob/main/docs/EXTRAS.md#songkick-muchos-artistas-de-golpe-android). Si no es lo tuyo, pídeselo a quien te pasó el bot.
+Si son muchos y tienes un Android, crea aquí un archivo sin sonido para cada uno. Songkick los toma por tu música. Puedes hacerlo todo desde el propio móvil.
+
+**1. Pon tu lista**, con los más importantes primero.
+
+{{< audios-songkick >}}
+
+**2. Descarga solo la primera tanda.** Lleva 150 artistas como mucho, porque Songkick solo mira unos pocos cada vez.
+
+**3. Descomprímela.** Abre la app de archivos del móvil, toca el archivo descargado y elige extraer. Si te pregunta dónde, elige la carpeta **Music** o **Música**.
+
+**4. Importa desde la app de Songkick.** Si no encuentra nada, espera un minuto y repite: el móvil tarda en ver los archivos nuevos.
+
+**5. Borra esa carpeta y sigue con la siguiente tanda.** Si las dejas todas juntas, Songkick no pasa de las primeras.
+
+Al terminar, borra las carpetas y los archivos descargados. Los artistas se quedan en Songkick.
+
+¿No tienes la lista? [Sácala de otro servicio](../).
+
+## Elige tus ciudades
+
+Sigue también en Songkick **todas las ciudades** a las que irías. El bot solo recibe los conciertos de esas ciudades: si te falta alguna, te faltarán conciertos.
 
 ## Después
 

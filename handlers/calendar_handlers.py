@@ -4,6 +4,7 @@ Handlers para funcionalidades de calendario (/cal, /gcal).
 Genera archivos ICS, sube eventos a Radicale (CalDAV) y a Google Calendar.
 """
 
+import asyncio
 import logging
 import tempfile
 import os
@@ -157,14 +158,14 @@ class CalendarHandlers:
     # ─── ICS: conciertos ──────────────────────────────────────────────────────
 
     async def _handle_concerts_calendar(self, query, user_id: int):
-        await query.edit_message_text("📂 Obteniendo conciertos de la base de datos...")
+        await query.edit_message_text("📂 Reuniendo tus conciertos...")
 
         try:
             from user_services import UserServices
             user_config = UserServices(self.db).get_user_services(user_id)
             user_countries = user_config.get('countries', set())
 
-            concerts = self._fetch_concerts_from_db(user_id, user_countries)
+            concerts = await self._fetch_concerts(query.message.chat_id, user_id, user_countries)
 
             if not concerts:
                 countries_text = ", ".join(sorted(user_countries)) if user_countries else "ninguno"
@@ -227,7 +228,7 @@ class CalendarHandlers:
     # ─── Radicale: conciertos ─────────────────────────────────────────────────
 
     async def _handle_radicale_concerts(self, query, user_id: int):
-        await query.edit_message_text("📂 Obteniendo conciertos de la base de datos...")
+        await query.edit_message_text("📂 Reuniendo tus conciertos...")
 
         radicale_cfg = self.db.get_radicale_config(user_id)
         if not radicale_cfg:
@@ -240,7 +241,7 @@ class CalendarHandlers:
         user_config = UserServices(self.db).get_user_services(user_id)
         user_countries = user_config.get('countries', set())
 
-        concerts = self._fetch_concerts_from_db(user_id, user_countries)
+        concerts = await self._fetch_concerts(query.message.chat_id, user_id, user_countries)
 
         if not concerts:
             await query.edit_message_text(
@@ -326,44 +327,19 @@ class CalendarHandlers:
 
     # ─── Helpers de fetch ─────────────────────────────────────────────────────
 
-    def _fetch_concerts_from_db(self, user_id: int, user_countries) -> List[Dict]:
-        """Lee conciertos futuros del DB para los artistas seguidos, filtrados por país."""
-        followed_artists = self.db.get_user_followed_artists(user_id)
-        if not followed_artists:
-            return []
-
-        today_str = date.today().isoformat()
-        artist_names_lower = [a['name'].lower() for a in followed_artists]
-
-        conn = self.db.get_connection()
-        try:
-            cursor = conn.cursor()
-            placeholders = ','.join('?' * len(artist_names_lower))
-            cursor.execute(f"""
-                SELECT DISTINCT artist_name, concert_name, venue, city, country, country_code,
-                       date, time, url, source
-                FROM concerts
-                WHERE date >= ? AND LOWER(artist_name) IN ({placeholders})
-                ORDER BY date ASC
-            """, [today_str] + artist_names_lower)
-            rows = [dict(r) for r in cursor.fetchall()]
-        finally:
-            conn.close()
-
+    async def _fetch_concerts(self, chat_id: int, user_id: int, user_countries) -> List[Dict]:
+        """Conciertos futuros del usuario: los mismos que /show (guardados, agendas y Songkick)."""
+        from concert_search import user_concerts
+        from user_services import get_services
         if not user_countries:
-            return rows
-
-        # Filtrar por país (acepta código ISO o nombre completo)
-        upper_countries = {c.upper() for c in user_countries}
-        filtered = []
-        for r in rows:
-            country_val = (r.get('country') or '').upper()
-            code_val = (r.get('country_code') or '').upper()
-            if not country_val and not code_val:
-                filtered.append(r)
-            elif country_val in upper_countries or code_val in upper_countries:
-                filtered.append(r)
-        return filtered
+            return []
+        user = self.db.get_user_by_chat_id(chat_id) or {'id': user_id}
+        names = [a['name'] for a in self.db.get_user_followed_artists(user_id)]
+        by_artist, _ = await asyncio.to_thread(
+            user_concerts, self.db, user, names, user_countries, get_services().get('agenda_service'))
+        # Sin concert_hash, el identificador del evento sale de artista, sala y día: igual en todas las fuentes
+        return sorted(({'concert_name': c.get('name', ''), **c, 'concert_hash': None}
+                       for concerts in by_artist.values() for c in concerts), key=lambda c: c['date'])
 
     async def _fetch_releases(self, user_id: int) -> List[Dict]:
         """Obtiene lanzamientos futuros de Muspy."""
@@ -737,12 +713,12 @@ class CalendarHandlers:
             )
             return
 
-        await query.edit_message_text("📂 Obteniendo conciertos de la base de datos...")
+        await query.edit_message_text("📂 Reuniendo tus conciertos...")
 
         from user_services import UserServices
         user_config = UserServices(self.db).get_user_services(user_id)
         user_countries = user_config.get('countries', set())
-        concerts = self._fetch_concerts_from_db(user_id, user_countries)
+        concerts = await self._fetch_concerts(query.message.chat_id, user_id, user_countries)
 
         if not concerts:
             await query.edit_message_text(

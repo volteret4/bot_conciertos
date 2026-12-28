@@ -29,7 +29,7 @@ PREGUNTAS = {
     'addartist': '➕ ¿A qué artista quieres seguir? Escribe su nombre.',
     'remove': '➖ ¿A qué artista quieres dejar de seguir? Escribe su nombre.',
     'searchartist': '🎤 ¿De qué artista busco conciertos? Escribe su nombre.',
-    'showartist': '📋 ¿De qué artista quieres ver los conciertos guardados? Escribe su nombre.',
+    'showartist': '📋 ¿De qué artista quieres ver los conciertos? Escribe su nombre.',
     'songkick': ('🎸 Escribe tu nombre de usuario de Songkick, o pega la dirección de tu perfil. '
                  'No hace falta la contraseña.'),
     'addcountry': '🌍 ¿Qué país quieres añadir? Escribe su nombre.',
@@ -40,10 +40,10 @@ Si a uno le falta un dato, te lo pregunto.
 
 🎤 <b>Conciertos</b>
 /conciertos: menú de conciertos
-/search: buscar los de tus artistas
-/show: ver los ya encontrados
+/show: ver los de tus artistas
+/search: buscarlos a fondo, uno por uno
 /searchartist: buscar los de un artista
-/showartist: ver los guardados de un artista
+/showartist: ver los de un artista
 /songkick: conectar Songkick (<code>/songkick off</code> lo quita)
 
 🎵 <b>Artistas</b>
@@ -118,9 +118,10 @@ class MenuHandlers:
 
     def _menu(self, nombre: str, user: Dict):
         if nombre == 'conciertos':
-            return ('🎤 <b>Conciertos</b>\nBusco los de los artistas que sigues, en tus países.', [
-                [_boton('🔍 Buscar ahora', 'search')],
-                [_boton('📋 Ver los ya encontrados', 'show')],
+            return ('🎤 <b>Conciertos</b>\nLos de los artistas que sigues, en tus países.\n\n'
+                    '<i>Buscar a fondo pregunta artista por artista: con muchos, tarda bastante.</i>', [
+                [_boton('📋 Ver mis conciertos', 'show')],
+                [_boton('🔍 Buscar a fondo', 'search')],
                 [_boton('🎤 Buscar los de un artista', 'searchartist')],
                 [_boton('🎸 Conciertos de Songkick', 'songkick')],
             ])

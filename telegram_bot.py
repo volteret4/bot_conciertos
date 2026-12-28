@@ -43,7 +43,7 @@ from apis.country_state_city import CountryCityService
 # MÓDULOS
 from database import ArtistTrackerDatabase
 from user_services import UserServices, initialize_concert_services, initialize_country_service, initialize_listenbrainz_service, validate_services, get_services
-from concert_search import search_concerts_for_artist, format_concerts_message, format_single_artist_concerts_complete, split_long_message
+from concert_search import search_concerts_for_artist, format_concerts_message, format_single_artist_concerts_complete, split_long_message, user_concerts, concert_messages
 # cal
 from handlers.calendar_handlers import CalendarHandlers
 # muspy
@@ -2721,24 +2721,6 @@ def _basic_country_filter(concerts, user_countries):
     logger.debug(f"Filtrado básico: {len(concerts)} -> {len(filtered)} conciertos")
     return filtered
 
-def get_no_concerts_suggestions(is_search, countries_text):
-    """Obtiene sugerencias cuando no se encuentran conciertos"""
-    if is_search:
-        return (
-            "💡 Sugerencias:\n"
-            f"• Usa `/show` para ver conciertos ya guardados\n"
-            f"• Usa `/addcountry <país>` para añadir más países\n"
-            f"• Algunos conciertos pueden anunciarse más cerca de las fechas"
-        )
-    else:
-        return (
-            "💡 Sugerencias:\n"
-            f"• Usa `/addcountry <país>` para añadir más países\n"
-            f"• Usa `/search` para buscar nuevos conciertos\n"
-            f"• Usa `/searchartist <nombre>` para buscar conciertos de un artista específico"
-        )
-
-
 async def searchartist_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Comando /searchartist - búsqueda específica de un artista"""
     if not context.args:
@@ -2803,6 +2785,15 @@ async def searchartist_command(update: Update, context: ContextTypes.DEFAULT_TYP
             user_ticketmaster_key=db.get_user_ticketmaster_key(user['id']) if user else None,
         )
 
+        # Guardar conciertos en la base de datos
+        for concert in concerts:
+            db.save_concert(concert)
+
+        if user:
+            by_artist, _ = await asyncio.to_thread(
+                user_concerts, db, user, [artist_name], user_countries, found=concerts)
+            concerts = by_artist.get(artist_name, [])
+
         if not concerts:
             country_info = f" en tus países configurados" if user else ""
             await status_message.edit_text(
@@ -2810,10 +2801,6 @@ async def searchartist_command(update: Update, context: ContextTypes.DEFAULT_TYP
                 "Verifica la ortografía e inténtalo de nuevo."
             )
             return
-
-        # Guardar conciertos en la base de datos
-        for concert in concerts:
-            db.save_concert(concert)
 
         # Formatear mensaje usando el nuevo formato
         message = format_single_artist_concerts_complete(
@@ -2898,7 +2885,11 @@ async def showartist_command(update: Update, context: ContextTypes.DEFAULT_TYPE)
     finally:
         conn.close()
 
-    if not all_artist_concerts:
+    by_artist, _ = await asyncio.to_thread(
+        user_concerts, db, user, [artist_name], user_countries, get_services().get('agenda_service'))
+    filtered_concerts = by_artist.get(artist_name, [])
+
+    if not all_artist_concerts and not filtered_concerts:
         await update.message.reply_text(
             f"📭 No se encontraron conciertos para '{artist_name}' en la base de datos.\n"
             f"💡 Sugerencias:\n"
@@ -2908,9 +2899,6 @@ async def showartist_command(update: Update, context: ContextTypes.DEFAULT_TYPE)
         )
         return
 
-    # Filtrar solo conciertos futuros y por países
-    filtered_concerts = filter_future_concerts_by_countries(all_artist_concerts, user_countries)
-
     # Verificar si el usuario sigue a este artista
     followed_artists = db.get_user_followed_artists(user['id'])
     is_following = any(artist['name'].lower() == artist_name.lower() for artist in followed_artists)
@@ -2919,7 +2907,6 @@ async def showartist_command(update: Update, context: ContextTypes.DEFAULT_TYPE)
     countries_text = ", ".join(sorted(user_countries))
     info_message = f"🎵 Conciertos de *{artist_name}*\n"
     info_message += f"🌍 Mostrando países: {countries_text}\n"
-    info_message += f"📊 {len(filtered_concerts)} de {len(all_artist_concerts)} conciertos\n"
 
     if not is_following:
         info_message += f"💡 Usa `/addartist {artist_name}` para seguir y recibir notificaciones\n"
@@ -5078,194 +5065,6 @@ async def radicale_cancel_handler(update: Update, context: ContextTypes.DEFAULT_
 # COMANDOS DE BÚSQUEDA
 # ===========================
 
-async def search_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """Comando /search - versión con mejor manejo de red y límites"""
-    chat_id = update.effective_chat.id
-
-    # Verificar que el usuario esté registrado
-    user = _get_or_register(update)
-    if not user:
-        await update.message.reply_text("❌ Error interno. Inténtalo de nuevo.")
-        return
-
-    # Obtener configuración del usuario
-    user_services_config = user_services.get_user_services(user['id'])
-
-    # Verificar países configurados
-    user_countries = (user_services_config or {}).get('countries', set())
-    if not user_countries:
-        await update.message.reply_text(
-            "🌍 Aún no tienes ningún país configurado.",
-            reply_markup=_country_picker_keyboard()
-        )
-        return
-
-    # Verificar servicios activos
-    active_services = [s for s, active in user_services_config.items() if active and s not in ['country_filter', 'countries']]
-    if not active_services:
-        await update.message.reply_text(
-            "❌ No tienes ningún servicio de búsqueda activo.\n"
-            "Ticketmaster no disponible. Comprueba la configuración del servidor."
-        )
-        return
-
-    # Obtener artistas seguidos
-    followed_artists = db.get_user_followed_artists(user['id'])
-
-    if not followed_artists:
-        await update.message.reply_text(
-            "📭 No tienes artistas seguidos aún.\n"
-            "Usa `/addartist <nombre>` para seguir artistas.\n"
-            "Usa `/show` para ver conciertos ya guardados en base de datos."
-        )
-        return
-
-    # NUEVO: Limitar número de artistas para evitar saturar la red
-    MAX_ARTISTS_PER_SEARCH = 100  # Límite razonable
-    if len(followed_artists) > MAX_ARTISTS_PER_SEARCH:
-        await update.message.reply_text(
-            f"⚠️ Tienes {len(followed_artists)} artistas seguidos, pero el límite por búsqueda es {MAX_ARTISTS_PER_SEARCH} para evitar problemas de red.\n\n"
-            f"Se procesarán los primeros {MAX_ARTISTS_PER_SEARCH} artistas.\n\n"
-            f"💡 **Sugerencia:** Usa `/show` para ver conciertos ya guardados (más rápido) o reduce el número de artistas seguidos."
-        )
-        followed_artists = followed_artists[:MAX_ARTISTS_PER_SEARCH]
-
-    # Mensaje de estado inicial
-    countries_text = ", ".join(sorted(user_countries))
-    services_text = ", ".join(active_services)
-
-    status_message = await safe_send_message(
-        update.message.reply_text,
-        f"🔍 Buscando nuevos conciertos de tus artistas seguidos...\n"
-        f"🎵 Artistas a procesar: {len(followed_artists)}\n"
-        f"🔧 Servicios activos: {services_text}\n"
-        f"🌍 Países: {countries_text}\n\n"
-        f"⏳ Iniciando búsqueda concurrente..."
-    )
-
-    if not status_message:
-        logger.error("No se pudo enviar mensaje de estado inicial")
-        return
-
-    try:
-        # MEJORA: Búsqueda concurrente con control de red más estricto
-        semaphore = asyncio.Semaphore(3)  # REDUCIDO de 5 a 3 para menos carga de red
-        services = get_services()
-
-        async def search_artist_concurrent_safe(artist, progress_callback):
-            """Busca conciertos para un artista de forma concurrente con mejor manejo de errores"""
-            async with semaphore:
-                try:
-                    artist_name = artist['name']
-
-                    # NUEVO: Pausa adicional entre búsquedas para reducir carga de red
-                    await asyncio.sleep(0.5)
-
-                    concerts = await search_concerts_for_artist(
-                        artist_name,
-                        user_services_config,
-                        user_id=user['id'],
-                        services=services,
-                        database=db
-                    )
-                    await progress_callback(artist_name, len(concerts))
-                    return concerts
-                except Exception as e:
-                    logger.error(f"Error buscando conciertos para {artist['name']}: {e}")
-                    await progress_callback(artist['name'], 0)
-                    return []
-
-        # Contador de progreso thread-safe
-        progress_lock = asyncio.Lock()
-        processed_count = 0
-        total_artists = len(followed_artists)
-
-        async def update_progress_safe(artist_name, concert_count):
-            """Actualiza el progreso de forma thread-safe con mejor manejo de errores de red"""
-            nonlocal processed_count
-            async with progress_lock:
-                processed_count += 1
-                # Actualizar cada 5 artistas o al final para reducir tráfico de red
-                if processed_count % 5 == 0 or processed_count == total_artists:
-                    try:
-                        await safe_edit_message(
-                            status_message.edit_text,
-                            f"🔍 Búsqueda concurrente en progreso...\n"
-                            f"📊 Progreso: {processed_count}/{total_artists} artistas\n"
-                            f"🎵 Último: {artist_name} ({concert_count} conciertos)\n"
-                            f"🔧 Servicios: {services_text}\n"
-                            f"🌍 Países: {countries_text}\n\n"
-                            f"⏱️ Tiempo estimado restante: {((total_artists - processed_count) * 2)} segundos"
-                        )
-                    except Exception as e:
-                        logger.debug(f"Error actualizando progreso (no crítico): {e}")
-
-        # Ejecutar todas las búsquedas concurrentemente
-        tasks = [
-            search_artist_concurrent_safe(artist, update_progress_safe)
-            for artist in followed_artists
-        ]
-
-        # MEJORA: Usar asyncio.gather con mejor manejo de excepciones
-        try:
-            all_results = await asyncio.gather(*tasks, return_exceptions=True)
-        except Exception as e:
-            logger.error(f"Error crítico en búsqueda concurrente: {e}")
-            await safe_edit_message(
-                status_message.edit_text,
-                f"❌ Error crítico en la búsqueda concurrente.\n"
-                f"Algunos artistas pueden no haberse procesado.\n"
-                f"Error: {str(e)[:100]}..."
-            )
-            return
-
-        # Procesar resultados
-        all_found_concerts = []
-        error_count = 0
-
-        for result in all_results:
-            if isinstance(result, list):
-                all_found_concerts.extend(result)
-            elif isinstance(result, Exception):
-                error_count += 1
-                logger.error(f"Excepción en resultado: {result}")
-            else:
-                logger.error(f"Resultado inesperado: {result}")
-
-        # Filtrar por países y fechas futuras
-        await safe_edit_message(
-            status_message.edit_text,
-            f"✅ Búsqueda concurrente completada!\n"
-            f"🎵 {len(all_found_concerts)} conciertos encontrados\n"
-            f"❌ {error_count} errores de búsqueda\n"
-            f"🌍 Filtrando por países: {countries_text}\n"
-            f"📅 Filtrando solo conciertos futuros..."
-        )
-
-        filtered_concerts = filter_future_concerts_by_countries(
-            all_found_concerts,
-            user_countries,
-            database_path=db.db_path
-        )
-
-        # Procesar y enviar resultados
-        await process_and_send_concert_results_safe(
-            update, status_message, filtered_concerts, processed_count,
-            countries_text, services_text, is_search=True, error_count=error_count
-        )
-
-    except Exception as e:
-        logger.error(f"Error en comando search concurrente: {e}")
-        await safe_edit_message(
-            status_message.edit_text,
-            f"❌ Error al buscar conciertos. Inténtalo de nuevo más tarde.\n"
-            f"Error: {str(e)[:100]}...\n\n"
-            f"💡 **Sugerencias:**\n"
-            f"• Verifica tu conexión a internet\n"
-            f"• Reduce el número de artistas seguidos\n"
-            f"• Usa `/show` para ver conciertos ya guardados"
-        )
-
 # FRAGMENTO DE telegram_bot.py - Solo las funciones modificadas para mejor manejo de red
 
 import asyncio
@@ -5418,18 +5217,11 @@ async def search_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
             parse_mode='Markdown'
         )
 
-        filtered_concerts = filter_future_concerts_by_countries(
-            all_found_concerts,
-            user_countries,
-            database_path=db.db_path
-        )
-
-        # Procesar y enviar resultados
-        await process_and_send_concert_results_safe(
-            update, status_message, filtered_concerts, processed_count,
-            countries_text, services_text, is_search=True,
-            error_count=total_search_errors, network_errors=total_network_errors
-        )
+        by_artist, note = await asyncio.to_thread(
+            user_concerts, db, user, [a['name'] for a in followed_artists], user_countries, found=all_found_concerts)
+        if total_search_errors:
+            note = f"{note}\n⚠️ {total_search_errors} artistas han dado error.".strip()
+        await send_concerts(update, status_message, by_artist, countries_text, note)
 
     except Exception as e:
         logger.error(f"Error en comando search por lotes: {e}")
@@ -5622,137 +5414,28 @@ async def safe_edit_message(edit_func, *args, **kwargs):
     return None
 
 
-async def process_and_send_concert_results_safe(update, status_message, concerts, processed_count,
-                                               countries_text, source_text, is_search=True,
-                                               error_count=0, network_errors=0):
-    """Procesa y envía los resultados de conciertos con mejor manejo de red - VERSIÓN ACTUALIZADA"""
-    # Filtrar solo conciertos futuros
-    today = datetime.now().date()
-    future_concerts = []
-
-    for concert in concerts:
-        concert_date = concert.get('date', '')
-        if concert_date and len(concert_date) >= 10:
-            try:
-                concert_date_obj = datetime.strptime(concert_date[:10], '%Y-%m-%d').date()
-                if concert_date_obj >= today:
-                    future_concerts.append(concert)
-            except ValueError:
-                future_concerts.append(concert)  # Incluir si no se puede parsear
-        else:
-            future_concerts.append(concert)  # Incluir si no hay fecha
-
-    # Agrupar conciertos por artista
-    concerts_by_artist = {}
-    for concert in future_concerts:
-        artist_name = concert.get('artist_name', 'Artista desconocido')
-        if artist_name not in concerts_by_artist:
-            concerts_by_artist[artist_name] = []
-        concerts_by_artist[artist_name].append(concert)
-
+async def send_concerts(update, status_message, by_artist, countries_text, note=''):
+    """Envía los conciertos agrupados por artista en los menos mensajes posibles."""
+    failed = 0
+    for text in concert_messages(by_artist):
+        sent = await safe_send_message(
+            update.message.reply_text, text, parse_mode='Markdown', disable_web_page_preview=True)
+        failed += not sent
+        await asyncio.sleep(0.5)
     try:
         await status_message.delete()
     except Exception:
         pass
 
-    # Enviar un mensaje por cada artista con conciertos futuros
-    artists_with_concerts = 0
-    messages_sent = 0
-    send_errors = 0
-
-    for artist_name, artist_concerts in concerts_by_artist.items():
-        if artist_concerts:  # Solo enviar si tiene conciertos futuros
-            # Formatear mensaje del artista
-            message = format_single_artist_concerts_complete(
-                artist_concerts,
-                artist_name,
-                show_notified=not is_search  # Solo mostrar notificaciones en /show
-            )
-
-            # Dividir en chunks si es muy largo
-            if len(message) > 4000:
-                chunks = split_long_message(message, max_length=4000)
-                for i, chunk in enumerate(chunks):
-                    result = await safe_send_message(
-                        update.message.reply_text,
-                        chunk,
-                        parse_mode='Markdown',
-                        disable_web_page_preview=True
-                    )
-                    if result:
-                        messages_sent += 1
-                    else:
-                        send_errors += 1
-
-                    # Pausa entre chunks del mismo artista
-                    if i < len(chunks) - 1:
-                        await asyncio.sleep(0.5)
-            else:
-                result = await safe_send_message(
-                    update.message.reply_text,
-                    message,
-                    parse_mode='Markdown',
-                    disable_web_page_preview=True
-                )
-                if result:
-                    messages_sent += 1
-                else:
-                    send_errors += 1
-
-            artists_with_concerts += 1
-
-            # Pausa entre mensajes de diferentes artistas
-            await asyncio.sleep(1.0)
-
-            # Si hay muchos errores de envío, pausar más tiempo
-            if send_errors > 3:
-                logger.warning(f"Detectados {send_errors} errores de envío, aumentando pausa...")
-                await asyncio.sleep(3.0)
-
-    # Mensaje final de resumen
-    action_text = "búsqueda por lotes"
-    if artists_with_concerts == 0:
-        suggestion_text = get_no_concerts_suggestions(is_search, countries_text)
-
-        summary_result = await safe_send_message(
-            update.message.reply_text,
-            f"📭 **No se encontraron conciertos futuros** en tus países configurados ({countries_text}).\n\n"
-            f"📊 **Estadísticas de {action_text}:**\n"
-            f"• **Artistas procesados:** {processed_count}\n"
-            f"• **Conciertos encontrados:** {len(concerts)}\n"
-            f"• **Conciertos futuros:** {len(future_concerts)}\n"
-            f"• **Errores de búsqueda:** {error_count}\n"
-            f"• **Errores de red:** {network_errors}\n"
-            f"• **Fuente:** {source_text}\n\n"
-            f"{suggestion_text}",
-            parse_mode='Markdown'
-        )
+    total = sum(map(len, by_artist.values()))
+    if total:
+        artistas = '1 artista' if len(by_artist) == 1 else f'{len(by_artist)} artistas'
+        summary = f"🎉 {total} concierto{'s' * (total != 1)} de {artistas} en {countries_text}."
     else:
-        summary_message = (
-            f"🎉 **Resultados de {action_text}**\n\n"
-            f"📊 **Artistas con conciertos futuros:** {artists_with_concerts}\n"
-            f"📅 **Total de conciertos próximos:** {len(future_concerts)}\n"
-            f"📤 **Mensajes enviados exitosamente:** {messages_sent}\n"
-            f"❌ **Errores de búsqueda:** {error_count}\n"
-            f"🌐 **Errores de red:** {network_errors}\n"
-            f"📨 **Errores de envío:** {send_errors}\n"
-            f"🔧 **Fuente:** {source_text}\n"
-            f"🌍 **Países consultados:** {countries_text}\n\n"
-            f"💡 **Comandos útiles:**\n"
-            f"• `/show` - Ver conciertos guardados\n"
-            f"• `/showartist <nombre>` - Ver todos los conciertos de un artista\n"
-            f"• `/addcountry <país>` - Añadir más países"
-        )
-
-        if network_errors > 0 or send_errors > 0:
-            summary_message += f"\n\n⚠️ **Nota:** Se detectaron errores de comunicación. Algunos datos pueden no haberse enviado correctamente."
-
-        summary_result = await safe_send_message(
-            update.message.reply_text,
-            summary_message,
-            parse_mode='Markdown'
-        )
-
+        summary = f"📭 Ahora mismo no hay conciertos de tus artistas en {countries_text}."
+    if failed:
+        note = f"{note}\n⚠️ {failed} mensajes no se han podido enviar.".strip()
+    await safe_send_message(update.message.reply_text, f"{summary}\n{note}".strip())
 
 
 async def search_concerts_for_artist_async(artist_name, user_services_config, user_id=None, services=None, database=None):
@@ -5838,188 +5521,35 @@ async def save_concerts_async(database, concerts):
 
 
 async def show_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """Comando /show - muestra conciertos futuros de artistas seguidos desde la base de datos"""
-    chat_id = update.effective_chat.id
-
-    # Verificar que el usuario esté registrado
+    """/show — conciertos de los artistas seguidos: guardados, agendas de sus países y Songkick"""
     user = _get_or_register(update)
     if not user:
         await update.message.reply_text("❌ Error interno. Inténtalo de nuevo.")
         return
 
-    # Obtener configuración del usuario
-    user_services_config = user_services.get_user_services(user['id'])
-
-    # Verificar que tenga países configurados
-    user_countries = (user_services_config or {}).get('countries', set())
-    if not user_countries:
+    countries = (user_services.get_user_services(user['id']) or {}).get('countries', set())
+    if not countries:
         await update.message.reply_text(
             "🌍 Aún no tienes ningún país configurado.",
             reply_markup=_country_picker_keyboard()
         )
         return
 
-    # Mensaje de estado inicial
-    countries_text = ", ".join(sorted(user_countries))
-    status_message = await update.message.reply_text(
-        f"📊 Consultando conciertos de tus artistas seguidos...\n"
-        f"🌍 Países configurados: {countries_text}\n"
-        f"📂 Consultando base de datos..."
-    )
+    names = [artist['name'] for artist in db.get_user_followed_artists(user['id'])]
+    if not names and not user.get('songkick_user'):
+        await update.message.reply_text(
+            "📭 No sigues a ningún artista todavía. Envía /artistas para añadirlos.")
+        return
 
+    status_message = await update.message.reply_text("🔍 Mirando los conciertos de tus artistas...")
     try:
-        # Obtener artistas seguidos
-        followed_artists = db.get_user_followed_artists(user['id'])
-
-        if not followed_artists:
-            await status_message.edit_text(
-                "📭 No tienes artistas seguidos aún.\n"
-                "Usa `/addartist <nombre>` para seguir artistas.\n"
-                "Usa `/search` para buscar nuevos conciertos de tus artistas."
-            )
-            return
-
-        # Obtener TODOS los conciertos de los artistas seguidos desde la base de datos
-        conn = db.get_connection()
-        cursor = conn.cursor()
-
-        artist_names = [artist['name'] for artist in followed_artists]
-        placeholders = ','.join(['?' for _ in artist_names])
-
-        cursor.execute(f"""
-            SELECT DISTINCT c.*
-            FROM concerts c
-            WHERE LOWER(c.artist_name) IN ({','.join(['LOWER(?)' for _ in artist_names])})
-            ORDER BY c.date ASC
-        """, artist_names)
-
-        rows = cursor.fetchall()
-        all_concerts = [dict(row) for row in rows]
-        conn.close()
-
-        await status_message.edit_text(
-            f"📊 Encontrados {len(all_concerts)} conciertos en base de datos\n"
-            f"🌍 Filtrando por países: {countries_text}\n"
-            f"📅 Filtrando solo conciertos futuros..."
-        )
-
-        # Filtrar solo conciertos futuros y por países
-        future_concerts = filter_future_concerts_by_countries(all_concerts, user_countries)
-
-        # Procesar y enviar resultados
-        await process_and_send_concert_results(
-            update, status_message, future_concerts, len(followed_artists), countries_text, "Base de datos", is_search=False
-        )
-
+        by_artist, note = await asyncio.to_thread(
+            user_concerts, db, user, names, countries, get_services().get('agenda_service'))
     except Exception as e:
         logger.error(f"Error en comando show: {e}")
-        await status_message.edit_text(
-            f"❌ Error al consultar conciertos. Inténtalo de nuevo más tarde.\n"
-            f"Error: {str(e)[:100]}..."
-        )
-
-
-async def process_and_send_concert_results(update, status_message, concerts, processed_count, countries_text, source_text, is_search=True):
-    """Procesa y envía los resultados de conciertos de manera consistente"""
-    # Filtrar solo conciertos futuros
-    today = datetime.now().date()
-    future_concerts = []
-
-    for concert in concerts:
-        concert_date = concert.get('date', '')
-        if concert_date and len(concert_date) >= 10:
-            try:
-                concert_date_obj = datetime.strptime(concert_date[:10], '%Y-%m-%d').date()
-                if concert_date_obj >= today:
-                    future_concerts.append(concert)
-            except ValueError:
-                future_concerts.append(concert)  # Incluir si no se puede parsear
-        else:
-            future_concerts.append(concert)  # Incluir si no hay fecha
-
-    # Agrupar conciertos por artista
-    concerts_by_artist = {}
-    for concert in future_concerts:
-        artist_name = concert.get('artist_name', 'Artista desconocido')
-        if artist_name not in concerts_by_artist:
-            concerts_by_artist[artist_name] = []
-        concerts_by_artist[artist_name].append(concert)
-
-    try:
-        await status_message.delete()
-    except Exception:
-        pass
-
-    # Enviar un mensaje por cada artista con conciertos futuros
-    artists_with_concerts = 0
-    messages_sent = 0
-
-    for artist_name, artist_concerts in concerts_by_artist.items():
-        if artist_concerts:  # Solo enviar si tiene conciertos futuros
-            # Formatear mensaje del artista
-            message = format_single_artist_concerts_complete(
-                artist_concerts,
-                artist_name,
-                show_notified=not is_search  # Solo mostrar notificaciones en /show
-            )
-
-            # Dividir en chunks si es muy largo
-            if len(message) > 4000:
-                chunks = split_long_message(message, max_length=4000)
-                for i, chunk in enumerate(chunks):
-                    await update.message.reply_text(
-                        chunk,
-                        parse_mode='Markdown',
-                        disable_web_page_preview=True
-                    )
-                    messages_sent += 1
-                    # Pausa entre chunks del mismo artista
-                    if i < len(chunks) - 1:
-                        await asyncio.sleep(0.5)
-            else:
-                await update.message.reply_text(
-                    message,
-                    parse_mode='Markdown',
-                    disable_web_page_preview=True
-                )
-                messages_sent += 1
-
-            artists_with_concerts += 1
-
-            # Pausa entre mensajes de diferentes artistas
-            await asyncio.sleep(1.0)
-
-    # Mensaje final de resumen
-    action_text = "búsqueda activa" if is_search else "consulta"
-    if artists_with_concerts == 0:
-        suggestion_text = get_no_concerts_suggestions(is_search, countries_text)
-
-        await update.message.reply_text(
-            f"📭 No se encontraron conciertos futuros en tus países configurados ({countries_text}).\n\n"
-            f"📊 Estadísticas de {action_text}:\n"
-            f"• Artistas procesados: {processed_count}\n"
-            f"• Conciertos encontrados: {len(concerts)}\n"
-            f"• Conciertos futuros: {len(future_concerts)}\n"
-            f"• Fuente: {source_text}\n\n"
-            f"{suggestion_text}"
-        )
-    else:
-        summary_message = (
-            f"🎉 *Resultados de {action_text}*\n\n"
-            f"📊 Artistas con conciertos futuros: {artists_with_concerts}\n"
-            f"📅 Total de conciertos próximos: {len(future_concerts)}\n"
-            f"📤 Mensajes enviados: {messages_sent}\n"
-            f"🔧 Fuente: {source_text}\n"
-            f"🌍 Países consultados: {countries_text}\n\n"
-            f"💡 Comandos útiles:\n"
-            f"• `/search` - Buscar nuevos conciertos\n" if not is_search else "• `/show` - Ver conciertos guardados\n"
-            f"• `/showartist <nombre>` - Ver todos los conciertos de un artista\n"
-            f"• `/addcountry <país>` - Añadir más países"
-        )
-        await update.message.reply_text(
-            summary_message,
-            parse_mode='Markdown'
-        )
+        await status_message.edit_text("❌ No he podido consultar los conciertos. Inténtalo más tarde.")
+        return
+    await send_concerts(update, status_message, by_artist, ", ".join(sorted(countries)), note)
 
 
 # ===========================

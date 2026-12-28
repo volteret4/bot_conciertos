@@ -32,8 +32,8 @@ Son atajos para quien prefiera escribir. También salen en `/help`, en **📋 TO
 
 | Envía | Para |
 |---|---|
-| `/search` | Buscar conciertos de tus artistas |
-| `/show` | Ver los ya encontrados |
+| `/search` | Buscarlos a fondo, uno por uno (tarda bastante) |
+| `/show` | Ver los conciertos de tus artistas |
 | `/searchartist Metallica` | Buscar los de un solo artista |
 | `/songkick miusuario` | Añadir los de tu cuenta de Songkick |
 | `/new_albums` | Ver los discos nuevos |

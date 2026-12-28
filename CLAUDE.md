@@ -206,6 +206,11 @@ errores.
 python email_concerts.py --dry-run   # imprime por stdout, no envía/marca nada
 ```
 
+## Conciertos
+
+- `concert_search.user_concerts` junta BD, agendas y Songkick. Lo usan `/show`, `/showartist`, `/search`, `/searchartist` y `/cal`. Hace red: llamarla con `asyncio.to_thread`.
+- La página de audios mudos de la guía (`guia/static/js/audios-songkick.js`) hace en el navegador lo mismo que `tools/audios_songkick.py`.
+
 ## Menús y comandos
 
 - `handlers/menu_handlers.py`: `COMANDOS_VISIBLES` (lo único que sale al escribir `/`; `set_my_commands` lo envía al arrancar y sustituye a la lista de BotFather), los menús con botones y el texto de TODOS LOS COMANDOS.

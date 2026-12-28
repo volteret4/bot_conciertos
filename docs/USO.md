@@ -21,7 +21,7 @@
    - desde un `.txt` con un artista por línea: envía el archivo al chat
 
    Para traerlos de otros servicios, mira [Extras](EXTRAS.md).
-4. Pide los conciertos con `/search`, o espera al resumen de cada semana.
+4. Pide los conciertos con `/show`, o espera al resumen de cada semana.
 
 Los artistas se buscan por nombre, así que puede colarse un homónimo o un grupo tributo: abre el enlace
 antes de comprar.
@@ -44,8 +44,8 @@ los demás con botones. Se definen en `handlers/menu_handlers.py` y el bot los e
 | `/listenbrainz` | Importar los que más escuchas (`/lastfm` hace lo mismo) |
 | `/muspy` | Conectar Muspy y pasar artistas en los dos sentidos |
 | **Conciertos y discos** | |
-| `/search` | Buscar conciertos de tus artistas |
-| `/show` | Ver los conciertos ya encontrados |
+| `/search` | Buscarlos a fondo, uno por uno (tarda bastante) |
+| `/show` | Ver los conciertos de tus artistas |
 | `/searchartist <nombre>` | Buscar los de un solo artista |
 | `/songkick <usuario>` | Añadir los conciertos de tu cuenta de Songkick |
 | `/new_albums` | Ver los lanzamientos |
@@ -104,8 +104,8 @@ Añade los conciertos de los artistas que sigas en Songkick, aunque no los sigas
 2. Envía al bot `/songkick` y tu usuario, o la dirección de tu perfil: `/songkick miusuario`.
    No pide contraseña. El bot responde con los conciertos que encuentra en tus países.
 
-Salen en el resumen semanal los que no den ya las otras fuentes. `/show`, `/search` y `/cal` no los
-incluyen. `/songkick` a secas los vuelve a consultar, y `/songkick off` lo desconecta.
+Salen en el resumen semanal, en `/show`, `/search` y `/cal` los que no den ya las otras fuentes.
+ `/songkick` a secas los vuelve a consultar, y `/songkick off` lo desconecta.
 
 - La lista de Songkick va aparte: lo que añadas al bot no pasa a Songkick, ni al revés.
 - Songkick guarda el calendario hasta 6 horas: los artistas recién añadidos tardan en salir.

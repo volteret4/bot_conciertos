@@ -31,7 +31,7 @@ Si hay varios con ese nombre, el bot te deja elegir.
 
 ### Pide los conciertos
 
-Envía `/conciertos` y pulsa **🔍 Buscar ahora**. Si sigues a muchos artistas, tarda un poco.
+Envía `/conciertos` y pulsa **📋 Ver mis conciertos**.
 
 A partir de aquí no tienes que hacer nada: te llegará un [resumen cada semana](../avisos).
 
