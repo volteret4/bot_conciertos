@@ -20,16 +20,16 @@ layout: hextra-home
 <div class="flujo">
 
 ```mermaid
-%%{init: {"look": "handDrawn", "flowchart": {"nodeSpacing": 14, "rankSpacing": 60, "curve": "basis"}}}%%
+%%{init: {"flowchart": {"nodeSpacing": 14, "rankSpacing": 60, "curve": "basis"}}}%%
 flowchart LR
-  LB("🎧 ListenBrainz<br>tus artistas"):::opcional
-  LI("📄 Tu música<br>o una lista"):::opcional
-  TM("🎟️ Ticketmaster<br>giras grandes"):::fija
-  RA("🪩 Resident Advisor<br>electrónica"):::fija
-  CC("🎸 Conciertos.Club<br>salas de España"):::fija
-  ES("💃 EscenaenSevilla<br>Sevilla"):::fija
-  SK("🎤 Songkick<br>más conciertos"):::opcional
-  MU("💿 Muspy<br>discos y artistas"):::opcional
+  LB("🎧 ListenBrainz"):::opcional
+  LI("📄 Tu música o una lista"):::opcional
+  TM("🎟️ Ticketmaster"):::fija
+  RA("🪩 Resident Advisor"):::fija
+  CC("🎸 Conciertos.Club"):::fija
+  ES("💃 EscenaenSevilla"):::fija
+  SK("🎤 Songkick"):::opcional
+  MU("💿 Muspy"):::opcional
   BOT(("🤖<br>tumtumpá")):::bot
   CO("🔔 Conciertos<br>cada semana"):::aviso
   DI("🆕 Discos nuevos<br>el día que salen"):::aviso
@@ -59,10 +59,10 @@ flowchart LR
   s2@{animation: fast}
   s3@{animation: slow}
 
-  classDef fija fill:#bbf7d0,stroke:#15803d,color:#14532d,stroke-width:2px
-  classDef opcional fill:#fef3c7,stroke:#b45309,color:#78350f,stroke-width:2px,stroke-dasharray:6 4
-  classDef bot fill:#c7d2fe,stroke:#4338ca,color:#312e81,stroke-width:3px,font-size:20px
-  classDef aviso fill:#fecdd3,stroke:#be123c,color:#881337,stroke-width:2px
+  classDef fija fill:none,stroke:#16a34a,stroke-width:2px
+  classDef opcional fill:none,stroke:#d97706,stroke-width:2px,stroke-dasharray:6 4
+  classDef bot fill:none,stroke:#6366f1,stroke-width:3px,font-size:20px
+  classDef aviso fill:none,stroke:#e11d48,stroke-width:2px
 ```
 
 <p class="leyenda"><span class="fija">Funciona solo</span> <span class="opcional">Opcional: lo conectas tú</span></p>
@@ -87,13 +87,11 @@ El bot no es público: para usarlo necesitas el enlace que te haya pasado quien 
   .flujo { width: 100%; max-width: 52rem; margin: 0 auto; }
   .nota { margin: 0 auto 2.5rem; text-align: center; }
   .nota a { text-decoration: underline; }
-  /* En oscuro, el fondo asoma entre el rayado y no deja leer: se rellena */
-  .dark .flujo .rough-node .label-container path:first-child { stroke-width: 9px !important; stroke-dasharray: none !important; }
   .flujo .mermaid { display: flex; justify-content: center; margin: 0; background: none; }
   .flujo .mermaid svg { width: 100%; height: auto; }
   .leyenda { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: .75rem 0 1.25rem; font-size: .875rem; }
   .leyenda span { padding: .15rem .75rem; border-radius: 99px; border: 2px solid; }
-  .leyenda .fija { background: #bbf7d0; border-color: #15803d; color: #14532d; }
-  .leyenda .opcional { background: #fef3c7; border-color: #b45309; border-style: dashed; color: #78350f; }
+  .leyenda .fija { border-color: #16a34a; }
+  .leyenda .opcional { border-color: #d97706; border-style: dashed; }
   @media (prefers-reduced-motion: reduce) { .flujo .mermaid path { animation: none !important; } }
 </style>
