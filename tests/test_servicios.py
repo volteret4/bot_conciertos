@@ -133,5 +133,28 @@ class ConciertosClubTest(unittest.TestCase):
             self.assertRaises(RuntimeError, agenda.ConciertosClubAgenda().fetch, 'ES')
 
 
+
+class EscenaSevillaTest(unittest.TestCase):
+    ROW = """<li itemtype="http://schema.org/MusicEvent"><div class="time"> 21:00 </div>
+      <a class="nombre" href="/conciertos/{path}"><strong>Gira Ñ</strong><strong>Arco</strong></a>
+      <a class="local">Sala X</a><div itemprop="performer"><meta itemprop="name" content="Arco"></div>
+      <meta itemprop="startDate" content="2026-12-02T21:00"></li>"""
+
+    def fetch(self, html):
+        r = reply('')
+        r.content = html.encode('cp1252')
+        with mock.patch.object(agenda.requests, 'get', return_value=r):
+            return agenda.EscenaSevillaAgenda().fetch('ES')
+
+    def test_parse_and_session_date(self):
+        single, session = self.fetch(self.ROW.format(path='1-arco') + self.ROW.format(path='2-arco/1798470000'))
+        self.assertEqual((single['date'], session['date']), ('2026-12-02', '2026-12-28'))
+        self.assertEqual((single['name'], single['time'], single['venue']), ('Gira Ñ', '21:00', 'Sala X'))
+        self.assertIn('Arco', single['performers'])
+
+    def test_page_changed(self):
+        self.assertRaises(RuntimeError, self.fetch, '<html></html>')
+
+
 if __name__ == '__main__':
     unittest.main()

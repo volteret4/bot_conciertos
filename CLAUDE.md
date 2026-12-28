@@ -72,10 +72,13 @@ más artistas no cuesta más peticiones.
 
 - Motor nuevo: clase con `name` y `fetch(country_code)` que devuelva conciertos
   con `performers` (lista de nombres), y añadirla en `build_agenda()`.
-- `AGENDA_MOTORES=ticketmaster,ra,conciertosclub` (por defecto, los tres) elige los motores.
+- `AGENDA_MOTORES=ticketmaster,ra,conciertosclub,escenaensevilla` (por defecto, todos) elige los motores.
 - Conciertos.Club (solo ES): la portada trae en `window.CONCIERTOS_DATA` los próximos
   ~3 meses de toda España, salas pequeñas incluidas. Una petición al día. Su aviso legal
-  solo admite uso personal no comercial. No cubre Sevilla (la lleva otra web).
+  solo admite uso personal no comercial.
+- EscenaenSevilla (solo ES): Sevilla, que no sale en la anterior. Misma empresa y mismo
+  aviso legal. En eventos de varios días, `startDate` es el estreno: la fecha va en la URL.
+- `tools/probar_fuentes.sh`: comprueba si las webs descartadas responden desde esta conexión.
 - Los nombres se comparan con `normalize_name()` (sin acentos ni puntuación).
 - RA usa el GraphQL de su web, sin documentar: puede cambiar. Si una descarga
   falla se usa la última agenda (hasta 7 días) y se reintenta pasada 1 h.

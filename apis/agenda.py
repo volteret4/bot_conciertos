@@ -9,6 +9,7 @@ Motores:
   - Ticketmaster: todos los eventos de música del país.
   - Resident Advisor (ra.co): electrónica, clubes y festivales con su cartel.
   - Conciertos.Club: salas de toda España, también las pequeñas (solo ES, ~3 meses).
+  - EscenaenSevilla: la hermana de la anterior para Sevilla, que allí no sale (solo ES).
 """
 
 import json
@@ -18,11 +19,12 @@ import re
 import threading
 import time
 import unicodedata
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 import requests
+from bs4 import BeautifulSoup
 
 logger = logging.getLogger(__name__)
 
@@ -256,6 +258,57 @@ class ConciertosClubAgenda:
         }
 
 
+class EscenaSevillaAgenda:
+    """Agenda de Sevilla de escenaensevilla.es: una página HTML con microdatos MusicEvent."""
+
+    name = 'escenaensevilla'
+    URL = 'https://www.escenaensevilla.es'
+    HEADERS = ConciertosClubAgenda.HEADERS
+
+    def fetch(self, country_code: str) -> List[Dict]:
+        if country_code.upper() != 'ES':
+            return []
+        response = requests.get(self.URL + '/conciertos', headers=self.HEADERS, timeout=60)
+        response.raise_for_status()
+        page = BeautifulSoup(response.content.decode('cp1252', 'replace'), 'html.parser')
+        items = page.select('li[itemtype$="/MusicEvent"]')
+        if not items:
+            raise RuntimeError('la página ya no trae MusicEvent')
+        return [c for c in map(self._convert, items) if c]
+
+    def _convert(self, item) -> Optional[Dict]:
+        link = item.select_one('a.nombre')
+        start = item.select_one('meta[itemprop="startDate"]')
+        if not link or not start:
+            return None
+        path = link.get('href') or ''
+        day = start.get('content', '')[:10]
+        # Con varias funciones, startDate es la primera y la de esta fila va en la URL
+        session = re.search(r'/(\d{9,})$', path)
+        if session:
+            # Hora de España sin depender de tzdata; en verano solo fallaría de 0:00 a 1:00
+            local = datetime.fromtimestamp(int(session[1]), timezone(timedelta(hours=1)))
+            day = local.date().isoformat()
+        titles = [t for t in (s.get_text(' ', strip=True) for s in link.select('strong')) if t]
+        groups = [m.get('content', '') for m in item.select('[itemprop="performer"] meta[itemprop="name"]')]
+        time_ = item.select_one('.time')
+        venue = item.select_one('a.local')
+        names = groups + titles
+        return {
+            'name': titles[0] if titles else '',
+            'venue': venue.get_text(' ', strip=True) if venue else '',
+            'city': 'Sevilla',
+            'country': 'Spain',
+            'country_code': 'ES',
+            'date': day,
+            'time': time_.get_text(strip=True) if time_ else '',
+            'url': self.URL + path,
+            'source': 'EscenaenSevilla',
+            'id': f"es-{path}",
+            'performers': [p for n in names for p in [n] + _TITLE_SEPARATORS.split(n) if p],
+        }
+
+
 class AgendaService:
     """Busca artistas en las agendas por país, con caché en disco."""
 
@@ -341,9 +394,9 @@ class AgendaService:
 
 
 def build_agenda(ticketmaster, cache_dir) -> Optional[AgendaService]:
-    """Agenda con los motores disponibles. AGENDA_MOTORES elige cuáles (ticketmaster,ra,conciertosclub)."""
+    """Agenda con los motores disponibles. AGENDA_MOTORES elige cuáles (ver el valor por defecto)."""
     wanted = {m.strip().lower()
-              for m in os.environ.get('AGENDA_MOTORES', 'ticketmaster,ra,conciertosclub').split(',')}
+              for m in os.environ.get('AGENDA_MOTORES', 'ticketmaster,ra,conciertosclub,escenaensevilla').split(',')}
     engines = []
     if 'ticketmaster' in wanted and ticketmaster:
         engines.append(TicketmasterAgenda(ticketmaster))
@@ -351,4 +404,6 @@ def build_agenda(ticketmaster, cache_dir) -> Optional[AgendaService]:
         engines.append(ResidentAdvisorAgenda())
     if 'conciertosclub' in wanted:
         engines.append(ConciertosClubAgenda())
+    if 'escenaensevilla' in wanted:
+        engines.append(EscenaSevillaAgenda())
     return AgendaService(engines, cache_dir) if engines else None
