@@ -48,7 +48,5 @@ params:
   footer:
     displayCopyright: false
     displayPoweredBy: false
-  mermaid:
-    base: https://cdn.jsdelivr.net/npm/mermaid@11/dist  # el tema usa @latest
   page:
     width: normal

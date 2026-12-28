@@ -1,0 +1,106 @@
+{{- /* Diagrama de la portada: fuentes a los lados, avisos abajo. El script une las cajas con líneas. */ -}}
+<div class="flujo" role="group" aria-label="De dónde saca los datos tumtumpá y qué te envía">
+  <svg aria-hidden="true"><defs><marker id="flujo-punta" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 8 4 0 8z" /></marker></defs></svg>
+  <ul class="izquierda" aria-label="Fuentes que funcionan solas">
+    {{- range slice (slice "ticketmaster" "Ticketmaster") (slice "ra" "Resident Advisor") (slice "conciertosclub" "Conciertos.Club") (slice "escenaensevilla" "EscenaenSevilla") }}
+    <li class="fija"><img src="{{ printf "iconos/%s.png" (index . 0) | relURL }}" alt="" width="20" height="20">{{ index . 1 }}</li>
+    {{- end }}
+  </ul>
+  <div class="bot"><b>tumtumpá</b><img src="{{ "tumtumpa.png" | relURL }}" alt="" width="120" height="120"></div>
+  <ul class="derecha" aria-label="Fuentes opcionales">
+    <li class="opcional"><img src="{{ "iconos/listenbrainz.png" | relURL }}" alt="" width="20" height="20">ListenBrainz</li>
+    <li class="opcional"><img src="{{ "iconos/songkick.png" | relURL }}" alt="" width="20" height="20">Songkick</li>
+    <li class="opcional"><img src="{{ "iconos/muspy.png" | relURL }}" alt="" width="20" height="20">Muspy</li>
+    <li class="opcional"><span aria-hidden="true">📄</span>Tu música o una lista</li>
+  </ul>
+  <ul class="abajo" aria-label="Lo que recibes">
+    <li class="aviso"><span aria-hidden="true">🔔</span>Conciertos cada semana</li>
+    <li class="aviso"><span aria-hidden="true">🆕</span>Discos el día que salen</li>
+    <li class="opcional"><span aria-hidden="true">📅</span>Tu calendario</li>
+  </ul>
+</div>
+<p class="leyenda"><span class="fija">Funciona solo</span> <span class="opcional">Opcional: lo conectas tú</span></p>
+
+<style>
+  .flujo { position: relative; width: 100%; max-width: 50rem; margin: 0 auto; display: grid;
+    grid-template-columns: 1fr auto 1fr; row-gap: 5rem; align-items: center; }
+  .flujo ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+  .flujo .izquierda { justify-self: start; }
+  .flujo .derecha { justify-self: end; }
+  .flujo li { display: flex; align-items: center; gap: .5rem; padding: .7rem .9rem; border: 2px solid; border-radius: .4rem; line-height: 1.25; }
+  .flujo li img { width: 20px; height: 20px; flex: none; }
+  .flujo .bot { position: relative; justify-self: center; text-align: center; font-size: 1.25rem; }
+  .flujo .bot b { position: absolute; inset: auto 0 100%; margin-bottom: .25rem; font-weight: 500; }
+  .flujo .bot img { width: 120px; height: 120px; }
+  .flujo .abajo { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .flujo .abajo li { justify-content: center; }
+  .flujo .fija, .leyenda .fija { border-color: #16a34a; }
+  .flujo .opcional, .leyenda .opcional { border-color: #d97706; border-style: dashed; }
+  .flujo .aviso { border-color: #e11d48; }
+  .flujo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; color: #525252; }
+  .dark .flujo svg { color: #d4d4d4; }
+  .flujo svg > path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 7 5; animation: flujo 1s linear infinite; }
+  .flujo svg > path.salida { stroke-width: 2.5; }
+  .flujo marker path { fill: currentColor; }
+  @keyframes flujo { from { stroke-dashoffset: 12; } }
+  .leyenda { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1.5rem 0 2.5rem; font-size: .875rem; }
+  .leyenda span { padding: .15rem .75rem; border-radius: 99px; border: 2px solid; }
+  @media (max-width: 640px) {
+    .flujo { width: auto; margin: 0 -1rem; row-gap: 4rem; font-size: .75rem; }
+    .flujo li { gap: .3rem; padding: .5rem .4rem; }
+    .flujo li img { width: 16px; height: 16px; }
+    .flujo .derecha li { max-width: 7.2rem; }
+    .flujo .bot { font-size: .9rem; }
+    .flujo .bot b { inset-inline: -1rem; }
+    .flujo .bot img { width: 72px; height: 72px; }
+    .flujo .abajo { grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+    .flujo .abajo li { flex-direction: column; justify-content: center; text-align: center; }
+  }
+  @media (max-width: 440px) {
+    .flujo { font-size: .69rem; }
+    .flujo li { gap: .2rem; padding: .45rem .3rem; border-width: 1.5px; }
+    .flujo li img { width: 14px; height: 14px; }
+    .flujo .derecha li { max-width: 6rem; }
+    .flujo .bot { font-size: .75rem; }
+    .flujo .bot img { width: 54px; height: 54px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .flujo svg > path { animation: none; } }
+</style>
+<script>
+  (() => {
+    const flujo = document.querySelector('.flujo'), svg = flujo.querySelector('svg');
+    const dibujar = () => {
+      const marco = flujo.getBoundingClientRect();
+      const caja = (e) => {
+        const r = e.getBoundingClientRect(), x = r.left - marco.left, y = r.top - marco.top;
+        return { x, y, x2: x + r.width, y2: y + r.height, cx: x + r.width / 2, cy: y + r.height / 2 };
+      };
+      const bot = caja(flujo.querySelector('.bot img')), radio = (bot.x2 - bot.x) / 2 + 4;
+      svg.querySelectorAll(':scope > path').forEach((p) => p.remove());
+      const linea = (puntos, clase) => {
+        const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        p.setAttribute('d', `M${puntos[0]} C${puntos[1]} ${puntos[2]} ${puntos[3]}`);
+        p.setAttribute('marker-end', 'url(#flujo-punta)');
+        p.setAttribute('class', clase);
+        svg.append(p);
+      };
+      // Punto del círculo en un ángulo, a una distancia del centro
+      const punto = (grados, d) => [bot.cx + d * Math.cos(grados * Math.PI / 180), bot.cy + d * Math.sin(grados * Math.PI / 180)];
+      for (const [lado, signo] of [['izquierda', -1], ['derecha', 1]]) {
+        const cajas = [...flujo.querySelectorAll(`.${lado} li`)].map(caja);
+        cajas.forEach((c, i) => {
+          const abre = -36 + 72 * i / (cajas.length - 1), grados = signo > 0 ? abre : 180 - abre;
+          const x = signo > 0 ? c.x - 3 : c.x2 + 3, tramo = Math.abs(punto(grados, radio)[0] - x);
+          linea([[x, c.cy], [x - signo * tramo * .5, c.cy], punto(grados, radio + tramo * .4), punto(grados, radio)], 'entrada');
+        });
+      }
+      const salidas = [...flujo.querySelectorAll('.abajo li')].map(caja);
+      salidas.forEach((c, i) => {
+        const grados = 112 - 44 * i / (salidas.length - 1), alto = c.y - bot.y2;
+        linea([punto(grados, radio), [punto(grados, radio)[0], c.y - alto * .15], [c.cx, bot.y2 + alto * .45], [c.cx, c.y - 3]], 'salida');
+      });
+    };
+    new ResizeObserver(dibujar).observe(flujo);
+    document.fonts?.ready.then(dibujar);
+  })();
+</script>
