@@ -9,21 +9,20 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Running
 
 ```bash
-python telegram_bot.py      # Main bot process (long-polling)
-python notifications.py     # Weekly notification scheduler (separate process)
+python telegram_bot.py      # Bot + notificaciones (no lances notifications.py a la vez: duplica avisos)
 ```
 
 Required `.env` variables: `TELEGRAM_BOT_CONCIERTOS`, `TICKETMASTER_API_KEY`, `COUNTRY_CITY_API_KEY` (optional).
 
-Production uses two systemd services: `bot_conciertos.service` and `bot_notifications.service`.
+`telegram_bot.py` arranca también el servicio de notificaciones, así que basta con `bot_conciertos.service`.
 
 ## Architecture
 
-Two independent processes:
+Un proceso con dos partes (la segunda la arranca la primera):
 
 1. **`telegram_bot.py`** — Main entry point. Registers all Telegram command handlers and runs the async polling loop (up to 256 concurrent updates).
 
-2. **`notifications.py`** — Weekly scheduler. Every minute checks if any user's configured day+time matches. When it does, searches Ticketmaster for their artists (per country), fetches Muspy releases (next 90 days), and sends one summary message. Tracks last-notified week per user to avoid duplicates within the same week.
+2. **`notifications.py`** — Weekly scheduler, lanzado como tarea asyncio por `telegram_bot.py`. Every minute checks if any user's configured day+time matches. When it does, searches Ticketmaster for their artists (per country), fetches Muspy releases (next 90 days), and sends one summary message.
 
 ### Key Modules
 
@@ -206,3 +205,7 @@ errores.
 ```bash
 python email_concerts.py --dry-run   # imprime por stdout, no envía/marca nada
 ```
+
+## Documentación
+
+`README.md` (funcionalidades y enlaces) → `docs/INSTALACION.md`, `docs/USO.md` y `docs/EXTRAS.md` (llevar artistas entre servicios). `docs/FUENTES.md` solo redirige: su enlace se envió a los usuarios, no la borres.
