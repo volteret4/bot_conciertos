@@ -37,19 +37,20 @@
         <a class="button" href="https://rateyourmusic.com/" target="_blank" rel="noopener">Ir a RateYourMusic</a>
       </article>
       <article>
-        <h3>Tu carpeta de música</h3>
-        <p>Este programa de ordenador lee tu música y crea un CSV. Es el mismo que se usa para Muspy.</p>
-        <div class="row">
-          <a class="button" href="https://github.com/volteret4/muspy_import/releases/latest/download/muspy_import.exe">Windows (.exe)</a>
-          <a class="button" href="https://github.com/volteret4/muspy_import/releases/latest/download/muspy_import.py">Linux (.py)</a>
-        </div>
+        <h3>Tu música</h3>
+        <p>Lee el artista de los archivos guardados en este móvil u ordenador. Las canciones no se envían a ningún sitio.</p>
+        <button id="pick-folder">Elegir carpeta</button>
+        <button id="pick-songs">Elegir canciones</button>
+        <input id="folder" type="file" webkitdirectory multiple hidden>
+        <input id="songs" type="file" accept="audio/*,.mp3,.flac,.ogg,.opus,.m4a" multiple hidden>
+        <p class="sub">MP3, FLAC, OGG, Opus y M4A. Si tu móvil no deja elegir una carpeta, elige las canciones.</p>
       </article>
     </div>
     <p></p>
     <label id="drop" class="drop">
       <input id="file" class="visually-hidden" type="file" accept=".csv,.txt,text/csv,text/plain" multiple>
       <strong>Elige tus archivos</strong> o arrástralos aquí
-      <small>CSV de Discogs, de RateYourMusic o del programa, o un .txt con un artista por línea. Puedes subir varios.</small>
+      <small>CSV de Discogs, de RateYourMusic o de <a href="https://volteret4.github.io/muspy_import/" target="_blank" rel="noopener">muspy_import</a>, o un .txt con un artista por línea. Puedes subir varios.</small>
     </label>
     <ul id="log" class="file-list" role="status"></ul>
   </section>
@@ -64,6 +65,7 @@
       <button id="save" disabled>Guardar lista (.txt)</button>
       <button id="clear" class="link">Vaciar</button>
     </div>
+    <p class="hint">¿Quieres que también los siga el bot? Guarda la lista y envíasela en el chat, como archivo.</p>
   </section>
 
   <section>
@@ -95,10 +97,15 @@
         <li>En una terminal, dentro de esa carpeta:<pre><code>python3 songkick_adb.py artistas.txt</code></pre>En Windows, escribe <code>py</code> en vez de <code>python3</code>.</li>
       </ol>
       <p>Si lo dejas a medias, te dice cómo seguir por la misma tanda.</p>
+      <h3>Sacar la lista de la música del móvil</h3>
+      <p>El script también puede preguntarle al móvil qué artistas tiene y guardarlos en <code>artistas.txt</code>, sin copiar ni leer las canciones:</p>
+      <pre><code>python3 songkick_adb.py --leer artistas.txt</code></pre>
+      <p>Songkick ya importa esa música por sí solo. Esto sirve para llevar la lista a otro sitio, como el bot.</p>
     </details>
   </section>
   <p class="hint">Después, <a href="../conciertos/#añadir-songkick">conecta Songkick con el bot</a> · <a href="../">Volver a la guía</a></p>
 </main>
+<script src="etiquetas.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

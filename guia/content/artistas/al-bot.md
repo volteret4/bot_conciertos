@@ -38,6 +38,12 @@ El bot los busca y te dice cuáles no ha encontrado. También te avisa si un nom
 
 Pasa primero por ListenBrainz: [desde Spotify](../a-listenbrainz#desde-spotify) o [desde Last.fm](../a-listenbrainz#desde-lastfm). Después, sigue los pasos de [arriba](#desde-listenbrainz).
 
-## Desde Discogs, RateYourMusic o tu carpeta de música
+## Desde tu música, Discogs o RateYourMusic
 
-Pasa primero por [Muspy](../a-muspy). De paso, recibirás también sus discos nuevos.
+El bot no puede ver tus archivos, pero esta web saca la lista por ti:
+
+1. Abre **[Importar a Songkick](https://volteret4.github.io/bot_conciertos/songkick/)**. Sirve aunque no uses Songkick.
+2. Pulsa **Elegir carpeta** o **Elegir canciones**, o sube el CSV de Discogs o RateYourMusic.
+3. Pulsa **Guardar lista (.txt)** y envía ese archivo al chat del bot.
+
+También puedes pasar por [Muspy](../a-muspy). Así recibirás además sus discos nuevos.

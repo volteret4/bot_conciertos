@@ -234,6 +234,40 @@
     });
   }
 
+  async function leerMusica(archivos) {
+    const canciones = archivos.filter((a) => /\.(mp3|flac|ogg|oga|opus|m4a|mp4)$/i.test(a.name));
+    if (!canciones.length) {
+      apuntar('Tu música', 'no hay archivos MP3, FLAC, OGG, Opus o M4A.', true);
+      return;
+    }
+    const linea = apuntar('Tu música', 'leyendo...');
+    const botones = [$('pick-folder'), $('pick-songs')];
+    for (const b of botones) b.disabled = true;
+    const total = new Map();
+    let leidas = 0, sinArtista = 0;
+    const cola = canciones.values();
+    await Promise.all(Array.from({ length: 8 }, async () => { // 8 archivos a la vez
+      for (const cancion of cola) {
+        const nombres = await window.artistasDe(cancion).catch(() => []);
+        if (!nombres.length) sinArtista++;
+        for (const nombre of nombres) {
+          const previo = total.get(clave(nombre)) || { nombre, canciones: 0 };
+          previo.canciones++;
+          total.set(clave(nombre), previo);
+        }
+        if (++leidas % 50 === 0) apuntar('Tu música', `${leidas} de ${canciones.length} canciones...`, false, linea);
+      }
+    }));
+    const artistas = [...total.values()].sort((a, b) => b.canciones - a.canciones).map((a) => a.nombre);
+    apuntar('Tu música', `${cuantos(artistas.length)} en ${canciones.length} canciones (${agregar(artistas)} sin repetir).`
+      + (sinArtista ? ` ${sinArtista} sin artista en sus datos.` : ''), !artistas.length, linea);
+    for (const b of botones) b.disabled = false;
+  }
+  for (const [boton, campo] of [['pick-folder', 'folder'], ['pick-songs', 'songs']]) {
+    $(boton).addEventListener('click', () => $(campo).click());
+    $(campo).addEventListener('change', async (e) => { await leerMusica([...e.target.files]); e.target.value = ''; });
+  }
+
   $('lb-go').addEventListener('click', async () => {
     const usuario = $('lb-user').value.trim();
     if (!usuario) { $('lb-user').focus(); return; }

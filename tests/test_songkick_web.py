@@ -43,6 +43,37 @@ class WebTest(unittest.TestCase):
                          ['Triana', 'Sigur Ros', '!!!'])
 
 
+    @unittest.skipUnless(shutil.which('ffmpeg'), 'sin ffmpeg')
+    def test_artist_tags(self):
+        folder = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        cover = folder / 'cover.png'
+        subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'nullsrc=s=400x400,geq=random(1)*255:128:128',
+                        '-frames:v', '1', cover], check=True)
+        cases = [('a.mp3', ['-id3v2_version', '3']), ('b.mp3', ['-id3v2_version', '4']), ('c.flac', []),
+                 ('d.ogg', ['-c:a', 'libvorbis']), ('e.opus', ['-c:a', 'libopus']), ('f.m4a', [])]
+        tags = ['-metadata', 'artist=Sigur Rós feat. Otro', '-metadata', 'title=x']
+        audio = ['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo']
+        for name, options in cases:
+            picture = ['-i', cover, '-map', '0:a', '-map', '1:v', '-disposition:v', 'attached_pic', '-c:v', 'copy'] \
+                if name[0] in 'abcf' else []
+            subprocess.run([*audio, *picture, '-t', '1', *options, *tags, folder / name], check=True)
+        subprocess.run([*audio, '-t', '1', *tags, '-metadata', 'album_artist=AC/DC', folder / 'h.mp3'], check=True)
+        subprocess.run([*audio, '-t', '1', *tags, '-metadata', 'album_artist=Various Artists', folder / 'i.flac'], check=True)
+        (folder / 'g.mp3').write_bytes(b'\xff\xfb' + bytes(500) + b'TAG' + bytes(30)
+                                       + 'Sigur Rós'.encode('latin-1').ljust(30, b'\0') + bytes(65))
+        (folder / 'j.mp3').write_bytes(songkick_adb.mp3('Кино 🎸'))
+        (folder / 'k.mp3').write_bytes(b'\xff\xfb' + bytes(500))
+        (folder / 'l.m4a').write_bytes(b'')
+        script = (f'const t=require({json.dumps(str(WEB / "etiquetas.js"))}),fs=require("fs");(async()=>{{const r={{}};'
+                  'for(const f of process.argv.slice(1))r[require("path").basename(f)]=await t.artistasDe(await fs.openAsBlob(f));'
+                  'console.log(JSON.stringify(r))})()')
+        files = sorted(str(f) for f in folder.iterdir() if f != cover)
+        done = subprocess.run(['node', '-e', script, *files], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        found = [value for _, value in sorted(json.loads(done.stdout).items())]
+        self.assertEqual(found, [['Sigur Rós']] * 7 + [['AC/DC'], ['Sigur Rós'], ['Кино 🎸'], [], []])
+
+
 FAKE_ADB = r'''#!/bin/sh
 R="$FAKE_PHONE"; echo "$*" >> "$R/log"
 case "$1" in
@@ -52,6 +83,7 @@ case "$1" in
   shell) case "$2" in
     rm*) rm -rf "$R/tanda";;
     "pm list"*) echo package:com.songkick;;
+    *"projection artist"*) printf 'Row: 0 artist=Triana\nRow: 1 artist=A, B=C\nRow: 2 artist=A, B=C\nRow: 3 artist=<unknown>\nRow: 4 artist=NULL\n';;
     "content query"*) for f in "$R"/tanda/*; do echo "Row: 0 _id=1"; done;;
   esac;;
 esac
@@ -77,6 +109,16 @@ class AdbTest(unittest.TestCase):
         out, pushed = self.run_script('\n\n\n')
         self.assertEqual(pushed, [2, 2, 1])
         self.assertIn('Hecho', out)
+
+    def test_read_music_from_phone(self):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        (root / 'adb').write_text(FAKE_ADB)
+        (root / 'adb').chmod(0o755)
+        env = {**os.environ, 'PATH': f'{root}:{os.environ["PATH"]}', 'FAKE_PHONE': str(root)}
+        order = [sys.executable, WEB / 'songkick_adb.py', '--leer', root / 'lista.txt']
+        subprocess.run(order, env=env, check=True, capture_output=True, timeout=30)
+        self.assertEqual((root / 'lista.txt').read_text(encoding='utf-8'), 'A, B=C\nTriana\n')
+        self.assertNotEqual(subprocess.run(order, env=env, capture_output=True, timeout=30).returncode, 0)
 
     def test_stop_and_resume(self):
         out, pushed = self.run_script('\nq\n')

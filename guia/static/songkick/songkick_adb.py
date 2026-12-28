@@ -5,6 +5,8 @@ Lleva una lista de artistas a Songkick con un móvil Android conectado por USB.
     python3 songkick_adb.py artistas.txt              # un artista por línea
     python3 songkick_adb.py artistas.txt --desde 3    # sigue por la tanda 3
 
+    python3 songkick_adb.py --leer artistas.txt       # guarda ahí los artistas de la música del móvil
+
 Por cada tanda de 150 artistas copia al móvil un audio mudo de cada uno, espera a que el
 móvil los vea y abre Songkick. Tú importas en la app y pulsas Intro para pasar a la
 siguiente. Al salir borra del móvil lo que ha copiado.
@@ -19,6 +21,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from collections import Counter
 from pathlib import Path
 
 CARPETA = '/sdcard/Music/songkick_tanda'   # solo se toca esta carpeta del móvil
@@ -45,7 +48,7 @@ def adb(*orden: str, comprobar: bool = True) -> str:
     return r.stdout
 
 
-def comprobar_movil() -> None:
+def comprobar_movil(con_songkick: bool = True) -> None:
     if not shutil.which('adb'):
         sys.exit('No encuentro adb. Instálalo y vuelve a probar.')
     moviles = [linea.split() for linea in adb('devices').splitlines()[1:] if linea.strip()]
@@ -55,7 +58,7 @@ def comprobar_movil() -> None:
         sys.exit('Hay más de un móvil conectado. Deja solo uno.')
     if moviles[0][1] != 'device':
         sys.exit('El móvil no ha dado permiso. Acepta el aviso que sale en su pantalla y repite.')
-    if APP not in adb('shell', f'pm list packages {APP}', comprobar=False):
+    if con_songkick and APP not in adb('shell', f'pm list packages {APP}', comprobar=False):
         sys.exit('El móvil no tiene instalada la app de Songkick.')
 
 
@@ -68,6 +71,16 @@ def visibles() -> int:
     filas = adb('shell', 'content query --uri content://media/external/audio/media --projection _id '
                          '--where "album=\'Songkick\'"', comprobar=False)
     return sum(linea.startswith('Row') for linea in filas.splitlines())
+
+
+def leer_musica() -> list:
+    """Artistas de la música del móvil, con más canciones primero, según el índice de Android."""
+    filas = adb('shell', 'content query --uri content://media/external/audio/media --projection artist '
+                         '--where "is_music=1"')
+    nombres = (fila.split(' artist=', 1)[1].strip() for fila in filas.splitlines()
+               if fila.startswith('Row:') and ' artist=' in fila)
+    descartar = {'', 'NULL', '<unknown>', 'various artists', 'various'}
+    return [n for n, _ in Counter(n for n in nombres if n not in descartar and n.lower() not in descartar).most_common()]
 
 
 def limpiar(comprobar: bool = True) -> None:
@@ -95,7 +108,18 @@ def main() -> None:
     parser.add_argument('lista', type=Path, help='archivo de texto con un artista por línea')
     parser.add_argument('--desde', type=int, default=1, metavar='N', help='tanda por la que empezar')
     parser.add_argument('--tanda', type=int, default=150, metavar='N', help='artistas por tanda (150)')
+    parser.add_argument('--leer', action='store_true', help='crear la lista con los artistas de la música del móvil')
     args = parser.parse_args()
+    if args.leer:
+        if args.lista.exists():
+            sys.exit(f'{args.lista} ya existe. Elige otro nombre.')
+        comprobar_movil(con_songkick=False)
+        artistas = leer_musica()
+        if not artistas:
+            sys.exit('El móvil no tiene música guardada con el nombre del artista.')
+        args.lista.write_text('\n'.join(artistas) + '\n', encoding='utf-8')
+        print(f'{len(artistas)} artistas guardados en {args.lista}')
+        return
     try:
         lineas = args.lista.read_text(encoding='utf-8-sig').splitlines()
     except (OSError, UnicodeDecodeError) as e:

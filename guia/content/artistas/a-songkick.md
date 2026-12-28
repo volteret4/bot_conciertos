@@ -21,7 +21,7 @@ Si son muchos y tienes un Android, usa nuestra web, **[Importar a Songkick](http
 
 - ListenBrainz, solo con tu nombre de usuario
 - Discogs o RateYourMusic, con el archivo que exportan
-- tu carpeta de música del ordenador
+- la música guardada en el ordenador o en el móvil
 - una lista escrita
 
 Ábrela en el propio móvil si puedes, y sigue los pasos de la página. También tiene un modo avanzado que lo hace casi todo desde el ordenador.

@@ -18,7 +18,7 @@ Si ya tienes a tus artistas en otro sitio, no hace falta volver a escribirlos. T
 |---|---|
 | Spotify | [A ListenBrainz](a-listenbrainz#desde-spotify) y de ahí [al bot](al-bot#desde-listenbrainz) |
 | Last.fm | [A ListenBrainz](a-listenbrainz#desde-lastfm) y de ahí [al bot](al-bot#desde-listenbrainz) |
-| Discogs o RateYourMusic | [A Muspy](a-muspy#desde-discogs) y de ahí [al bot](al-bot#desde-muspy) |
-| Una carpeta de música en el ordenador | [A Muspy](a-muspy#desde-tu-carpeta-de-música) y de ahí [al bot](al-bot#desde-muspy) |
+| Discogs o RateYourMusic | [Al bot](al-bot#desde-tu-música-discogs-o-rateyourmusic) |
+| Música guardada en el móvil u ordenador | [Al bot](al-bot#desde-tu-música-discogs-o-rateyourmusic) |
 | Una lista escrita | [Al bot](al-bot#desde-una-lista) |
 | La cabeza | `/addartist`, uno a uno |
