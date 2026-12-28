@@ -11,6 +11,8 @@ Bot de Telegram para seguir conciertos y lanzamientos de álbumes de tus artista
 - **Notificaciones semanales**: envía un resumen semanal configurable por día y hora
 - **Búsqueda en YouTube**: enlaza vídeos de artistas
 
+Qué cubre cada fuente y qué tiene que hacer cada usuario: **[docs/FUENTES.md](docs/FUENTES.md)**.
+
 ## Requisitos
 
 - Python 3.10+
@@ -74,7 +76,7 @@ sudo systemctl enable --now bot_conciertos bot_notifications
 |---------|-------------|
 | `/adduser` | Registrar usuario |
 | `/addartist <nombre>` | Añadir artista (busca MBID en MusicBrainz) |
-| `/listartists` | Ver artistas seguidos |
+| `/list` | Ver artistas seguidos |
 | `/country` | Configurar países para filtrar conciertos |
 | `/notify HH:MM` | Establecer hora de notificación semanal |
 | `/notify day N` | Establecer día (0=Lun … 6=Dom) |

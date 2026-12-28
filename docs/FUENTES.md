@@ -1,0 +1,77 @@
+# De dónde salen los conciertos y los discos
+
+| Fuente | Qué cubre | Qué tiene que hacer el usuario |
+|---|---|---|
+| Ticketmaster | Giras y salas grandes, por país | Nada |
+| Resident Advisor | Electrónica y clubes, por país | Nada |
+| Conciertos.Club | Toda España menos Sevilla, salas pequeñas incluidas, a unos 3 meses vista | Nada |
+| EscenaenSevilla | Sevilla | Nada |
+| Muspy | Discos nuevos | Conectar su cuenta |
+| Correos de Bandsintown | Los artistas que se sigan en Bandsintown | Solo para quien administra el bot |
+| Songkick | — | Aún no está en el bot (ver abajo) |
+
+## Para empezar (todos los usuarios)
+
+Las cuatro primeras fuentes funcionan solas. Solo hace falta que el bot sepa a quién sigues y dónde:
+
+1. Abre un chat privado con el bot y envía `/start`.
+2. Elige tu país, o envía `/country ES`. Conciertos.Club y EscenaenSevilla solo se usan con España.
+3. Añade artistas:
+   - de uno en uno: `/addartist Los Enemigos`
+   - desde Last.fm, con los que más escuchas: `/lastfm`
+   - desde un `.txt` con un artista por línea: `/cargar_txt`
+4. Elige cuándo quieres el resumen semanal: `/notify day 0` (0 = lunes … 6 = domingo) y `/notify 09:00`.
+
+Para no esperar al resumen, usa `/search`.
+
+Cada concierto indica su fuente si no es Ticketmaster. Los artistas se buscan por nombre, así que
+puede colarse un homónimo o un grupo tributo: abre el enlace antes de comprar.
+
+## Discos nuevos: Muspy
+
+1. Crea una cuenta en [muspy.com](https://muspy.com/).
+2. Envía `/muspy` al bot y pulsa **Login Muspy**. Pide tres datos: correo, contraseña y user ID.
+   Hazlo en el chat privado, nunca en un grupo. La contraseña se guarda sin cifrar en la base de
+   datos del bot: usa una que no tengas en ningún otro sitio.
+3. En el mismo panel, pulsa **Añadir a Muspy** para enviar allí tus artistas, o **Seguir artistas de
+   Muspy** para traerlos al bot.
+
+Los discos salen en el resumen semanal, y el día que se publica uno llega un aviso. Si el resumen
+dice «Muspy no está conectado», repite el paso 2.
+
+## Correos de Bandsintown (solo quien administra el bot)
+
+El bot lee **un único buzón**, el configurado en `.env`, y avisa por el **bot de administración**.
+Los demás usuarios no pueden conectar su correo.
+
+1. Rellena en `.env`: `IMAP_SERVER`, `IMAP_PORT`, `IMAP_EMAIL`, `IMAP_PASSWORD`, `ADMIN_BOT_TOKEN` y
+   `ADMIN_CHAT_ID`. Para guardarlos además en un calendario, las cuatro variables `RADICALE_*`.
+2. En Bandsintown, sigue a tus artistas y activa los avisos por correo a esa dirección.
+3. Comprueba que funciona, sin enviar ni marcar nada:
+
+```bash
+docker exec bot-conciertos python email_concerts.py --dry-run
+```
+
+Se revisa cada 2 horas. Solo cuentan los correos sin leer de la bandeja de entrada cuyo remitente sea
+Bandsintown: un reenvío manual no sirve, porque cambia el remitente.
+
+Dice, Songkick y Resident Advisor también mandan avisos por correo, pero **el bot aún no los lee**.
+Para añadir uno hace falta un correo real de muestra (ver `SOURCE_PARSERS` en `email_concerts.py`).
+
+## Songkick (en estudio, no hace nada todavía)
+
+La idea es leer el calendario de cada usuario, `https://www.songkick.com/users/USUARIO/calendars.ics`.
+Falta confirmar que incluya los conciertos de los artistas seguidos: el que se descarga por defecto se
+llama «Your Plans» y en una cuenta nueva sale vacío.
+
+Si se añade, cada usuario tendría que crear una cuenta, seguir allí a sus artistas y dar su nombre de
+usuario al bot.
+
+## Para quien administra el bot
+
+- `AGENDA_MOTORES` en `.env` elige los motores. Por defecto, todos:
+  `ticketmaster,ra,conciertosclub,escenaensevilla`. Los cambios se aplican al recrear el contenedor.
+- Conciertos.Club y EscenaenSevilla solo admiten uso personal no comercial.
+- `tools/probar_fuentes.sh` comprueba si las webs descartadas responden desde tu conexión.
+- Cómo añadir un motor: `CLAUDE.md`, apartado «Motores de conciertos».
