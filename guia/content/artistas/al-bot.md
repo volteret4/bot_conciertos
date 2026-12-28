@@ -7,7 +7,7 @@ weight: 1
 
 [ListenBrainz](https://listenbrainz.org/) es una web gratuita que apunta la música que escuchas. El bot puede seguir a los que más escuchas.
 
-1. Envía `/listenbrainz` y escribe tu nombre de usuario de ListenBrainz. No vale el de Last.fm.
+1. Envía `/artistas`, pulsa **📥 Importar muchos de golpe** y luego **🎧 ListenBrainz**. Escribe tu nombre de usuario de ListenBrainz. No vale el de Last.fm.
 2. Si quieres más o menos artistas, pulsa **🔢 Cambiar cantidad**.
 3. Elige el período, por ejemplo **🌟 De siempre**.
 4. Revisa la lista y confirma.

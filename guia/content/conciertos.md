@@ -14,6 +14,8 @@ Funciona solo, sin que hagas nada, en [los países que elijas](../empezar#varios
 | Conciertos.Club | Toda España menos Sevilla, con salas pequeñas |
 | EscenaenSevilla | Sevilla |
 
+Para buscarlos, envía `/conciertos` y elige con los botones. También puedes escribirlo:
+
 | Quiero… | Envía |
 |---|---|
 | Buscar conciertos ahora | `/search` |

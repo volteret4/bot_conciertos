@@ -1,0 +1,150 @@
+"""El bot entero contra un Telegram simulado: comandos visibles, botones y preguntas."""
+
+import asyncio
+import json
+import os
+import re
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+_dir = tempfile.TemporaryDirectory()
+os.environ.update(DB_PATH=f'{_dir.name}/bot.db', TELEGRAM_BOT_CONCIERTOS='1:prueba', TICKETMASTER_API_KEY='x',
+                  MB_BASE_URL='http://127.0.0.1:9/ws/2', MB_ESPERA='1')
+for name in ('ADMIN_BOT_TOKEN', 'ADMIN_CHAT_ID', 'COUNTRY_CITY_API_KEY'):
+    os.environ[name] = ''
+
+import telegram_bot
+from handlers.menu_handlers import COMANDOS_VISIBLES, PREGUNTAS, TODOS
+from telegram import Update
+from telegram.ext import Application
+from telegram.request import BaseRequest
+
+UID = 77
+
+
+class FakeTelegram(BaseRequest):
+    def __init__(self):
+        self.sent = []
+
+    async def initialize(self): pass
+    async def shutdown(self): pass
+    @property
+    def read_timeout(self): return 1
+
+    async def do_request(self, url, method, request_data=None, **kwargs):
+        name, data = url.rsplit('/', 1)[1], (request_data.parameters if request_data else {})
+        if name == 'getMe':
+            result = {'id': 1, 'is_bot': True, 'first_name': 'b', 'username': 'prueba_bot'}
+        elif name in ('sendMessage', 'editMessageText'):
+            self.sent.append(data)
+            result = {'message_id': len(self.sent) + 100, 'date': 1, 'chat': {'id': UID, 'type': 'private'}, 'text': 'x'}
+        else:
+            result = True
+        return 200, json.dumps({'ok': True, 'result': result}).encode()
+
+
+class MenuTest(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        self.telegram, captured = FakeTelegram(), {}
+        build = telegram_bot.Application.builder
+
+        def builder():
+            return build().request(self.telegram).get_updates_request(FakeTelegram())
+        with mock.patch.object(telegram_bot.Application, 'builder', builder), \
+             mock.patch.object(Application, 'run_polling', lambda app, *a, **k: captured.update(app=app)):
+            telegram_bot.main()
+        self.app = captured['app']
+        await self.app.initialize()
+        self.errors = []
+        self.app.error_handlers.clear()
+
+        async def on_error(update, context):
+            self.errors.append(repr(context.error))
+        self.app.add_error_handler(on_error)
+        self.n = 0
+
+    async def asyncTearDown(self):
+        self.assertEqual(self.errors, [])
+        await self.app.shutdown()
+
+    async def feed(self, **kind):
+        self.n += 1
+        before = len(self.telegram.sent)
+        await self.app.process_update(Update.de_json({'update_id': self.n, **kind}, self.app.bot))
+        return self.telegram.sent[before:]
+
+    @property
+    def who(self):
+        return {'id': UID, 'is_bot': False, 'first_name': 'Ana', 'username': 'ana'}
+
+    async def write(self, text):
+        message = {'message_id': self.n + 1, 'date': 1, 'chat': {'id': UID, 'type': 'private'}, 'from': self.who, 'text': text}
+        if text.startswith('/'):
+            message['entities'] = [{'type': 'bot_command', 'offset': 0, 'length': len(text.split()[0])}]
+        return await self.feed(message=message)
+
+    async def press(self, data):
+        return await self.feed(callback_query={
+            'id': '1', 'from': self.who, 'chat_instance': '1', 'data': data,
+            'message': {'message_id': 5, 'date': 1, 'chat': {'id': UID, 'type': 'private'}, 'text': 'x'}})
+
+    @staticmethod
+    def buttons(sent):
+        markup = sent[-1].get('reply_markup') or {}
+        markup = json.loads(markup) if isinstance(markup, str) else markup
+        return [b['callback_data'] for row in markup.get('inline_keyboard', []) for b in row if 'callback_data' in b]
+
+    async def test_every_menu_button_answers(self):
+        pending, seen = [f'/{c.command}' for c in COMANDOS_VISIBLES] + ['/start'], set()
+        while pending:
+            step = pending.pop(0)
+            if step in seen or step.startswith(('muspy_', 'gcal_', 'cal_', 'radicale_', 'lastfm_', 'pick_')):
+                continue
+            seen.add(step)
+            sent = await (self.write(step) if step.startswith('/') else self.press(step))
+            self.assertTrue(sent, step)
+            for text in (s['text'] for s in sent):
+                self.assertNotRegex(text, 'Error|no reconocid|Uso incorrecto', step)
+            pending += self.buttons(sent)
+        self.assertGreater(len(seen), 25)
+
+    async def test_questions_run_the_command(self):
+        with mock.patch.object(telegram_bot.db, 'search_artist_candidates',
+                               return_value=[{'name': 'Los Enemigos', 'mbid': None, 'score': 100}]) as search:
+            self.assertIn('Escribe su nombre', (await self.write('/addartist'))[0]['text'])
+            self.assertIn('Ahora sigues', (await self.write('Los Enemigos'))[-1]['text'])
+            search.assert_called_once_with('Los Enemigos')
+        self.assertIn('Sigues a 1', (await self.write('/artistas'))[0]['text'])
+        await self.write('/addcountry')
+        self.assertIn('Francia (FR)', (await self.write('Francia'))[-1]['text'])
+        await self.write('/addcountry Portugal')
+        self.assertEqual([b.split('_')[2] for b in self.buttons(await self.write('/removecountry')) if 'delete' in b],
+                         ['FR', 'PT'])
+
+    async def test_command_or_cancel_forgets_the_question(self):
+        for step in (lambda: self.write('/help'), lambda: self.press('menu_cancelar')):
+            await self.write('/remove')
+            await step()
+            self.assertEqual(await self.write('Los Enemigos'), [])
+
+    async def test_day_of_the_summary(self):
+        await self.write('/start')
+        user = telegram_bot.db.get_user_by_chat_id(UID)
+        sent = await self.press(f"notif_setday_4_{user['id']}")
+        self.assertIn('viernes a las 09:00', sent[0]['text'])
+
+    async def test_full_list_matches_the_registered_commands(self):
+        registered = {c for h in self.app.handlers[0] for c in getattr(h, 'commands', ())}
+        registered |= {'setup'}
+        listed = set(re.findall(r'(?<![<\w])/([a-z_]+)', TODOS))
+        self.assertEqual(listed - registered, set())
+        self.assertLessEqual({c.command for c in COMANDOS_VISIBLES} | set(PREGUNTAS), registered)
+        self.assertEqual(registered - listed - {'start', 'commands', 'adduser', 'lastfm', 'gcal_code', 'playlist'}, set())
+
+
+if __name__ == '__main__':
+    unittest.main()

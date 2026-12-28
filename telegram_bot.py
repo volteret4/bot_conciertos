@@ -52,6 +52,7 @@ from handlers.muspy_handlers import MuspyHandlers, MUSPY_EMAIL, MUSPY_PASSWORD, 
 from handlers.artist_handlers import ArtistHandlers
 # notification service (runs as background task in the same process)
 from notifications import WeeklyNotificationService
+from handlers.menu_handlers import COMANDOS_VISIBLES, MenuHandlers, teclado_principal
 # telegram handlers
 from handlers.handlers_helpers import (
     handle_notification_callback, handle_country_callback, handle_service_callback,
@@ -75,6 +76,7 @@ muspy_service = None
 muspy_handlers = None
 calendar_handlers = None
 artist_handlers = None
+menu_handlers = None
 
 def _get_or_register(update: Update) -> Optional[Dict]:
     """
@@ -1008,6 +1010,11 @@ async def list_page_callback(update: Update, context: ContextTypes.DEFAULT_TYPE)
         )
 
 
+def _dict_keyboard(rows: List[List[Dict]]) -> Optional[InlineKeyboardMarkup]:
+    """Teclado a partir de filas de {'text', 'callback_data'}."""
+    return InlineKeyboardMarkup([[InlineKeyboardButton(**button) for button in row] for row in rows]) if rows else None
+
+
 async def config_callback_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Maneja todos los callbacks del sistema de configuración - VERSIÓN CORREGIDA"""
     query = update.callback_query
@@ -1047,29 +1054,39 @@ async def config_callback_handler(update: Update, context: ContextTypes.DEFAULT_
                 await show_notifications_menu(query, user)
             elif action == "countries":
                 await show_countries_menu(query, user, services)
-            elif action == "services":
-                await show_services_menu(query, user)
+            elif action == "services":   # botón de mensajes antiguos
+                await menu_handlers.mostrar(update, 'cuentas')
             elif action == "artists":
-                await show_artists_menu(query, user)
+                await menu_handlers.mostrar(update, 'artistas')
             elif action == "refresh" or action == "back":
                 # Actualizar la configuración
                 updated_user = db.get_user_by_chat_id(query.message.chat_id)
                 fake_update = type('obj', (object,), {'callback_query': query})()
                 await show_config_menu(fake_update, updated_user, edit_message=True)
 
+        elif prefix == "notif" and action == "day":
+            await query.edit_message_text("📅 ¿Qué día quieres el resumen?", reply_markup=InlineKeyboardMarkup(
+                [[InlineKeyboardButton(name.capitalize(), callback_data=f"notif_setday_{i}_{user_id}")]
+                 for i, name in enumerate(_NOTIFY_DAYS)]
+                + [[InlineKeyboardButton("🔙 Volver", callback_data=f"config_notifications_{user_id}")]]))
+
+        elif prefix == "notif" and action == "setday":
+            user_services.set_notification_day(user_id, int(parts[2]))
+            await show_notifications_menu(query, db.get_user_by_chat_id(query.message.chat_id))
+
         elif prefix == "notif":
             message, keyboard = await handle_notification_callback(query, action, user_id, context, user_services)
-            reply_markup = InlineKeyboardMarkup([[InlineKeyboardButton(btn["text"], callback_data=btn["callback_data"])] for btn in keyboard[0]]) if keyboard else None
+            reply_markup = _dict_keyboard(keyboard)
             await query.edit_message_text(message, parse_mode='Markdown', reply_markup=reply_markup)
 
         elif prefix == "country":
             message, keyboard = await handle_country_callback(query, action, user_id, parts, context, services)
-            reply_markup = InlineKeyboardMarkup([[InlineKeyboardButton(btn["text"], callback_data=btn["callback_data"])] for btn in keyboard[0]]) if keyboard else None
+            reply_markup = _dict_keyboard(keyboard)
             await query.edit_message_text(message, parse_mode='Markdown', reply_markup=reply_markup)
 
         elif prefix == "service":
             message, keyboard = await handle_service_callback(query, action, user_id, parts, user_services)
-            reply_markup = InlineKeyboardMarkup([[InlineKeyboardButton(btn["text"], callback_data=btn["callback_data"])] for btn in keyboard[0]]) if keyboard else None
+            reply_markup = _dict_keyboard(keyboard)
             await query.edit_message_text(message, reply_markup=reply_markup)
 
         # CORRECCIÓN: Añadir manejo de callbacks de artistas
@@ -1089,11 +1106,7 @@ async def config_callback_handler(update: Update, context: ContextTypes.DEFAULT_
 
             elif action == "search":
                 # Redirigir a búsqueda de conciertos
-                await query.edit_message_text(
-                    "🔍 *Buscar conciertos*\n\n"
-                    "Usa `/search` para buscar nuevos conciertos de tus artistas seguidos.\n"
-                    "Usa `/show` para ver conciertos ya guardados en base de datos."
-                )
+                await menu_handlers.mostrar(update, 'conciertos')
             else:
                 await query.edit_message_text("❌ Acción de artista no reconocida.")
 
@@ -1912,7 +1925,8 @@ async def show_spotify_username_setup(query, user: Dict):
 
 async def handle_text_input(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Maneja la entrada de texto cuando se espera configuración"""
-    logger.info(f"DEBUG: handle_text_input llamado con user_data: {context.user_data}")
+    if await menu_handlers.responder(update, context):
+        return
     services = get_services()
 
     # PRIORIDAD 0: Wizard /setup — hora de notificación
@@ -2571,7 +2585,7 @@ async def show_notifications_menu(query, user: Dict):
     message = (
         f"🔔 *Gestión de Notificaciones*\n\n"
         f"Estado actual: {status}\n"
-        f"Hora actual: {user['notification_time']} ({_hora_de(user)})\n\n"
+        f"Llega: {_NOTIFY_DAYS[user.get('notification_day') or 0]} a las {user['notification_time']} ({_hora_de(user)})\n\n"
         f"Selecciona una opción:"
     )
 
@@ -2581,6 +2595,7 @@ async def show_notifications_menu(query, user: Dict):
             InlineKeyboardButton("❌ Desactivar", callback_data=f"notif_off_{user['id']}")
         ],
         [
+            InlineKeyboardButton("📅 Cambiar día", callback_data=f"notif_day_{user['id']}"),
             InlineKeyboardButton("⏰ Cambiar hora", callback_data=f"notif_time_{user['id']}")
         ],
         [
@@ -2633,88 +2648,6 @@ async def show_countries_menu(query, user: Dict, services: Dict):
         reply_markup=reply_markup
     )
 
-async def show_services_menu(query, user: Dict):
-    """Muestra el submenú de servicios"""
-    user_services_config = user_services.get_user_services(user['id'])
-
-    services_status = []
-    for service in ['ticketmaster', 'spotify', 'setlistfm']:
-        status = "✅" if user_services_config.get(service, True) else "❌"
-        services_status.append(f"{status} {service.capitalize()}")
-
-    message = (
-        f"🔧 *Gestión de Servicios*\n\n"
-        f"Estado actual:\n" + "\n".join(services_status) + "\n\n"
-        f"Selecciona una opción:"
-    )
-
-    keyboard = [
-        [
-            InlineKeyboardButton("✅ Activar servicio", callback_data=f"service_activate_{user['id']}"),
-            InlineKeyboardButton("❌ Desactivar servicio", callback_data=f"service_deactivate_{user['id']}")
-        ],
-        [
-            InlineKeyboardButton("🔙 Volver", callback_data=f"config_back_{user['id']}")
-        ]
-    ]
-    reply_markup = InlineKeyboardMarkup(keyboard)
-
-    await query.edit_message_text(
-        message,
-        parse_mode='Markdown',
-        reply_markup=reply_markup
-    )
-
-async def show_artists_menu(query, user: Dict):
-    """Muestra el submenú de artistas (equivalente a /list)"""
-    followed_artists = db.get_user_followed_artists(user['id'])
-
-    if not followed_artists:
-        message = (
-            f"🎵 *Artistas seguidos*\n\n"
-            f"No tienes artistas seguidos aún.\n"
-            f"Usa el botón de abajo para añadir artistas."
-        )
-    else:
-        message_lines = [f"🎵 *Artistas seguidos* ({len(followed_artists)})\n"]
-
-        # Mostrar solo los primeros 10 para no sobrecargar
-        for i, artist in enumerate(followed_artists[:10], 1):
-            line = f"{i}. *{artist['name']}*"
-
-            details = []
-            if artist['country']:
-                details.append(f"🌍 {artist['country']}")
-            if artist['formed_year']:
-                details.append(f"📅 {artist['formed_year']}")
-
-            if details:
-                line += f" ({', '.join(details)})"
-
-            message_lines.append(line)
-
-        if len(followed_artists) > 10:
-            message_lines.append(f"_...y {len(followed_artists) - 10} más_")
-
-        message_lines.append(f"\nUsa `/list` para ver la lista completa con enlaces.")
-        message = "\n".join(message_lines)
-
-    keyboard = [
-        [
-            InlineKeyboardButton("➕ Añadir artista", callback_data=f"artist_add_{user['id']}"),
-            InlineKeyboardButton("🔍 Buscar conciertos", callback_data=f"artist_search_{user['id']}")
-        ],
-        [
-            InlineKeyboardButton("🔙 Volver", callback_data=f"config_back_{user['id']}")
-        ]
-    ]
-    reply_markup = InlineKeyboardMarkup(keyboard)
-
-    await query.edit_message_text(
-        message,
-        parse_mode='Markdown',
-        reply_markup=reply_markup
-    )
 
 # ===========================
 # FUNCIÓN PRINCIPAL
@@ -2809,10 +2742,7 @@ def get_no_concerts_suggestions(is_search, countries_text):
 async def searchartist_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Comando /searchartist - búsqueda específica de un artista"""
     if not context.args:
-        await update.message.reply_text(
-            "❌ Uso incorrecto. Debes especificar el nombre del artista.\n"
-            "Ejemplo: `/searchartist Metallica`"
-        )
+        await menu_handlers.preguntar(update, context, 'searchartist')
         return
 
     artist_name = " ".join(context.args)
@@ -2926,10 +2856,7 @@ async def searchartist_command(update: Update, context: ContextTypes.DEFAULT_TYP
 async def showartist_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Comando /showartist - muestra conciertos futuros de un artista filtrados por países del usuario"""
     if not context.args:
-        await update.message.reply_text(
-            "❌ Uso incorrecto. Debes especificar el nombre del artista.\n"
-            "Ejemplo: `/showartist Radiohead`"
-        )
+        await menu_handlers.preguntar(update, context, 'showartist')
         return
 
     artist_name = " ".join(context.args)
@@ -3162,11 +3089,7 @@ async def songkick_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text("✅ Songkick desconectado.")
         return
     if not argument and not current:
-        await update.message.reply_text(
-            "🎸 Añade a tu resumen los conciertos de los artistas que sigues en Songkick.\n\n"
-            "Envía /songkick seguido de tu usuario o de la dirección de tu perfil:\n"
-            "/songkick miusuario"
-        )
+        await menu_handlers.preguntar(update, context, 'songkick')
         return
 
     username = songkick.parse_username(argument) if argument else current
@@ -3202,23 +3125,11 @@ async def country_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     services = get_services()
 
     if not context.args:
-        message = (
-            "❌ Uso incorrecto. Debes especificar el código de país.\n"
-            "Ejemplo: `/country ES`\n\n"
+        await update.message.reply_text(
+            "🌍 ¿Qué país quieres? Sustituye a los que tengas ahora.\n"
+            "Si no está aquí, usa /addcountry.",
+            reply_markup=_country_picker_keyboard(),
         )
-
-        if services.get('country_state_city'):
-            message += (
-                "💡 *Nuevo sistema disponible:*\n"
-                "Ahora puedes tener múltiples países configurados:\n"
-                "`/addcountry <país>` - Añadir país\n"
-                "`/mycountries` - Ver países configurados\n"
-                "`/listcountries` - Ver países disponibles"
-            )
-        else:
-            message += "Códigos comunes: ES, US, FR, DE, IT, UK"
-
-        await update.message.reply_text(message, parse_mode='Markdown')
         return
 
     country_code = context.args[0].upper()
@@ -3272,11 +3183,7 @@ async def country_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def addcountry_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Comando /addcountry - añade un país a la configuración del usuario"""
     if not context.args:
-        await update.message.reply_text(
-            "❌ Uso incorrecto. Debes especificar el código o nombre del país.\n"
-            "Ejemplo: `/addcountry FR` o `/addcountry Francia`\n"
-            "Usa `/listcountries` para ver países disponibles"
-        )
+        await menu_handlers.preguntar(update, context, 'addcountry')
         return
 
     if not country_state_city:
@@ -3369,18 +3276,16 @@ async def addcountry_command(update: Update, context: ContextTypes.DEFAULT_TYPE)
 
 async def removecountry_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Comando /removecountry - elimina un país de la configuración del usuario"""
-    if not context.args:
-        await update.message.reply_text(
-            "❌ Uso incorrecto. Debes especificar el código del país.\n"
-            "Ejemplo: `/removecountry ES`\n"
-            "Usa `/mycountries` para ver tus países configurados"
-        )
-        return
-
     if not country_state_city:
         await update.message.reply_text(
             "❌ Servicio de países no disponible."
         )
+        return
+
+    if not context.args:
+        user = _get_or_register(update)
+        message, rows = await handle_country_callback(None, "remove", user['id'], [], context, get_services())
+        await update.message.reply_text(message, parse_mode='Markdown', reply_markup=_dict_keyboard(rows))
         return
 
     chat_id = update.effective_chat.id
@@ -3581,7 +3486,7 @@ async def show_config_menu(update, user: Dict, edit_message: bool = False):
     # Notificaciones
     notification_status = "✅ Activadas" if user['notification_enabled'] else "❌ Desactivadas"
     config_lines.append(f"🔔 *Notificaciones:* {notification_status}")
-    config_lines.append(f"⏰ *Hora:* {user['notification_time']} ({_hora_de(user)})")
+    config_lines.append(f"⏰ *Cuándo:* {_NOTIFY_DAYS[user.get('notification_day') or 0]} a las {user['notification_time']} ({_hora_de(user)})")
     config_lines.append("")
 
     # Países configurados
@@ -3602,21 +3507,8 @@ async def show_config_menu(update, user: Dict, edit_message: bool = False):
 
     config_lines.append("")
 
-    # Estado de servicios
-    config_lines.append("🔧 *Servicios de búsqueda:*")
-    active_services = []
-    inactive_services = []
-
-    for service in ['ticketmaster', 'spotify', 'setlistfm']:
-        if user_services_config.get(service, True):
-            active_services.append(service.capitalize())
-        else:
-            inactive_services.append(service.capitalize())
-
-    if active_services:
-        config_lines.append(f"   ✅ {', '.join(active_services)}")
-    if inactive_services:
-        config_lines.append(f"   ❌ {', '.join(inactive_services)}")
+    connected = [name.split(':')[0] for name, _, active in menu_handlers.cuentas(user) if active]
+    config_lines.append(f"🔌 *Cuentas conectadas:* {', '.join(connected) or 'ninguna'}")
 
     # Artistas seguidos
     followed_artists = db.get_user_followed_artists(user['id'])
@@ -3626,12 +3518,12 @@ async def show_config_menu(update, user: Dict, edit_message: bool = False):
     # Crear botones del menú principal
     keyboard = [
         [
-            InlineKeyboardButton("🔔 Notificaciones", callback_data=f"config_notifications_{user['id']}"),
+            InlineKeyboardButton("🔔 Avisos", callback_data=f"config_notifications_{user['id']}"),
             InlineKeyboardButton("🌍 Países", callback_data=f"config_countries_{user['id']}")
         ],
         [
-            InlineKeyboardButton("🔧 Servicios", callback_data=f"config_services_{user['id']}"),
-            InlineKeyboardButton("🎵 Artistas", callback_data=f"config_artists_{user['id']}")
+            InlineKeyboardButton("🔌 Cuentas", callback_data="menu_ver_cuentas"),
+            InlineKeyboardButton("🎵 Artistas", callback_data="menu_ver_artistas")
         ],
         [
             InlineKeyboardButton("🔄 Actualizar", callback_data=f"config_refresh_{user['id']}")
@@ -3829,89 +3721,14 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "Recibirás cada semana:\n"
         "• 🎤 Conciertos próximos (Ticketmaster, Resident Advisor, Conciertos.Club y más)\n"
         "• 💿 Nuevos lanzamientos (Muspy)\n\n"
-        "Añade artistas con `/addartist <nombre>` o importa desde `/listenbrainz` o `/muspy`.\n"
-        "Usa `/commands` para ver todos los comandos."
+        "Empieza por *Mis artistas*. Si te pierdes, envía /help."
     )
-    await update.message.reply_text(welcome, parse_mode='Markdown')
+    await update.message.reply_text(welcome, parse_mode='Markdown', reply_markup=teclado_principal())
 
     # Si no tiene país configurado, mostrar el selector
     cfg = user_services.get_user_services(user['id'])
     if not cfg or not cfg.get('countries'):
         await _send_country_picker(update)
-
-async def commands(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """Comando /commands"""
-    services = get_services()
-
-    help_text = (
-        "📋 *Comandos disponibles — tumtumpá*\n\n"
-
-        "🎤 *Artistas:*\n"
-        "/addartist <artista> — Seguir un artista\n"
-        "/cargar\\_txt — Carga masiva desde archivo .txt\n"
-        "/remove <artista> — Dejar de seguir un artista\n"
-        "/list — Ver artistas seguidos\n"
-        "/info <artista> — Info detallada de un artista\n\n"
-
-        "🔍 *Conciertos:*\n"
-        "/search — Buscar conciertos en Ticketmaster (actualiza BD)\n"
-        "/show — Ver conciertos guardados\n"
-        "/searchartist <artista> — Buscar conciertos de un artista\n"
-        "/showartist <artista> — Ver conciertos guardados de un artista\n"
-        "/ticketmaster — Panel de gestión de Ticketmaster\n"
-        "/songkick <usuario> — Añadir los conciertos de tu cuenta de Songkick\n\n"
-
-        "💿 *Lanzamientos:*\n"
-        "/new\\_albums — Ver nuevos lanzamientos de tus artistas\n"
-        "/muspy — Conectar/gestionar tu cuenta de Muspy\n"
-        "/playlist — Generar playlist de lanzamientos recientes\n\n"
-
-        "📥 *Importar artistas:*\n"
-        "/listenbrainz — Importar desde tus más escuchados en ListenBrainz\n\n"
-
-        "🔔 *Notificaciones semanales:*\n"
-        "/notify — Ver configuración actual\n"
-        "/notify toggle — Activar/desactivar\n"
-        "/notify HH:MM — Cambiar hora (ej: `/notify 09:00`)\n"
-        "/notify day N — Cambiar día (1=lun … 7=dom)\n\n"
-
-        "📅 *Calendario:*\n"
-        "/cal — Generar ICS o enviar eventos a Radicale\n"
-        "/gcal — Conectar Google Calendar\n"
-        "/radicale — Configurar servidor CalDAV Radicale\n\n"
-    )
-
-    if services.get('country_state_city'):
-        help_text += (
-            "🌍 *Países:*\n"
-            "/addcountry <país> — Añadir país\n"
-            "/removecountry <código> — Eliminar país\n"
-            "/mycountries — Ver países configurados\n"
-            "/listcountries — Ver países disponibles\n\n"
-        )
-    else:
-        help_text += (
-            "🌍 *País:*\n"
-            "/country <código> — Filtro de país (ej: ES, US, FR)\n\n"
-        )
-
-    help_text += (
-        "⚙️ *Otros:*\n"
-        "/setup — Wizard de configuración inicial\n"
-        "/config — Ver tu configuración actual\n"
-        "/adduser — Registrarse en el bot\n"
-        "/help — Ayuda rápida"
-    )
-
-    await update.message.reply_text(help_text, parse_mode='Markdown')
-
-async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """Comando /help"""
-    await start(update, context)
-
-async def commands_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """Comando /commands"""
-    await commands(update, context)
 
 async def adduser_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Comando /adduser — el registro es automático, este comando es informativo"""
@@ -3928,10 +3745,7 @@ async def adduser_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def addartist_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Comando /addartist mejorado con selección múltiple"""
     if not context.args:
-        await update.message.reply_text(
-            "❌ Uso incorrecto. Debes especificar el nombre del artista.\n"
-            "Ejemplo: `/addartist Radiohead`"
-        )
+        await menu_handlers.preguntar(update, context, 'addartist')
         return
 
     artist_name = " ".join(context.args)
@@ -4037,9 +3851,8 @@ async def cargar_txt_command(update: Update, context: ContextTypes.DEFAULT_TYPE)
     doc = update.message.document
     if not doc:
         await update.message.reply_text(
-            "📄 *Carga masiva de artistas*\n\n"
-            "Envía un archivo `.txt` con un artista por línea.\n"
-            "Puedes adjuntarlo con `/cargar_txt` como descripción del archivo.",
+            "📄 *Importar una lista*\n\n"
+            "Envíame aquí un archivo `.txt` con un artista por línea.",
             parse_mode='Markdown'
         )
         return
@@ -4584,10 +4397,7 @@ async def new_albums_yt_callback(update: Update, context: ContextTypes.DEFAULT_T
 async def remove_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Comando /remove"""
     if not context.args:
-        await update.message.reply_text(
-            "❌ Uso incorrecto. Debes especificar el nombre del artista.\n"
-            "Ejemplo: `/remove Radiohead`"
-        )
+        await menu_handlers.preguntar(update, context, 'remove')
         return
 
     artist_name = " ".join(context.args)
@@ -6422,6 +6232,17 @@ def main():
     global artist_handlers
     artist_handlers = ArtistHandlers(db, get_services())
 
+    # Menús con botones: agrupan los comandos que no se ven al escribir «/»
+    global menu_handlers
+    menu_handlers = MenuHandlers(db, _get_or_register, {
+        'search': search_command, 'show': show_command, 'searchartist': searchartist_command,
+        'showartist': showartist_command, 'songkick': songkick_command, 'list': list_command,
+        'addartist': addartist_command, 'remove': remove_command, 'cargar_txt': cargar_txt_command,
+        'listenbrainz': lastfm_command, 'addcountry': addcountry_command, 'radicale': radicale_command,
+        'muspy': muspy_handlers.muspy_command, 'cal': calendar_handlers.cal_command,
+        'gcal': calendar_handlers.gcal_command, 'config': config_command,
+    })
+
     # Validar servicios
     validate_services()
 
@@ -6432,6 +6253,10 @@ def main():
         """Lanza el servicio de notificaciones como tarea asyncio en background."""
         asyncio.create_task(notification_service.run())
         logger.info("🔔 Servicio de notificaciones semanales iniciado en background")
+        try:   # sustituye a la lista puesta en BotFather
+            await app.bot.set_my_commands(COMANDOS_VISIBLES)
+        except Exception as e:
+            logger.warning(f"No se ha podido actualizar el menú de comandos: {type(e).__name__}")
 
     # Crear la aplicación con configuración optimizada para concurrencia
     application = (
@@ -6474,8 +6299,14 @@ def main():
 
     # Handlers de comandos básicos
     application.add_handler(CommandHandler("start", start))
-    application.add_handler(CommandHandler("help", help_command))
-    application.add_handler(CommandHandler("commands", commands_command))
+    application.add_handler(CommandHandler("help", menu_handlers.help_command))
+    application.add_handler(CommandHandler("commands", menu_handlers.todos_command))
+    application.add_handler(CommandHandler("conciertos", menu_handlers.conciertos_command))
+    application.add_handler(CommandHandler("artistas", menu_handlers.artistas_command))
+    application.add_handler(CallbackQueryHandler(menu_handlers.callback, pattern="^menu_"))
+    # Antes que nada (grupo -1): un comando o un botón anulan la pregunta que hubiera pendiente
+    application.add_handler(MessageHandler(filters.COMMAND, menu_handlers.olvidar_pregunta), group=-1)
+    application.add_handler(CallbackQueryHandler(menu_handlers.olvidar_pregunta), group=-1)
     application.add_handler(CommandHandler("adduser", adduser_command))
     application.add_handler(CommandHandler("addartist", addartist_command))
     application.add_handler(CommandHandler("cargar_txt", cargar_txt_command))

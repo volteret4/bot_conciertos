@@ -28,6 +28,9 @@ antes de comprar.
 
 ## Comandos
 
+Al escribir `/` solo salen `/conciertos`, `/artistas`, `/muspy`, `/cal`, `/config` y `/help`, que agrupan a
+los demás con botones. Se definen en `handlers/menu_handlers.py` y el bot los envía a Telegram al arrancar.
+
 | Comando | Qué hace |
 |---|---|
 | `/setup` | Configuración guiada |

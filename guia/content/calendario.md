@@ -17,7 +17,7 @@ Así el bot puede escribir directamente en tu calendario. Es más fácil desde u
 
 ### Pide el enlace
 
-Envía `/gcal`, pulsa **🔐 Conectar Google Calendar** y abre el enlace que te da.
+Envía `/cal`, pulsa **🔐 Conectar Google Calendar** y abre el enlace que te da.
 
 ### Da permiso
 

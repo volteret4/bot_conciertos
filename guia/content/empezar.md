@@ -3,7 +3,7 @@ title: Primeros pasos
 weight: 1
 ---
 
-Solo necesitas Telegram y el enlace del bot que te han pasado. Al bot se le habla con mensajes que empiezan por `/`, llamados comandos: los escribes en el chat y los envías.
+Solo necesitas Telegram y el enlace del bot que te han pasado. Al bot se le habla con botones y con mensajes que empiezan por `/`, llamados comandos. Escribe `/` en el chat y verás los principales.
 
 {{% steps %}}
 
@@ -23,11 +23,7 @@ Envía `/setup` y pulsa tu país. El bot te preguntará también si quieres avis
 
 ### Añade artistas
 
-Envía `/addartist` y el nombre:
-
-```
-/addartist Los Enemigos
-```
+Envía `/artistas`, pulsa **➕ Añadir** y escribe el nombre.
 
 Si hay varios con ese nombre, el bot te deja elegir.
 
@@ -35,7 +31,7 @@ Si hay varios con ese nombre, el bot te deja elegir.
 
 ### Pide los conciertos
 
-Envía `/search`. Si sigues a muchos artistas, tarda un poco.
+Envía `/conciertos` y pulsa **🔍 Buscar ahora**. Si sigues a muchos artistas, tarda un poco.
 
 A partir de aquí no tienes que hacer nada: te llegará un [resumen cada semana](../avisos).
 
@@ -53,10 +49,10 @@ El primero que elijas es el principal: los avisos llegan a su hora.
 |---|---|
 | Ver mis países | `/mycountries` |
 | Añadir uno | `/addcountry Portugal` |
-| Quitar uno | `/removecountry PT` |
+| Quitar uno | `/removecountry` |
 | Quedarme solo con uno | `/country ES` |
 
-Para quitar un país o quedarte solo con uno se usa su código de dos letras, que sale en `/mycountries`.
+Para quedarte solo con uno se usa su código de dos letras, que sale en `/mycountries`.
 
 ## Y después
 

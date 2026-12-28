@@ -206,6 +206,12 @@ errores.
 python email_concerts.py --dry-run   # imprime por stdout, no envía/marca nada
 ```
 
+## Menús y comandos
+
+- `handlers/menu_handlers.py`: `COMANDOS_VISIBLES` (lo único que sale al escribir `/`; `set_my_commands` lo envía al arrancar y sustituye a la lista de BotFather), los menús con botones y el texto de TODOS LOS COMANDOS.
+- Un comando nuevo va como botón de un menú y en `TODOS`, no en `COMANDOS_VISIBLES`. Si necesita un dato, añádelo a `PREGUNTAS` y llama a `menu_handlers.preguntar`.
+- `tests/test_menus.py` arranca el bot entero contra un Telegram simulado y pulsa todos los botones.
+
 ## Documentación
 
 - `guia/`: guía para usuarios sin conocimientos técnicos (Hugo + Hextra). Se publica sola en https://volteret4.github.io/bot_conciertos/ al subir cambios. No poner ahí nada de instalación, claves ni cuentas de pago, ni el enlace o el nombre del bot, que no es público.

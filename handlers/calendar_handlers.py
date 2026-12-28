@@ -91,6 +91,11 @@ class CalendarHandlers:
                 InlineKeyboardButton("🔐 Conectar Google Calendar", callback_data=f"gcal_connect_{user_id}"),
             ])
 
+        ajustes = [InlineKeyboardButton("⚙️ Radicale", callback_data="menu_radicale")]
+        if gcal_auth:
+            ajustes.insert(0, InlineKeyboardButton("⚙️ Google Calendar", callback_data="menu_gcal"))
+        keyboard.append(ajustes)
+
         await update.message.reply_text(text, reply_markup=InlineKeyboardMarkup(keyboard), parse_mode='Markdown')
 
     # ─── Router de callbacks ──────────────────────────────────────────────────

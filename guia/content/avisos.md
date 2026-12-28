@@ -10,6 +10,8 @@ El bot te escribe en dos casos:
 
 ## Cambiar el día y la hora
 
+Envía `/config` y pulsa **🔔 Avisos**. También puedes escribirlo:
+
 | Quiero… | Envía |
 |---|---|
 | Ver cómo lo tengo | `/notify` |

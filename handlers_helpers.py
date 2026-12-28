@@ -55,7 +55,7 @@ async def handle_notification_callback(query, action: str, user_id: int, context
         finally:
             conn.close()
 
-        message = "❌ Notificaciones desactivadas." if success else "❌ Error al desactivar notificaciones."
+        message = "🔕 Notificaciones desactivadas." if success else "❌ Error al desactivar notificaciones."
         keyboard = [[{"text": "🔙 Volver al menú", "callback_data": f"config_back_{user_id}"}]]
 
     elif action == "time":
