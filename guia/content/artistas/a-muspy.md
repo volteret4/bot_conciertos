@@ -7,7 +7,7 @@ Muspy es la web de la que salen los [discos nuevos](../../discos). Necesitas una
 
 ## Desde el bot
 
-Con Muspy [conectado](../../discos), envía `/muspy` y pulsa **➕ Añadir a Muspy**.
+Con Muspy [conectado](../../discos), envía `/artistas`, pulsa **🔄 Traer o enviar artistas** y luego **📤 Enviar a Muspy**.
 
 ## Desde Discogs
 

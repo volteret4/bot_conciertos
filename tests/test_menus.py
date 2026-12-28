@@ -160,6 +160,29 @@ class MenuTest(unittest.IsolatedAsyncioTestCase):
         self.assertIn('Conciertos.Club', one[-1])
         self.assertEqual(len(events), 4)
 
+    async def test_muspy_panel(self):
+        await self.write('/start')
+        uid = telegram_bot.db.get_user_by_chat_id(UID)['id']
+        self.assertEqual(self.buttons(await self.write('/muspy')), [f'muspy_login_{uid}'])
+        for step in (f'muspy_import_artists_{uid}', f'muspy_add_artists_{uid}', f'muspy_releases_{uid}'):
+            self.assertEqual(self.buttons(await self.press(step)), [f'muspy_login_{uid}'], step)
+
+        telegram_bot.db.save_muspy_credentials(uid, 'ana@example.com', 'x', 'abc')
+        self.addCleanup(telegram_bot.db.clear_muspy_credentials, uid)
+        panel = [f'muspy_releases_{uid}', f'muspy_artists_{uid}', f'muspy_account_{uid}']
+        self.assertEqual(self.buttons(await self.write('/muspy')), panel)
+        self.assertEqual(self.buttons(await self.press(f'muspy_menu_{uid}')), panel)
+        self.assertEqual(self.buttons(await self.press(panel[2])),
+                         [f'muspy_login_{uid}', f'muspy_disconnect_{uid}', f'muspy_menu_{uid}'])
+        self.assertEqual(await self.press('muspy_current_page'), [])
+        transfer = self.buttons(await self.press('menu_ver_importar'))
+        self.assertLessEqual({f'muspy_import_artists_{uid}', f'muspy_add_artists_{uid}'}, set(transfer))
+        artists = [{'mbid': '1', 'name': 'Triana'}]
+        with mock.patch.object(telegram_bot.muspy_handlers.muspy_service, 'get_user_artists', return_value=(artists, 'ok')):
+            self.assertIn('Triana', (await self.press(panel[1]))[-1]['text'])
+        self.assertIn('desconectada', (await self.press(f'muspy_disconnect_{uid}'))[-1]['text'])
+        self.assertIsNone(telegram_bot.db.get_muspy_credentials(uid))
+
     async def test_command_or_cancel_forgets_the_question(self):
         for step in (lambda: self.write('/help'), lambda: self.press('menu_cancelar')):
             await self.write('/remove')

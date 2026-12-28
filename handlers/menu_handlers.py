@@ -17,7 +17,7 @@ GUIA = 'https://volteret4.github.io/bot_conciertos/'
 # Lo único que se ve al escribir «/». Se envía a Telegram al arrancar.
 COMANDOS_VISIBLES = [
     BotCommand('conciertos', 'Buscar conciertos'),
-    BotCommand('artistas', 'Ver, añadir e importar artistas'),
+    BotCommand('artistas', 'Ver, añadir, traer y enviar artistas'),
     BotCommand('muspy', 'Discos nuevos'),
     BotCommand('cal', 'Llevar conciertos y discos a tu calendario'),
     BotCommand('config', 'Avisos, países y cuentas'),
@@ -56,7 +56,7 @@ Si a uno le falta un dato, te lo pregunto.
 /cargar_txt: importar una lista en un archivo
 
 💿 <b>Discos</b>
-/muspy: conectar Muspy, ver discos y pasar artistas
+/muspy: ver los discos nuevos y conectar Muspy
 /new_albums: últimos lanzamientos
 
 🔔 <b>Avisos</b>
@@ -130,12 +130,15 @@ class MenuHandlers:
             return (f'🎵 <b>Mis artistas</b>\nSigues a {total}.', [
                 [_boton('📋 Ver mi lista', 'list')],
                 [_boton('➕ Añadir', 'addartist'), _boton('➖ Dejar de seguir', 'remove')],
-                [_boton('📥 Importar muchos de golpe', 'ver_importar')],
+                [_boton('🔄 Traer o enviar artistas', 'ver_importar')],
             ])
         if nombre == 'importar':
-            return ('📥 <b>Importar artistas</b>\n¿Dónde los tienes?', [
-                [_boton('🎧 ListenBrainz', 'listenbrainz'), _boton('💿 Muspy', 'muspy')],
-                [_boton('📄 En una lista', 'cargar_txt')],
+            return ('🔄 <b>Traer o enviar artistas</b>\n'
+                    'Para que el bot siga a los que tienes en otro sitio, o para llevar los del bot a Muspy.', [
+                [_boton('📥 Traer de ListenBrainz', 'listenbrainz')],
+                [InlineKeyboardButton('📥 Traer de Muspy', callback_data=f"muspy_import_artists_{user['id']}")],
+                [_boton('📥 Traer de una lista', 'cargar_txt')],
+                [InlineKeyboardButton('📤 Enviar a Muspy', callback_data=f"muspy_add_artists_{user['id']}")],
                 [InlineKeyboardButton('🌐 Spotify, Last.fm, Discogs…', url=GUIA + 'artistas/')],
                 [_boton('⬅️ Volver', 'ver_artistas')],
             ])

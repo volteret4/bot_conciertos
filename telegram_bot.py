@@ -5563,6 +5563,8 @@ async def muspy_callback_handler(update: Update, context: ContextTypes.DEFAULT_T
 
     callback_data = query.data
     logger.info(f"Muspy callback recibido: {callback_data}")
+    if callback_data == "muspy_current_page":   # el número de página no hace nada
+        return
 
     # Parsear callback data
     parts = callback_data.split("_")
@@ -5586,14 +5588,8 @@ async def muspy_callback_handler(update: Update, context: ContextTypes.DEFAULT_T
         return
 
     try:
-        if action == "menu":
-            # Volver al menú principal de Muspy
-            fake_update = type('obj', (object,), {
-                'message': query.message,
-                'callback_query': query,
-                'effective_chat': query.message.chat
-            })()
-            await muspy_handlers.muspy_command(fake_update, context)
+        if action == "bot":   # botón «Artistas bot» de mensajes antiguos
+            await menu_handlers.mostrar(update, 'artistas')
 
         elif action == "artists" and len(parts) > 2 and parts[2] == "page":
             # Manejar paginación de artistas
@@ -5604,10 +5600,6 @@ async def muspy_callback_handler(update: Update, context: ContextTypes.DEFAULT_T
                 await muspy_handlers._show_artists_page(query, user_id, artists, page)
             else:
                 await query.edit_message_text("❌ Lista de artistas expirada. Usa `/muspy` de nuevo.")
-
-        elif action == "current" and parts[1] == "current" and parts[2] == "page":
-            # No hacer nada si presiona el botón de página actual
-            return
 
         else:
             # Delegar al handler principal de Muspy

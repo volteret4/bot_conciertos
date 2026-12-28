@@ -42,7 +42,7 @@ los demás con botones. Se definen en `handlers/menu_handlers.py` y el bot los e
 | `/remove` | Dejar de seguir a un artista |
 | `/info` | Ficha de tus artistas |
 | `/listenbrainz` | Importar los que más escuchas (`/lastfm` hace lo mismo) |
-| `/muspy` | Conectar Muspy y pasar artistas en los dos sentidos |
+| `/muspy` | Ver los discos nuevos y conectar Muspy |
 | **Conciertos y discos** | |
 | `/search` | Buscarlos a fondo, uno por uno (tarda bastante) |
 | `/show` | Ver los conciertos de tus artistas |
@@ -86,11 +86,11 @@ Sin país elegido, se usa la hora de España. En países con varias zonas horari
 ## Discos nuevos: Muspy
 
 1. Crea una cuenta en [muspy.com](https://muspy.com/).
-2. Envía `/muspy` al bot y pulsa **Login Muspy**. Pide tres datos: correo, contraseña y user ID.
+2. Envía `/muspy` al bot y pulsa **Conectar mi cuenta**. Pide tres datos: correo, contraseña y user ID.
    Hazlo en el chat privado, nunca en un grupo. La contraseña se guarda sin cifrar en la base de
    datos del bot: usa una que no tengas en ningún otro sitio.
-3. En el mismo panel, pulsa **Añadir a Muspy** para enviar allí tus artistas, o **Seguir artistas de
-   Muspy** para traerlos al bot.
+3. En `/artistas` → **Traer o enviar artistas**, pulsa **Enviar a Muspy** para enviar allí tus artistas, o
+   **Traer de Muspy** para traerlos al bot.
 
 Los discos salen en el resumen semanal, y el día que se publica uno llega un aviso. Si el resumen
 dice «Muspy no está conectado», repite el paso 2.

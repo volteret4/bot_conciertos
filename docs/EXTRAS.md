@@ -9,8 +9,8 @@ Busca de dónde a dónde quieres llevar tus artistas. Salvo donde pone «bot», 
 | Desde | Hasta | Con qué | Tipo | ¿Pago? |
 |---|---|---|---|---|
 | ListenBrainz | Bot | [`/listenbrainz`](#desde-el-bot) | Bot | No |
-| Muspy | Bot | [`/muspy` → Seguir artistas de Muspy](#desde-el-bot) | Bot | No |
-| Bot | Muspy | [`/muspy` → Añadir a Muspy](#desde-el-bot) | Bot | No |
+| Muspy | Bot | [`/artistas` → Traer de Muspy](#desde-el-bot) | Bot | No |
+| Bot | Muspy | [`/artistas` → Enviar a Muspy](#desde-el-bot) | Bot | No |
 | Un `.txt` | Bot | [Enviar el archivo al chat](#desde-el-bot) | Bot | No |
 | Discogs, RateYourMusic | Muspy | [muspy_import](#muspy_import-web-y-programa) | Web | No |
 | Carpeta de música | Muspy | [muspy_import](#muspy_import-web-y-programa) | Programa y web | No |
@@ -32,8 +32,8 @@ RSS y quédate con lo que va detrás de `id=`.
 ## Desde el bot
 
 - **`/listenbrainz`**: importa los artistas que más escuchas. Puedes elegir el período y la cantidad.
-- **`/muspy`**: conecta tu cuenta ([cómo](USO.md#discos-nuevos-muspy)) y pulsa **Seguir artistas de Muspy**
-  para traerlos, o **Añadir a Muspy** para enviarlos.
+- **`/artistas` → Traer o enviar artistas**: conecta antes tu cuenta de Muspy
+  ([cómo](USO.md#discos-nuevos-muspy)) y pulsa **Traer de Muspy** o **Enviar a Muspy**.
 - **`.txt`**: envía al chat un archivo con un artista por línea. El bot te dice cuáles no ha encontrado y
   cuáles son ambiguos, para añadirlos con `/addartist`.
 

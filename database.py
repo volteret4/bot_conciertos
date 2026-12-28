@@ -2473,12 +2473,13 @@ class ArtistTrackerDatabase:
                 SET muspy_email = NULL, muspy_password = NULL, muspy_userid = NULL
                 WHERE id = ?
             """, (user_id,))
+            cleared = cursor.rowcount > 0
 
             # También limpiar caché
             cursor.execute("DELETE FROM muspy_artists_cache WHERE user_id = ?", (user_id,))
 
             conn.commit()
-            return cursor.rowcount > 0
+            return cleared
 
         except sqlite3.Error as e:
             logger.error(f"Error limpiando credenciales Muspy: {e}")

@@ -7,7 +7,7 @@ weight: 1
 
 [ListenBrainz](https://listenbrainz.org/) es una web gratuita que apunta la música que escuchas. El bot puede seguir a los que más escuchas.
 
-1. Envía `/artistas`, pulsa **📥 Importar muchos de golpe** y luego **🎧 ListenBrainz**. Escribe tu nombre de usuario de ListenBrainz. No vale el de Last.fm.
+1. Envía `/artistas`, pulsa **🔄 Traer o enviar artistas** y luego **📥 Traer de ListenBrainz**. Escribe tu nombre de usuario de ListenBrainz. No vale el de Last.fm.
 2. Si quieres más o menos artistas, pulsa **🔢 Cambiar cantidad**.
 3. Elige el período, por ejemplo **🌟 De siempre**.
 4. Revisa la lista y confirma.
@@ -17,7 +17,7 @@ weight: 1
 ## Desde Muspy
 
 1. [Conecta Muspy](../../discos), si no lo has hecho.
-2. Envía `/muspy` y pulsa **⬇️ Seguir artistas de Muspy**.
+2. Envía `/artistas`, pulsa **🔄 Traer o enviar artistas** y luego **📥 Traer de Muspy**.
 
 ## Desde una lista
 

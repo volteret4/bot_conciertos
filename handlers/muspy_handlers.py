@@ -9,6 +9,7 @@ import json
 from datetime import datetime, date
 from typing import Dict, List, Optional
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
+from telegram.error import BadRequest
 from telegram.ext import ContextTypes, ConversationHandler
 
 logger = logging.getLogger(__name__)
@@ -37,40 +38,55 @@ class MuspyHandlers:
             )
             return
 
-        # Verificar si tiene credenciales configuradas
-        credentials = self.db.get_muspy_credentials(user_id)
-
-        text = "🎵 *Panel de Muspy*\n\n"
-
-        if credentials:
-            text += "✅ *Cuenta configurada*\n"
-            text += f"📧 Email: `{credentials[0]}`\n"
-            text += f"🆔 User ID: `{credentials[2]}`\n\n"
+        if self.db.get_muspy_credentials(user_id):
+            text = "💿 *Discos nuevos (Muspy)*\n\nPara traer o enviar artistas, usa /artistas."
+            keyboard = [
+                [InlineKeyboardButton("💿 Nuevos lanzamientos", callback_data=f"muspy_releases_{user_id}")],
+                [InlineKeyboardButton("👥 Artistas que sigo en Muspy", callback_data=f"muspy_artists_{user_id}")],
+                [InlineKeyboardButton("⚙️ Cuenta de Muspy", callback_data=f"muspy_account_{user_id}")],
+            ]
         else:
-            text += "❌ *Cuenta no configurada*\n"
-            text += "Configura tu cuenta de Muspy para acceder a todas las funcionalidades.\n\n"
+            text = ("💿 *Discos nuevos (Muspy)*\n\n"
+                    "Conecta tu cuenta gratuita de muspy.com y te avisaré de los discos de tus artistas.")
+            keyboard = [[self._login_button(user_id, "🔑 Conectar mi cuenta")]]
+        await self._show(update, text, keyboard)
 
-        text += "*Selecciona una opción:*"
+    @staticmethod
+    def _login_button(user_id: int, text: str) -> InlineKeyboardButton:
+        return InlineKeyboardButton(text, callback_data=f"muspy_login_{user_id}")
 
-        keyboard = [
-            [InlineKeyboardButton("🔄 Nuevos lanzamientos", callback_data=f"muspy_releases_{user_id}")],
-            [InlineKeyboardButton("👥 Artistas Muspy", callback_data=f"muspy_artists_{user_id}")],
-            [InlineKeyboardButton("🎵 Artistas bot", callback_data=f"muspy_bot_artists_{user_id}")],
-        ]
+    @staticmethod
+    def _back(user_id: int, to: str = None) -> InlineKeyboardMarkup:
+        """Teclado con solo «Volver»: al panel de Muspy o al menú indicado."""
+        return InlineKeyboardMarkup([[InlineKeyboardButton("⬅️ Volver", callback_data=to or f"muspy_menu_{user_id}")]])
 
-        # Cambiar texto del botón según el estado de login
-        login_button_text = "🔑 Cambiar cuenta Muspy" if credentials else "🔑 Login Muspy"
-        keyboard.append([InlineKeyboardButton(login_button_text, callback_data=f"muspy_login_{user_id}")])
+    @staticmethod
+    async def _show(update, text: str, keyboard: List) -> None:
+        """Cambia el mensaje si se llega desde un botón; si no, envía uno nuevo."""
+        query = getattr(update, 'callback_query', None)
+        send = query.edit_message_text if query else update.message.reply_text
+        try:
+            await send(text, reply_markup=InlineKeyboardMarkup(keyboard), parse_mode='Markdown')
+        except BadRequest as e:   # segunda pulsación del mismo botón
+            if 'not modified' not in str(e).lower():
+                raise
 
-        if credentials:
-            keyboard.extend([
-                [InlineKeyboardButton("➕ Añadir a Muspy", callback_data=f"muspy_add_artists_{user_id}")],
-                [InlineKeyboardButton("⬇️ Seguir artistas de Muspy", callback_data=f"muspy_import_artists_{user_id}")],
-                [InlineKeyboardButton("🗑️ Desconectar cuenta", callback_data=f"muspy_disconnect_{user_id}")]
-            ])
+    async def _show_account(self, update, user_id: int) -> None:
+        """Ver, cambiar o desconectar la cuenta"""
+        credentials = self.db.get_muspy_credentials(user_id)
+        if not credentials:
+            await self._ask_login(update.callback_query, user_id)
+            return
+        await self._show(update, f"⚙️ *Cuenta de Muspy*\n\n📧 `{credentials[0]}`\n🆔 `{credentials[2]}`", [
+            [self._login_button(user_id, "🔑 Cambiar de cuenta")],
+            [InlineKeyboardButton("🗑️ Desconectar", callback_data=f"muspy_disconnect_{user_id}")],
+            [InlineKeyboardButton("⬅️ Volver", callback_data=f"muspy_menu_{user_id}")],
+        ])
 
-        reply_markup = InlineKeyboardMarkup(keyboard)
-        await update.message.reply_text(text, reply_markup=reply_markup, parse_mode='Markdown')
+    async def _ask_login(self, query, user_id: int) -> None:
+        await query.edit_message_text(
+            "🔑 Primero hay que conectar tu cuenta de Muspy.",
+            reply_markup=InlineKeyboardMarkup([[self._login_button(user_id, "🔑 Conectar mi cuenta")]]))
 
     async def muspy_callback_handler(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         """Maneja los callbacks del panel de Muspy"""
@@ -117,9 +133,8 @@ class MuspyHandlers:
                 else:
                     # Listar artistas por primera vez
                     await self._handle_artists(query, user_id)
-            elif action == "bot" and len(parts) > 2 and parts[2] == "artists":
-                # Mostrar artistas del bot (ejecutar /list)
-                await self._handle_bot_artists(query, user_id)
+            elif action == "account":
+                await self._show_account(update, user_id)
             elif action == "login":
                 # Esto iniciará el ConversationHandler
                 await self._start_muspy_login(update, context)
@@ -131,15 +146,7 @@ class MuspyHandlers:
             elif action == "disconnect":
                 await self._handle_disconnect(query, user_id)
             elif action == "menu":
-                # Volver al menú principal
-                fake_update = type('obj', (object,), {
-                    'message': query.message,
-                    'effective_chat': query.message.chat
-                })()
-                await self.muspy_command(fake_update, context)
-            elif callback_data == "muspy_current_page":
-                # No hacer nada si presiona el botón de página actual
-                return
+                await self.muspy_command(update, context)
             else:
                 await query.edit_message_text("❌ Acción no reconocida.")
 
@@ -296,10 +303,7 @@ class MuspyHandlers:
         """Maneja la consulta de nuevos lanzamientos"""
         credentials = self.db.get_muspy_credentials(user_id)
         if not credentials:
-            await query.edit_message_text(
-                "❌ No tienes credenciales de Muspy configuradas.\n"
-                "Usa el botón 'Login Muspy' para configurarlas."
-            )
+            await self._ask_login(query, user_id)
             return
 
         await query.edit_message_text("🔍 Obteniendo lanzamientos de Muspy...")
@@ -311,7 +315,8 @@ class MuspyHandlers:
             if not releases:
                 await query.edit_message_text(
                     f"📭 No se encontraron lanzamientos.\n"
-                    f"Estado: {status_message}"
+                    f"Estado: {status_message}",
+                    reply_markup=self._back(user_id)
                 )
                 return
 
@@ -322,7 +327,8 @@ class MuspyHandlers:
             if not future_releases:
                 await query.edit_message_text(
                     f"📭 No hay próximos lanzamientos anunciados.\n"
-                    f"📊 Total de lanzamientos en la base de datos: {len(releases)}"
+                    f"📊 Total de lanzamientos en la base de datos: {len(releases)}",
+                    reply_markup=self._back(user_id)
                 )
                 return
 
@@ -338,10 +344,7 @@ class MuspyHandlers:
         """Maneja la consulta de artistas de Muspy"""
         credentials = self.db.get_muspy_credentials(user_id)
         if not credentials:
-            await query.edit_message_text(
-                "❌ No tienes credenciales de Muspy configuradas.\n"
-                "Usa el botón 'Login Muspy' para configurarlas."
-            )
+            await self._ask_login(query, user_id)
             return
 
         await query.edit_message_text("🔍 Obteniendo artistas de Muspy...")
@@ -353,7 +356,8 @@ class MuspyHandlers:
             if not artists:
                 await query.edit_message_text(
                     f"📭 No se encontraron artistas.\n"
-                    f"Estado: {status_message}"
+                    f"Estado: {status_message}",
+                    reply_markup=self._back(user_id)
                 )
                 return
 
@@ -369,9 +373,7 @@ class MuspyHandlers:
         """Maneja la adición de artistas seguidos del bot a Muspy"""
         credentials = self.db.get_muspy_credentials(user_id)
         if not credentials:
-            await query.edit_message_text(
-                "❌ No tienes credenciales de Muspy configuradas."
-            )
+            await self._ask_login(query, user_id)
             return
 
         # Obtener artistas seguidos que no estén en Muspy
@@ -419,7 +421,8 @@ class MuspyHandlers:
             elif errors:
                 message += f"\n\n⚠️ {len(errors)} errores (ver logs para detalles)"
 
-            await query.edit_message_text(message, parse_mode='Markdown')
+            await query.edit_message_text(message, parse_mode='Markdown',
+                                          reply_markup=self._back(user_id, 'menu_ver_importar'))
 
         except Exception as e:
             logger.error(f"Error añadiendo artistas a Muspy: {e}")
@@ -429,9 +432,7 @@ class MuspyHandlers:
         """Maneja la importación de artistas desde Muspy al bot"""
         credentials = self.db.get_muspy_credentials(user_id)
         if not credentials:
-            await query.edit_message_text(
-                "❌ No tienes credenciales de Muspy configuradas."
-            )
+            await self._ask_login(query, user_id)
             return
 
         await query.edit_message_text("🔍 Obteniendo artistas de Muspy...")
@@ -443,7 +444,8 @@ class MuspyHandlers:
             if not muspy_artists:
                 await query.edit_message_text(
                     f"📭 No se encontraron artistas en Muspy.\n"
-                    f"Estado: {status_message}"
+                    f"Estado: {status_message}",
+                    reply_markup=self._back(user_id)
                 )
                 return
 
@@ -527,7 +529,8 @@ class MuspyHandlers:
                 except Exception:
                     pass
 
-            await query.edit_message_text(message, parse_mode='Markdown')
+            await query.edit_message_text(message, parse_mode='Markdown',
+                                          reply_markup=self._back(user_id, 'menu_ver_importar'))
 
         except Exception as e:
             logger.error(f"Error importando artistas: {e}")
@@ -538,69 +541,13 @@ class MuspyHandlers:
         if self.db.clear_muspy_credentials(user_id):
             await query.edit_message_text(
                 "✅ Cuenta de Muspy desconectada correctamente.\n"
-                "Tus datos han sido eliminados de forma segura."
+                "Tus datos han sido eliminados de forma segura.",
+                reply_markup=self._back(user_id)
             )
         else:
             await query.edit_message_text(
                 "❌ Error al desconectar la cuenta."
             )
-
-    async def _handle_bot_artists(self, query, user_id: int):
-        """Maneja la visualización de artistas seguidos del bot (equivalente a /list)"""
-        try:
-            # Obtener artistas seguidos del usuario
-            followed_artists = self.db.get_user_followed_artists(user_id)
-
-            if not followed_artists:
-                await query.edit_message_text(
-                    "📭 No tienes artistas seguidos aún.\n"
-                    "Usa `/addartist <nombre>` para empezar a seguir artistas."
-                )
-                return
-
-            # Formatear mensaje similar a /list
-            message_lines = [f"🎵 *Artistas seguidos del bot* ({len(followed_artists)})\n"]
-
-            # Mostrar hasta 15 artistas para no sobrecargar
-            display_artists = followed_artists[:15]
-
-            for i, artist in enumerate(display_artists, 1):
-                line = f"{i}. *{artist['name']}*"
-
-                details = []
-                if artist.get('country'):
-                    details.append(f"🌍 {artist['country']}")
-                if artist.get('formed_year'):
-                    details.append(f"📅 {artist['formed_year']}")
-                if artist.get('disambiguation'):
-                    details.append(f"({artist['disambiguation']})")
-
-                if details:
-                    line += f" - {' • '.join(details)}"
-
-                # Indicar si está en Muspy
-                if artist.get('muspy'):
-                    line += " 🎵"
-
-                message_lines.append(line)
-
-            if len(followed_artists) > 15:
-                message_lines.append(f"\n_...y {len(followed_artists) - 15} más_")
-
-            message_lines.append(f"\n💡 Usa `/list` para ver la lista completa con enlaces.")
-
-            # Botón para volver
-            keyboard = [[
-                InlineKeyboardButton("🔙 Volver al menú", callback_data=f"muspy_menu_{user_id}")
-            ]]
-            reply_markup = InlineKeyboardMarkup(keyboard)
-
-            message = "\n".join(message_lines)
-            await query.edit_message_text(message, reply_markup=reply_markup, parse_mode='Markdown')
-
-        except Exception as e:
-            logger.error(f"Error mostrando artistas del bot: {e}")
-            await query.edit_message_text("❌ Error al obtener artistas del bot.")
 
     async def _show_releases_page(self, query, user_id: int, releases: List[Dict], page: int = 0):
         """Muestra una página de releases agrupados por fecha con paginación"""
@@ -704,7 +651,7 @@ class MuspyHandlers:
 
         # Botón para volver al menú principal
         keyboard.append([
-            InlineKeyboardButton("🔙 Volver al menú", callback_data=f"muspy_menu_{user_id}")
+            InlineKeyboardButton("⬅️ Volver", callback_data=f"muspy_menu_{user_id}")
         ])
 
         message = "\n".join(message_lines)
@@ -809,7 +756,7 @@ class MuspyHandlers:
 
         # Botón para volver al menú principal
         keyboard.append([
-            InlineKeyboardButton("🔙 Volver al menú", callback_data=f"muspy_menu_{user_id}")
+            InlineKeyboardButton("⬅️ Volver", callback_data=f"muspy_menu_{user_id}")
         ])
 
         message = "\n".join(message_lines)

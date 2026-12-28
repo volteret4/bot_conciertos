@@ -21,18 +21,18 @@ https://muspy.com/feed?id=abcd1234
 
 ### Conéctala al bot
 
-En tu chat privado con el bot, nunca en un grupo, envía `/muspy` y pulsa **🔑 Login Muspy**. Te pedirá el correo, la contraseña y el user ID.
+En tu chat privado con el bot, nunca en un grupo, envía `/muspy` y pulsa **🔑 Conectar mi cuenta**. Te pedirá el correo, la contraseña y el user ID.
 
 ### Pasa tus artistas
 
-Envía otra vez `/muspy` y elige:
+Envía `/artistas`, pulsa **🔄 Traer o enviar artistas** y elige:
 
-- **➕ Añadir a Muspy**: envía a Muspy los artistas que sigues en el bot.
-- **⬇️ Seguir artistas de Muspy**: trae al bot los que sigues en Muspy.
+- **📤 Enviar a Muspy**: envía a Muspy los artistas que sigues en el bot.
+- **📥 Traer de Muspy**: trae al bot los que sigues en Muspy.
 
 {{% /steps %}}
 
-Los discos saldrán en tu resumen semanal. Para verlos cuando quieras, envía `/new_albums`.
+Los discos saldrán en tu resumen semanal. Para verlos cuando quieras, envía `/muspy` y pulsa **💿 Nuevos lanzamientos**.
 
 ## Si algo falla
 
