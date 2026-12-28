@@ -18,14 +18,14 @@ layout: hextra-home
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 14, "rankSpacing": 60, "curve": "basis"}}}%%
 flowchart LR
-  LB("🎧 ListenBrainz"):::opcional
+  LB("ListenBrainz"):::opcional
   LI("📄 Tu música o una lista"):::opcional
-  TM("🎟️ Ticketmaster"):::fija
-  RA("🪩 Resident Advisor"):::fija
-  CC("🎸 Conciertos.Club"):::fija
-  ES("💃 EscenaenSevilla"):::fija
-  SK("🎤 Songkick"):::opcional
-  MU("💿 Muspy"):::opcional
+  TM("Ticketmaster"):::fija
+  RA("Resident Advisor"):::fija
+  CC("Conciertos.Club"):::fija
+  ES("EscenaenSevilla"):::fija
+  SK("Songkick"):::opcional
+  MU("Muspy"):::opcional
   BOT@{ img: "/bot_conciertos/tumtumpa.png", label: "tumtumpá", pos: "b", w: 120, h: 120, constraint: "on" }
   CO("🔔 Conciertos<br>cada semana"):::aviso
   DI("🆕 Discos nuevos<br>el día que salen"):::aviso
@@ -59,6 +59,13 @@ flowchart LR
   classDef opcional fill:none,stroke:#d97706,stroke-width:2px,stroke-dasharray:6 4
   classDef bot fill:none,stroke:none,font-size:20px
   class BOT bot
+  class TM icono-ticketmaster
+  class RA icono-ra
+  class CC icono-conciertosclub
+  class ES icono-escenaensevilla
+  class LB icono-listenbrainz
+  class SK icono-songkick
+  class MU icono-muspy
   classDef aviso fill:none,stroke:#e11d48,stroke-width:2px
 ```
 
@@ -86,6 +93,14 @@ El bot no es público: para usarlo necesitas el enlace que te haya pasado quien 
 
 <style>
   .flujo { width: 100%; max-width: 52rem; margin: 0 auto; }
+  [class*="icono-"] .nodeLabel p { padding-left: 28px; background: left center / 20px no-repeat; }  /* sin .flujo: Mermaid mide fuera de él */
+  .icono-ticketmaster .nodeLabel p { background-image: url(iconos/ticketmaster.png); }
+  .icono-ra .nodeLabel p { background-image: url(iconos/ra.png); }
+  .icono-conciertosclub .nodeLabel p { background-image: url(iconos/conciertosclub.png); }
+  .icono-escenaensevilla .nodeLabel p { background-image: url(iconos/escenaensevilla.png); }
+  .icono-listenbrainz .nodeLabel p { background-image: url(iconos/listenbrainz.png); }
+  .icono-songkick .nodeLabel p { background-image: url(iconos/songkick.png); }
+  .icono-muspy .nodeLabel p { background-image: url(iconos/muspy.png); }
   .flujo .image-shape, .flujo .image-shape .label * { background: none !important; }
   .flujo .image-shape rect { fill: none !important; stroke: none !important; }
   .empezar { margin: 0 auto 2.5rem; text-align: center; }
