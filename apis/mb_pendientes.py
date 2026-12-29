@@ -15,7 +15,7 @@ from contextlib import closing
 logger = logging.getLogger(__name__)
 
 ESPERA = 600        # s; mb_proxy contesta antes, aunque sea con un error
-POR_DIA = 50        # artistas sin MBID que se reintentan cada día
+POR_SEMANA = 50     # artistas sin MBID que se reintentan cada lunes
 
 _cola: "queue.Queue[tuple]" = queue.Queue()
 _hilo = None
@@ -32,10 +32,10 @@ def encolar(db_path: str, artist_id: int) -> None:
 
 
 def encolar_sin_mbid(db_path: str) -> None:
-    """Reintento diario de los que se añadieron con MusicBrainz caído."""
+    """Reintento semanal de los que se añadieron con MusicBrainz caído."""
     with closing(sqlite3.connect(db_path, timeout=30)) as con:
         ids = [r[0] for r in con.execute(
-            "SELECT id FROM artists WHERE mbid IS NULL ORDER BY RANDOM() LIMIT ?", (POR_DIA,))]
+            "SELECT id FROM artists WHERE mbid IS NULL ORDER BY RANDOM() LIMIT ?", (POR_SEMANA,))]
     for artist_id in ids:
         encolar(db_path, artist_id)
 

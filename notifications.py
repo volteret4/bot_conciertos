@@ -743,8 +743,9 @@ class WeeklyNotificationService:
                     from database import ArtistTrackerDatabase
                     _db = ArtistTrackerDatabase(self.db_path)
                     _db.cleanup_expired_releases()
-                    from apis import mb_pendientes
-                    mb_pendientes.encolar_sin_mbid(self.db_path)
+                    if datetime.now().weekday() == 0:  # los lunes: el MBID no corre prisa
+                        from apis import mb_pendientes
+                        mb_pendientes.encolar_sin_mbid(self.db_path)
                     removed = _db.deduplicate_concerts()
                     if removed:
                         logger.info(f"Limpieza diaria: {removed} conciertos duplicados eliminados")

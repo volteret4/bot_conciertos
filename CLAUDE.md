@@ -114,7 +114,7 @@ Al añadir un artista: 1) índice local de mb_proxy (`/local/artist?local_only=1
 llamada); 2) una sola búsqueda en MusicBrainz, `MB_ESPERA` s como mucho (20); 3) si no
 contesta, se guarda por nombre, que basta para los conciertos. MBID, país y años los
 completa `apis/mb_pendientes.py` en segundo plano, y los que sigan sin MBID se reintentan
-cada día. Sin MBID no se pueden sincronizar con Muspy.
+cada lunes. Sin MBID no se pueden sincronizar con Muspy.
 
 ### Muspy
 
