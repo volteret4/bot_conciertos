@@ -1,5 +1,6 @@
 __pycache__/
 *.json
+!guia/data/listas.json
 .env
 artist_tracker.db
 cache

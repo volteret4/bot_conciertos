@@ -53,6 +53,7 @@ Si a uno le falta un dato, te lo pregunto.
 /list: ver tu lista
 /info: ver la ficha de un artista
 /listenbrainz: importar los que más escuchas
+/listas: seguir listas conocidas (éxitos, premios, estilos)
 /cargar_txt: importar una lista en un archivo, o el CSV de ra.co
 
 💿 <b>Discos</b>
@@ -130,6 +131,7 @@ class MenuHandlers:
             return (f'🎵 <b>Mis artistas</b>\nSigues a {total}.', [
                 [_boton('📋 Ver mi lista', 'list')],
                 [_boton('➕ Añadir', 'addartist'), _boton('➖ Dejar de seguir', 'remove')],
+                [InlineKeyboardButton('⭐ Listas conocidas', callback_data='lista_m')],
                 [_boton('🔄 Traer o enviar artistas', 'ver_importar')],
             ])
         if nombre == 'importar':

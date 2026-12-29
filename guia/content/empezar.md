@@ -27,6 +27,8 @@ Envía `/artistas`, pulsa **➕ Añadir** y escribe el nombre.
 
 Si hay varios con ese nombre, el bot te deja elegir.
 
+¿No sabes por quién empezar? Envía `/listas` y elige una [lista conocida](../artistas/listas).
+
 ¿Son muchos? No los escribas a mano: mira [cómo traerlos de otro sitio](../artistas).
 
 ### Pide los conciertos

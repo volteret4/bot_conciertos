@@ -53,6 +53,7 @@ from handlers.muspy_handlers import MuspyHandlers, MUSPY_EMAIL, MUSPY_PASSWORD, 
 from handlers.artist_handlers import ArtistHandlers
 # notification service (runs as background task in the same process)
 from notifications import WeeklyNotificationService
+from handlers.listas_handlers import ListasHandlers
 from handlers.menu_handlers import COMANDOS_VISIBLES, MenuHandlers, teclado_principal
 # telegram handlers
 from handlers.handlers_helpers import (
@@ -78,6 +79,7 @@ muspy_handlers = None
 calendar_handlers = None
 artist_handlers = None
 menu_handlers = None
+listas_handlers = None
 
 def _get_or_register(update: Update) -> Optional[Dict]:
     """
@@ -3721,7 +3723,10 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "• 💿 Nuevos lanzamientos (Muspy)\n\n"
         "Empieza por *Mis artistas*. Si te pierdes, envía /help."
     )
-    await update.message.reply_text(welcome, parse_mode='Markdown', reply_markup=teclado_principal())
+    # Enlace a una lista conocida: t.me/<bot>?start=lista_<id>
+    link = context.args[0] if context.args else ''
+    if not (link.startswith('lista_') and await listas_handlers.abrir(update, context, link.removeprefix('lista_'))):
+        await update.message.reply_text(welcome, parse_mode='Markdown', reply_markup=teclado_principal())
 
     # Si no tiene país configurado, mostrar el selector
     cfg = user_services.get_user_services(user['id'])
@@ -3739,6 +3744,14 @@ async def adduser_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
     else:
         await update.message.reply_text("❌ Error al registrar. Inténtalo de nuevo.")
+
+async def listas_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Comando /listas [id] — listas conocidas de artistas para seguirlos de golpe"""
+    if context.args and await listas_handlers.abrir(update, context, context.args[0].lower()):
+        return
+    text, rows = listas_handlers.menu()
+    await update.message.reply_text(text, parse_mode='HTML', reply_markup=InlineKeyboardMarkup(rows))
+
 
 async def addartist_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Comando /addartist mejorado con selección múltiple"""
@@ -4565,6 +4578,8 @@ _SETUP_OPTIONALS_TEXT = (
 
 _SETUP_DONE_TEXT = (
     "✅ <b>¡Configuración completada!</b>\n\n"
+    "<b>¿Aún no sigues a nadie?</b> Empieza por una lista conocida: éxitos de cada década, premios o "
+    "estilos. Puedes revisarla y quitar a quien no te interese antes de añadirla.\n\n"
     "<b>Cómo empezar:</b>\n"
     "• <code>/addartist Radiohead</code> — añadir un artista\n"
     "• <code>/search</code> — buscar conciertos de tus artistas\n"
@@ -4745,7 +4760,10 @@ async def setup_optionals_callback(update: Update, context: ContextTypes.DEFAULT
     if query.data == "setup_done":
         await query.answer()
         await query.edit_message_reply_markup(reply_markup=None)
-        await query.message.reply_text(_SETUP_DONE_TEXT, parse_mode='HTML')
+        await query.message.reply_text(_SETUP_DONE_TEXT, parse_mode='HTML', reply_markup=InlineKeyboardMarkup([
+            [InlineKeyboardButton("⭐ Ver listas conocidas", callback_data="lista_m")],
+            [InlineKeyboardButton("➕ Añadir un artista", callback_data="menu_addartist")],
+        ]))
         return ConversationHandler.END
 
     service = query.data.replace("setup_opt_", "")
@@ -5777,15 +5795,16 @@ def main():
     artist_handlers = ArtistHandlers(db, get_services())
 
     # Menús con botones: agrupan los comandos que no se ven al escribir «/»
-    global menu_handlers
+    global menu_handlers, listas_handlers
     menu_handlers = MenuHandlers(db, _get_or_register, {
         'search': search_command, 'show': show_command, 'searchartist': searchartist_command,
         'showartist': showartist_command, 'songkick': songkick_command, 'list': list_command,
         'addartist': addartist_command, 'remove': remove_command, 'cargar_txt': cargar_txt_command,
         'listenbrainz': lastfm_command, 'addcountry': addcountry_command, 'radicale': radicale_command,
         'muspy': muspy_handlers.muspy_command, 'cal': calendar_handlers.cal_command,
-        'gcal': calendar_handlers.gcal_command, 'config': config_command,
+        'gcal': calendar_handlers.gcal_command, 'config': config_command, 'listas': listas_command,
     })
+    listas_handlers = ListasHandlers(db, _get_or_register)
 
     # Validar servicios
     validate_services()
@@ -5854,6 +5873,8 @@ def main():
     application.add_handler(CommandHandler("adduser", adduser_command))
     application.add_handler(CommandHandler("addartist", addartist_command))
     application.add_handler(CommandHandler("cargar_txt", cargar_txt_command))
+    application.add_handler(CommandHandler("listas", listas_command))
+    application.add_handler(CallbackQueryHandler(listas_handlers.callback, pattern="^lista_"))
     application.add_handler(CommandHandler("list", list_command))
     application.add_handler(CommandHandler("info", info_command))
     application.add_handler(CommandHandler("remove", remove_command))

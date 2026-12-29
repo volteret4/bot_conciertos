@@ -1,0 +1,26 @@
+{{- /* Listas conocidas (data/listas.json). Con params.bot en hugo.yaml, cada una enlaza al bot; si no, muestra su comando. */ -}}
+{{- $bot := site.Params.bot -}}
+{{- range hugo.Data.listas.grupos -}}
+{{- $grupo := . -}}
+{{- with where .listas "guia" true }}
+<h2>{{ $grupo.nombre }}</h2>
+{{- range . }}
+<details class="lista">
+  <summary>{{ .nombre }} <small>· {{ len .artistas }} artistas</small></summary>
+  {{- if $bot }}
+  <p><a href="https://t.me/{{ $bot }}?start=lista_{{ .id }}"><b>Añadir en Telegram</b></a>. Antes podrás quitar los que no quieras.</p>
+  {{- else }}
+  <p>Envía al bot: <code>/listas {{ .id }}</code></p>
+  {{- end }}
+  <p>{{ range $i, $a := .artistas }}{{ if $i }}, {{ end }}{{ $a.nombre }}{{ with $a.fin }} 🕯️{{ end }}{{ end }}.</p>
+  <p><small>Fuente: {{ .fuente }}</small></p>
+</details>
+{{- end }}
+{{- end }}
+{{- end }}
+<p><small>Listas creadas el {{ hugo.Data.listas.fecha | time.Format ":date_long" }}.</small></p>
+<style>
+  .lista { border: 1px solid #8884; border-radius: .5rem; padding: .6rem .9rem; margin: .5rem 0; }
+  .lista summary { cursor: pointer; font-weight: 600; }
+  .lista p { margin: .6rem 0; }
+</style>

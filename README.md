@@ -13,6 +13,7 @@ Bot de Telegram que te avisa de los conciertos y los discos nuevos de tus artist
 - **Resumen semanal**: el día y a la hora que quieras. Por defecto, los lunes a las 09:00 de tu país.
 - **Calendario**: descarga un `.ics` o envía los eventos a Google Calendar o a un servidor CalDAV
   (Radicale).
+- **Listas conocidas**: éxitos por década, premios y estilos para empezar a seguir artistas.
 - **Importar artistas**: desde ListenBrainz, Muspy, Resident Advisor (ra.co) o un `.txt`.
 - **Ficha de cada artista**: géneros, año de formación y vídeos de YouTube.
 

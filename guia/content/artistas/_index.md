@@ -6,6 +6,7 @@ weight: 6
 Si ya tienes a tus artistas en otro sitio, no hace falta volver a escribirlos. Todo lo que hay aquí es gratis. Elige **adónde** quieres llevarlos:
 
 {{< cards cols="2" >}}
+  {{< card link="listas" title="Listas conocidas" icon="star" subtitle="Éxitos de cada década, premios y lo más escuchado, para empezar de golpe." >}}
   {{< card link="al-bot" title="Al bot" icon="chat" subtitle="Desde ListenBrainz, Muspy, una lista, Spotify, Last.fm, Discogs o tu carpeta de música." >}}
   {{< card link="a-muspy" title="A Muspy" icon="music-note" subtitle="Desde el bot, Discogs, RateYourMusic, tu carpeta de música, Last.fm o Spotify." >}}
   {{< card link="a-songkick" title="A Songkick" icon="ticket" subtitle="Desde la música de tu móvil, ListenBrainz, Discogs, RateYourMusic, una carpeta o una lista." >}}
@@ -21,4 +22,4 @@ Si ya tienes a tus artistas en otro sitio, no hace falta volver a escribirlos. T
 | Discogs o RateYourMusic | [Al bot](al-bot#desde-tu-música-discogs-o-rateyourmusic) |
 | Música guardada en el móvil u ordenador | [Al bot](al-bot#desde-tu-música-discogs-o-rateyourmusic) |
 | Una lista escrita | [Al bot](al-bot#desde-una-lista) |
-| La cabeza | `/addartist`, uno a uno |
+| La cabeza | [Una lista conocida](listas), o `/addartist`, uno a uno |

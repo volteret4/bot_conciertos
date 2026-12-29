@@ -39,6 +39,8 @@ menu:
         type: theme-toggle
 
 params:
+  # Usuario de Telegram del bot, sin @. Si se pone, la guía (pública) enlaza al bot desde cada lista
+  bot: ""
   description: Guía del bot de Telegram que te avisa de los conciertos y los discos nuevos de tus artistas.
   navbar:
     displayTitle: true

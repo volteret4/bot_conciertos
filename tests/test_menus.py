@@ -163,6 +163,42 @@ class MenuTest(unittest.IsolatedAsyncioTestCase):
         self.assertIn('no es el de ra.co', (await self.send_file('otro.csv', 'Artist,Title\nMoby,Play\n'))[-1])
         self.assertIn('Ya seguidos (1)', (await self.send_file('lista.txt', 'Âme\n'))[-1])
 
+    async def test_known_lists(self):
+        await self.write('/start')
+        db, handlers = telegram_bot.db, telegram_bot.listas_handlers
+        uid = db.get_user_by_chat_id(UID)['id']
+
+        def forget():   # la base de datos es común a todas las pruebas
+            for artist in db.get_user_followed_artists(uid):
+                db.remove_followed_artist(uid, artist['name'])
+        forget()
+        self.addCleanup(forget)
+        artists = [{'mbid': f'lista-{i}', 'nombre': f'Grupo {i}', **({'fin': 1980} if i in (1, 11) else {})} for i in range(12)]
+        fake = type(handlers)(db, handlers.get_user, {'grupos': [{'id': 'es', 'nombre': 'España', 'listas': [
+            {'id': 'es-1', 'nombre': 'Años 1', 'fuente': 'X', 'antigua': True, 'guia': True, 'artistas': artists}]}]})
+        with mock.patch.object(handlers, 'grupos', fake.grupos), mock.patch.object(handlers, 'listas', fake.listas), \
+             mock.patch('apis.mb_pendientes.encolar'):
+            self.assertIn('lista_m', self.buttons(await self.write('/artistas')))
+            self.assertIn('lista_g_es', self.buttons(await self.press('lista_m')))
+            self.assertIn('lista_v_es-1_0', self.buttons(await self.press('lista_g_es')))
+            sent = await self.write('/start lista_es-1')
+            self.assertIn('reediciones', sent[0]['text'])
+            self.assertIn('lista_t_es-1_0_0', self.buttons(sent[:1]))
+            await self.press('lista_t_es-1_0_0')
+            await self.press('lista_e_es-1_0')
+            self.assertEqual(len(db.get_user_followed_artists(uid)), 0)   # nada hasta confirmar
+            self.assertIn('a 9 artistas', (await self.press('lista_ok_es-1'))[-1]['text'])
+            names = {a['name'] for a in db.get_user_followed_artists(uid)}
+            self.assertEqual(names, {f'Grupo {i}' for i in range(12)} - {'Grupo 0', 'Grupo 1', 'Grupo 11'})
+            sent = await self.write('/listas ES-1')
+            self.assertIn('Ya sigues a 9', sent[0]['text'])
+            self.assertIn('lista_ok_es-1', self.buttons(sent))
+            self.assertNotIn('lista_ok_es-1', self.buttons(await self.press('lista_n_es-1_0')))
+            self.assertIn('lista_g_es', self.buttons(await self.press('lista_v_borrada_0')))
+            await self.press('lista_s_es-1_0')
+            await self.press('lista_ok_es-1')
+            self.assertIn('Ya sigues a todos', (await self.write('/listas es-1'))[0]['text'])
+
     async def test_show_joins_every_source_once(self):
         day = (date.today() + timedelta(days=30)).isoformat()
         base = {'venue': 'Sala', 'city': 'Sevilla', 'country': 'Spain', 'country_code': 'ES', 'date': day, 'time': '', 'url': ''}

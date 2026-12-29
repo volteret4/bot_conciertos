@@ -1,0 +1,7411 @@
+{
+ "fecha": "2026-12-29",
+ "grupos": [
+  {
+   "id": "ahora",
+   "nombre": "Lo más escuchado",
+   "listas": [
+    {
+     "id": "lb-ano",
+     "nombre": "Lo más escuchado de 2026",
+     "fuente": "ListenBrainz",
+     "antigua": false,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "0d79fe8e-ba27-4859-bb8c-2f255f346853",
+       "nombre": "BTS"
+      },
+      {
+       "mbid": "f59c5520-5f46-4d2c-b2c4-822eabf53419",
+       "nombre": "Linkin Park"
+      },
+      {
+       "mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+       "nombre": "Radiohead"
+      },
+      {
+       "mbid": "f09d2950-e3c6-47b2-b21c-2bad2cd3f616",
+       "nombre": "Agust D"
+      },
+      {
+       "mbid": "164f0d73-1234-4e2c-8743-d77bf2191051",
+       "nombre": "Ye"
+      },
+      {
+       "mbid": "b3977da4-f899-4328-921b-ecc599a5618a",
+       "nombre": "j‐hope"
+      },
+      {
+       "mbid": "381086ea-f511-4aba-bdf9-71c753dc5077",
+       "nombre": "Kendrick Lamar"
+      },
+      {
+       "mbid": "09720eec-3871-49d5-932d-eb7542768cd3",
+       "nombre": "Jin"
+      },
+      {
+       "mbid": "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec",
+       "nombre": "Jimin"
+      },
+      {
+       "mbid": "23c8056b-ee13-4cfc-a772-2f5292e35bb5",
+       "nombre": "Jung Kook"
+      },
+      {
+       "mbid": "20244d07-534f-4eff-b4d4-930878889970",
+       "nombre": "Taylor Swift"
+      },
+      {
+       "mbid": "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9",
+       "nombre": "RM"
+      },
+      {
+       "mbid": "83096042-3785-481e-8843-dee69f1aad12",
+       "nombre": "V"
+      },
+      {
+       "mbid": "b10bbbfc-cf9e-42e0-be17-e2c3e1d2600d",
+       "nombre": "The Beatles",
+       "fin": 1970
+      },
+      {
+       "mbid": "260b6184-8828-48eb-945c-bc4cb6fc34ca",
+       "nombre": "Charli xcx"
+      },
+      {
+       "mbid": "e21857d5-3256-4547-afb3-4b6ded592596",
+       "nombre": "Gorillaz"
+      },
+      {
+       "mbid": "63aa26c3-d59b-4da4-84ac-716b54f1ef4d",
+       "nombre": "Tame Impala"
+      },
+      {
+       "mbid": "c8b03190-306c-4120-bb0b-6f2ebfc06ea9",
+       "nombre": "The Weeknd"
+      },
+      {
+       "mbid": "056e4f3e-d505-4dad-8ec1-d04f521cbb56",
+       "nombre": "Daft Punk",
+       "fin": 2021
+      },
+      {
+       "mbid": "83d91898-7763-47d7-b03b-b92132375c47",
+       "nombre": "Pink Floyd",
+       "fin": 2014
+      },
+      {
+       "mbid": "b95ce3ff-3d05-4e87-9e01-c97b66af13d4",
+       "nombre": "Eminem"
+      },
+      {
+       "mbid": "f27ec8db-af05-4f36-916e-3d57f91ecf5e",
+       "nombre": "Michael Jackson",
+       "fin": 2009
+      },
+      {
+       "mbid": "6925db17-f35e-42f3-a4eb-84ee6bf5d4b0",
+       "nombre": "Olivia Rodrigo"
+      },
+      {
+       "mbid": "cc0b7089-c08d-4c10-b6b0-873582c17fd6",
+       "nombre": "System of a Down"
+      },
+      {
+       "mbid": "2a7ef045-ca10-4cb5-8fe9-1f5d38e84bc2",
+       "nombre": "GloRilla"
+      },
+      {
+       "mbid": "9fff2f8a-21e6-47de-a2b8-7f449929d43f",
+       "nombre": "Drake"
+      },
+      {
+       "mbid": "a6c6897a-7415-4f8d-b5a5-3a5e05f3be67",
+       "nombre": "twenty one pilots"
+      },
+      {
+       "mbid": "cc197bad-dc9c-440d-a5b5-d52ba2e14234",
+       "nombre": "Coldplay"
+      },
+      {
+       "mbid": "9c9f1380-2516-4fc9-a3e6-f9f61941d090",
+       "nombre": "Muse"
+      },
+      {
+       "mbid": "7527f6c2-d762-4b88-b5e2-9244f1e34c46",
+       "nombre": "Deftones"
+      },
+      {
+       "mbid": "084308bd-1654-436f-ba03-df6697104e19",
+       "nombre": "Green Day"
+      },
+      {
+       "mbid": "074e3847-f67f-49f9-81f1-8c8cea147e8e",
+       "nombre": "Bring Me the Horizon"
+      },
+      {
+       "mbid": "f6beac20-5dfe-4d1f-ae02-0b0a740aafd6",
+       "nombre": "Tyler, The Creator"
+      },
+      {
+       "mbid": "355cc194-b8db-4af2-8678-c7ad54213f4b",
+       "nombre": "Latto"
+      },
+      {
+       "mbid": "1c26f82c-b35d-4c8e-a1f4-9c20747495c9",
+       "nombre": "Toby Fox"
+      },
+      {
+       "mbid": "f4fdbb4c-e4b7-47a0-b83b-d91bbfcfa387",
+       "nombre": "Ariana Grande"
+      },
+      {
+       "mbid": "c07f0676-9143-4217-8a9f-4c26bd636f13",
+       "nombre": "My Chemical Romance"
+      },
+      {
+       "mbid": "e941e097-0f9e-496d-a381-dd74a953682c",
+       "nombre": "박효신"
+      },
+      {
+       "mbid": "650e7db6-b795-4eb5-a702-5ea2fc46c848",
+       "nombre": "Lady Gaga"
+      },
+      {
+       "mbid": "ada7a83c-e3e1-40f1-93f9-3e73dbc9298a",
+       "nombre": "Arctic Monkeys"
+      },
+      {
+       "mbid": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+       "nombre": "Boards of Canada"
+      },
+      {
+       "mbid": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+       "nombre": "Nirvana",
+       "fin": 1994
+      },
+      {
+       "mbid": "89aa5ecb-59ad-46f5-b3eb-2d424e941f19",
+       "nombre": "Bad Bunny"
+      },
+      {
+       "mbid": "f4abc0b5-3f7a-4eff-8f78-ac078dbce533",
+       "nombre": "Billie Eilish"
+      },
+      {
+       "mbid": "65f4f0c5-ef9e-490c-aee3-909e7ae6b2ab",
+       "nombre": "Metallica"
+      },
+      {
+       "mbid": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+       "nombre": "Red Hot Chili Peppers"
+      },
+      {
+       "mbid": "f181961b-20f7-459e-89de-920ef03c7ed0",
+       "nombre": "The Strokes"
+      },
+      {
+       "mbid": "0383dadf-2a4e-4d10-a46a-e9e041da8eb3",
+       "nombre": "Queen"
+      },
+      {
+       "mbid": "fac55e3c-d459-45ed-9f9f-f5078d3b3423",
+       "nombre": "C418"
+      },
+      {
+       "mbid": "44cf61b8-5197-448a-b82b-cef6ee89fac5",
+       "nombre": "Paramore"
+      }
+     ]
+    },
+    {
+     "id": "lb-siempre",
+     "nombre": "Lo más escuchado de siempre",
+     "fuente": "ListenBrainz",
+     "antigua": false,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+       "nombre": "Radiohead"
+      },
+      {
+       "mbid": "f59c5520-5f46-4d2c-b2c4-822eabf53419",
+       "nombre": "Linkin Park"
+      },
+      {
+       "mbid": "056e4f3e-d505-4dad-8ec1-d04f521cbb56",
+       "nombre": "Daft Punk",
+       "fin": 2021
+      },
+      {
+       "mbid": "b10bbbfc-cf9e-42e0-be17-e2c3e1d2600d",
+       "nombre": "The Beatles",
+       "fin": 1970
+      },
+      {
+       "mbid": "381086ea-f511-4aba-bdf9-71c753dc5077",
+       "nombre": "Kendrick Lamar"
+      },
+      {
+       "mbid": "164f0d73-1234-4e2c-8743-d77bf2191051",
+       "nombre": "Ye"
+      },
+      {
+       "mbid": "83d91898-7763-47d7-b03b-b92132375c47",
+       "nombre": "Pink Floyd",
+       "fin": 2014
+      },
+      {
+       "mbid": "e21857d5-3256-4547-afb3-4b6ded592596",
+       "nombre": "Gorillaz"
+      },
+      {
+       "mbid": "b95ce3ff-3d05-4e87-9e01-c97b66af13d4",
+       "nombre": "Eminem"
+      },
+      {
+       "mbid": "cc197bad-dc9c-440d-a5b5-d52ba2e14234",
+       "nombre": "Coldplay"
+      },
+      {
+       "mbid": "c8b03190-306c-4120-bb0b-6f2ebfc06ea9",
+       "nombre": "The Weeknd"
+      },
+      {
+       "mbid": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+       "nombre": "Nirvana",
+       "fin": 1994
+      },
+      {
+       "mbid": "0383dadf-2a4e-4d10-a46a-e9e041da8eb3",
+       "nombre": "Queen"
+      },
+      {
+       "mbid": "20244d07-534f-4eff-b4d4-930878889970",
+       "nombre": "Taylor Swift"
+      },
+      {
+       "mbid": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+       "nombre": "Red Hot Chili Peppers"
+      },
+      {
+       "mbid": "5441c29d-3602-4898-b1a1-b77fa23b8e50",
+       "nombre": "David Bowie",
+       "fin": 2016
+      },
+      {
+       "mbid": "9c9f1380-2516-4fc9-a3e6-f9f61941d090",
+       "nombre": "Muse"
+      },
+      {
+       "mbid": "ada7a83c-e3e1-40f1-93f9-3e73dbc9298a",
+       "nombre": "Arctic Monkeys"
+      },
+      {
+       "mbid": "65f4f0c5-ef9e-490c-aee3-909e7ae6b2ab",
+       "nombre": "Metallica"
+      },
+      {
+       "mbid": "cc0b7089-c08d-4c10-b6b0-873582c17fd6",
+       "nombre": "System of a Down"
+      },
+      {
+       "mbid": "084308bd-1654-436f-ba03-df6697104e19",
+       "nombre": "Green Day"
+      },
+      {
+       "mbid": "63aa26c3-d59b-4da4-84ac-716b54f1ef4d",
+       "nombre": "Tame Impala"
+      },
+      {
+       "mbid": "9fff2f8a-21e6-47de-a2b8-7f449929d43f",
+       "nombre": "Drake"
+      },
+      {
+       "mbid": "f6beac20-5dfe-4d1f-ae02-0b0a740aafd6",
+       "nombre": "Tyler, The Creator"
+      },
+      {
+       "mbid": "f4abc0b5-3f7a-4eff-8f78-ac078dbce533",
+       "nombre": "Billie Eilish"
+      },
+      {
+       "mbid": "678d88b2-87b0-403b-b63d-5da7465aecc3",
+       "nombre": "Led Zeppelin",
+       "fin": 1980
+      },
+      {
+       "mbid": "650e7db6-b795-4eb5-a702-5ea2fc46c848",
+       "nombre": "Lady Gaga"
+      },
+      {
+       "mbid": "260b6184-8828-48eb-945c-bc4cb6fc34ca",
+       "nombre": "Charli xcx"
+      },
+      {
+       "mbid": "67f66c07-6e61-4026-ade5-7e782fad3a5d",
+       "nombre": "Foo Fighters"
+      },
+      {
+       "mbid": "b7539c32-53e7-4908-bda3-81449c367da6",
+       "nombre": "Lana Del Rey"
+      },
+      {
+       "mbid": "012151a8-0f9a-44c9-997f-ebd68b5389f9",
+       "nombre": "Imagine Dragons"
+      },
+      {
+       "mbid": "69ee3720-a7cb-4402-b48d-a02c366f2bcf",
+       "nombre": "The Cure"
+      },
+      {
+       "mbid": "0d79fe8e-ba27-4859-bb8c-2f255f346853",
+       "nombre": "BTS"
+      },
+      {
+       "mbid": "f27ec8db-af05-4f36-916e-3d57f91ecf5e",
+       "nombre": "Michael Jackson",
+       "fin": 2009
+      },
+      {
+       "mbid": "73e5e69d-3554-40d8-8516-00cb38737a1c",
+       "nombre": "Rihanna"
+      },
+      {
+       "mbid": "b7ffd2af-418f-4be2-bdd1-22f8b48613da",
+       "nombre": "Nine Inch Nails"
+      },
+      {
+       "mbid": "b071f9fa-14b0-4217-8e97-eb41da73f598",
+       "nombre": "The Rolling Stones"
+      },
+      {
+       "mbid": "f181961b-20f7-459e-89de-920ef03c7ed0",
+       "nombre": "The Strokes"
+      },
+      {
+       "mbid": "f4fdbb4c-e4b7-47a0-b83b-d91bbfcfa387",
+       "nombre": "Ariana Grande"
+      },
+      {
+       "mbid": "f22942a1-6f70-4f48-866e-238cb2308fbd",
+       "nombre": "Aphex Twin"
+      },
+      {
+       "mbid": "c07f0676-9143-4217-8a9f-4c26bd636f13",
+       "nombre": "My Chemical Romance"
+      },
+      {
+       "mbid": "7527f6c2-d762-4b88-b5e2-9244f1e34c46",
+       "nombre": "Deftones"
+      },
+      {
+       "mbid": "44cf61b8-5197-448a-b82b-cef6ee89fac5",
+       "nombre": "Paramore"
+      },
+      {
+       "mbid": "a6c6897a-7415-4f8d-b5a5-3a5e05f3be67",
+       "nombre": "twenty one pilots"
+      },
+      {
+       "mbid": "6fe07aa5-fec0-4eca-a456-f29bff451b04",
+       "nombre": "Weezer"
+      },
+      {
+       "mbid": "8538e728-ca0b-4321-b7e5-cff6565dd4c0",
+       "nombre": "Depeche Mode"
+      },
+      {
+       "mbid": "95e1ead9-4d31-4808-a7ac-32c3614c116b",
+       "nombre": "The Killers"
+      },
+      {
+       "mbid": "bd13909f-1c29-4c27-a874-d4aaf27c5b1a",
+       "nombre": "Fleetwood Mac",
+       "fin": 2022
+      },
+      {
+       "mbid": "6f1a58bf-9b1b-49cf-a44a-6cefad7ae04f",
+       "nombre": "Dua Lipa"
+      },
+      {
+       "mbid": "b2d122f9-eadb-4930-a196-8f221eeb0c66",
+       "nombre": "Rammstein"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "es",
+   "nombre": "Éxitos en España",
+   "listas": [
+    {
+     "id": "es-1960",
+     "nombre": "España, años 60",
+     "fuente": "Wikipedia: números uno",
+     "antigua": true,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "01809552-4f87-45b0-afff-2c6f0730a3be",
+       "nombre": "Elvis Presley",
+       "fin": 1977
+      },
+      {
+       "mbid": "c5399dec-9fb1-4054-a414-eaa54f1f4a77",
+       "nombre": "Dúo Dinámico"
+      },
+      {
+       "mbid": "35365c9e-645d-4637-a649-9a9445c0be9e",
+       "nombre": "Luis Aguilé",
+       "fin": 2009
+      },
+      {
+       "mbid": "420c6768-0885-415a-bb59-d6a275121125",
+       "nombre": "Paul Anka"
+      },
+      {
+       "mbid": "78357965-ea3e-409b-90e7-8c0dfb116288",
+       "nombre": "Los Bravos",
+       "fin": 1968
+      },
+      {
+       "mbid": "b10bbbfc-cf9e-42e0-be17-e2c3e1d2600d",
+       "nombre": "The Beatles",
+       "fin": 1970
+      },
+      {
+       "mbid": "3af51422-2d4d-484b-8c25-0f3b42255cc6",
+       "nombre": "Lucho Gatica",
+       "fin": 2018
+      },
+      {
+       "mbid": "650793b4-94f8-47fb-b6c9-752c94486b75",
+       "nombre": "Jimmy Fontana",
+       "fin": 2013
+      },
+      {
+       "mbid": "e9a4b76a-cf82-46f5-a166-e93473624189",
+       "nombre": "Gilbert Bécaud",
+       "fin": 2001
+      },
+      {
+       "mbid": "dc5531f9-e25d-4397-bb03-133f5f1d5ad9",
+       "nombre": "Richard Anthony",
+       "fin": 2015
+      },
+      {
+       "mbid": "52086001-fe0e-42ee-884e-49a0881bf8c8",
+       "nombre": "Trini Lopez",
+       "fin": 2020
+      },
+      {
+       "mbid": "5f264b87-d5f6-487d-aa3e-ae4c5f0c6fc9",
+       "nombre": "Charles Aznavour",
+       "fin": 2018
+      },
+      {
+       "mbid": "59b0f5da-cd35-4ec7-a4a8-74d7aa7948b7",
+       "nombre": "The Brothers Four"
+      },
+      {
+       "mbid": "f6596571-9ce2-4d79-8e92-fa8cfc181b91",
+       "nombre": "Mary Hopkin"
+      },
+      {
+       "mbid": "8521feb4-6704-43f2-9c9b-b80469f5f7de",
+       "nombre": "Barry Ryan",
+       "fin": 2021
+      },
+      {
+       "mbid": "73414ffa-27ce-4028-8c92-e2b11ae76a1d",
+       "nombre": "Los Brincos",
+       "fin": 2003
+      },
+      {
+       "mbid": "16963107-9288-43a2-946c-81de2f5eddfa",
+       "nombre": "Sandie Shaw"
+      },
+      {
+       "mbid": "4f55b7f3-8f70-482a-8596-d0d52bc0a4e6",
+       "nombre": "Pic-Nic",
+       "fin": 1969
+      },
+      {
+       "mbid": "b34cfe02-994d-40dc-854f-bf54a23dd405",
+       "nombre": "Raphael"
+      },
+      {
+       "mbid": "fcd2ce94-b3aa-40e1-b110-6ddf3d1fae50",
+       "nombre": "José Guardiola",
+       "fin": 2012
+      },
+      {
+       "mbid": "408b0c67-e71a-417e-87b1-24eef74e4108",
+       "nombre": "Karina"
+      },
+      {
+       "mbid": "fbe054ec-a143-4101-9e9e-64abc5ff5ac9",
+       "nombre": "Nat King Cole",
+       "fin": 1965
+      },
+      {
+       "mbid": "b5c2fdfc-d037-45b8-84f9-09ebb7ff8aa1",
+       "nombre": "Cliff Richard"
+      },
+      {
+       "mbid": "40e69149-45a7-4dab-8128-c5a4d9654eeb",
+       "nombre": "Petula Clark"
+      },
+      {
+       "mbid": "623d5f3f-3093-4711-881f-ed33eda10882",
+       "nombre": "The Archies",
+       "fin": 1973
+      },
+      {
+       "mbid": "a442b886-8a91-40bb-a370-91bb5d8ce537",
+       "nombre": "Alain Barrière",
+       "fin": 2019
+      },
+      {
+       "mbid": "1fe5f1ab-38c8-4b5e-866b-45499bd900e6",
+       "nombre": "Rita Pavone"
+      },
+      {
+       "mbid": "a56f5af0-3e87-4877-b68f-390f62903381",
+       "nombre": "Mina"
+      },
+      {
+       "mbid": "0d21b01f-21f2-419b-8d98-4158ba0c0aa4",
+       "nombre": "Four Tops"
+      },
+      {
+       "mbid": "57c6f649-6cde-48a7-8114-2a200247601a",
+       "nombre": "Tom Jones"
+      },
+      {
+       "mbid": "ebfc1398-8d96-47e3-82c3-f782abcdb13d",
+       "nombre": "The Beach Boys",
+       "fin": 2026
+      },
+      {
+       "mbid": "fa39bc82-9b27-4bbb-9425-d719a72e09ac",
+       "nombre": "Leonard Bernstein",
+       "fin": 1990
+      },
+      {
+       "mbid": "5fd6d882-1461-46f2-b82c-8d33c4084f10",
+       "nombre": "Gigliola Cinquetti"
+      },
+      {
+       "mbid": "d2a79d20-1304-47fd-a998-b4fe1ec78373",
+       "nombre": "Françoise Hardy",
+       "fin": 2024
+      },
+      {
+       "mbid": "9590b44e-6c1c-4b12-8afe-5975f3adf037",
+       "nombre": "Canarios",
+       "fin": 1974
+      },
+      {
+       "mbid": "26990fd0-f772-4ab1-a5fa-3ac1f2c02d1f",
+       "nombre": "Jacqueline Boyer"
+      },
+      {
+       "mbid": "ff82ff36-5d5a-41ce-b305-0ccdef9c4cdc",
+       "nombre": "Sylvie Vartan"
+      },
+      {
+       "mbid": "21dbcaa3-47ad-4c12-977c-66ddc891c938",
+       "nombre": "Juan & Junior",
+       "fin": 1969
+      },
+      {
+       "mbid": "1598ccda-b164-4bff-9821-f9ff5a8587a8",
+       "nombre": "Dalida",
+       "fin": 1987
+      },
+      {
+       "mbid": "4d8afa16-4018-4ca8-8b5e-ede8f9314562",
+       "nombre": "The Animals",
+       "fin": 1983
+      },
+      {
+       "mbid": "d2b50525-1111-4906-aab6-4553f035f679",
+       "nombre": "Adriano Celentano"
+      },
+      {
+       "mbid": "5bf05dd4-3ac1-4b8b-b9a1-163790d10192",
+       "nombre": "The Highwaymen",
+       "fin": 1964
+      },
+      {
+       "mbid": "b431af3f-9e97-4e6f-8a99-e90a90ae6de6",
+       "nombre": "Monna Bell",
+       "fin": 2008
+      },
+      {
+       "mbid": "c790ba4b-31ef-4669-a367-ba8794697e12",
+       "nombre": "Hervé Vilard"
+      },
+      {
+       "mbid": "5fcd7daf-25e1-47fd-9ba1-830b42708f84",
+       "nombre": "Connie Francis",
+       "fin": 2025
+      },
+      {
+       "mbid": "b8455e45-2313-4fd6-9fce-ee3fb2a173cd",
+       "nombre": "Antonio Prieto",
+       "fin": 2011
+      },
+      {
+       "mbid": "3e038574-7691-4941-9e81-d06aff92a49f",
+       "nombre": "Caterina Caselli"
+      },
+      {
+       "mbid": "d797e11e-f963-48f1-8076-67d5748cc5d6",
+       "nombre": "Massiel"
+      },
+      {
+       "mbid": "ad9a97da-84fc-4fc0-9869-0b0762f8dbaf",
+       "nombre": "Georgie Dann",
+       "fin": 2021
+      },
+      {
+       "mbid": "4c7f3ef8-446c-478b-9de8-0d5e3986c1f3",
+       "nombre": "Los Llopis"
+      }
+     ]
+    },
+    {
+     "id": "es-1970",
+     "nombre": "España, años 70",
+     "fuente": "Wikipedia: números uno",
+     "antigua": true,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "138fe36a-0888-40d2-9390-3d9be0d74f07",
+       "nombre": "Camilo Sesto",
+       "fin": 2019
+      },
+      {
+       "mbid": "258fec1f-718a-4eb2-8930-a77dbf697cac",
+       "nombre": "Manolo Otero",
+       "fin": 2011
+      },
+      {
+       "mbid": "57cb4257-9855-4a42-b1be-bfba1d9b520d",
+       "nombre": "Andy Williams",
+       "fin": 2012
+      },
+      {
+       "mbid": "98ad7a28-1949-4786-b1f6-4fa05b9b440c",
+       "nombre": "Miguel Bosé"
+      },
+      {
+       "mbid": "5403bf6e-bc1d-4e62-b31f-926a2bf66a14",
+       "nombre": "Boney M.",
+       "fin": 1986
+      },
+      {
+       "mbid": "593bb5a8-a093-431b-b78e-4d6213460980",
+       "nombre": "Riccardo Cocciante"
+      },
+      {
+       "mbid": "ce6b969a-86e1-4532-a42a-bff9a0a147de",
+       "nombre": "Sandro Giacobbe",
+       "fin": 2025
+      },
+      {
+       "mbid": "2b5e746c-f565-4a29-9fae-ed1d914e9070",
+       "nombre": "Nino Bravo",
+       "fin": 1973
+      },
+      {
+       "mbid": "323315f1-a508-4ff8-901b-83edef85a163",
+       "nombre": "Pop Tops",
+       "fin": 1974
+      },
+      {
+       "mbid": "af8aa2b0-6c8d-494e-8d38-be7e2d377973",
+       "nombre": "Lolita Flores"
+      },
+      {
+       "mbid": "76dffaaa-57c7-4b86-8ea1-bcf351dc950c",
+       "nombre": "Umberto Tozzi"
+      },
+      {
+       "mbid": "e43f8c07-2d2e-47fd-8279-dc0e9880882c",
+       "nombre": "Roberto Carlos"
+      },
+      {
+       "mbid": "327a9b38-0817-4cce-858e-84ce8f56864b",
+       "nombre": "Jeanette"
+      },
+      {
+       "mbid": "364f3cef-442b-4182-ae78-4e7e79683c24",
+       "nombre": "Albert Hammond"
+      },
+      {
+       "mbid": "2c16cb3f-e85f-4158-889f-ffc038f5792d",
+       "nombre": "Suzi Quatro"
+      },
+      {
+       "mbid": "8b399704-17f4-4001-943b-1d2b848940aa",
+       "nombre": "Shocking Blue",
+       "fin": 1974
+      },
+      {
+       "mbid": "3c004c98-aab6-4b63-a2df-e07c98e73b0a",
+       "nombre": "José Feliciano"
+      },
+      {
+       "mbid": "3be4099e-f180-4038-af84-ae18a09eab02",
+       "nombre": "Julio Iglesias"
+      },
+      {
+       "mbid": "94f4c61e-5cf3-4cba-ab3e-9bd5be99f6ab",
+       "nombre": "John Travolta"
+      },
+      {
+       "mbid": "10ccb5d8-f9d5-4954-9441-3419b522a214",
+       "nombre": "Olivia Newton‐John",
+       "fin": 2022
+      },
+      {
+       "mbid": "e9c8cad5-d9e2-4e64-9b4f-44cb5bc80701",
+       "nombre": "Víctor Manuel"
+      },
+      {
+       "mbid": "a35237a0-4f47-40a6-b6f3-1e786db23402",
+       "nombre": "Rod Stewart"
+      },
+      {
+       "mbid": "dc8633d7-f4e8-4017-b037-8fd154fc8f00",
+       "nombre": "Mari Trini",
+       "fin": 2009
+      },
+      {
+       "mbid": "cc9892a1-ab06-4a60-acee-fda7a04b986c",
+       "nombre": "Bimbo Jet"
+      },
+      {
+       "mbid": "ba550d0e-adac-4864-b88b-407cab5e76af",
+       "nombre": "Paul McCartney"
+      },
+      {
+       "mbid": "e5dd4cdf-8588-4f10-b06e-77e1d2472b60",
+       "nombre": "Silver Convention",
+       "fin": 1979
+      },
+      {
+       "mbid": "8c92cef7-52ae-49cd-bf5d-97078a977d58",
+       "nombre": "Love Unlimited Orchestra",
+       "fin": 1983
+      },
+      {
+       "mbid": "9c2f1f4c-8e54-4ba8-8904-9c1edb33c739",
+       "nombre": "Mocedades"
+      },
+      {
+       "mbid": "bd013a43-a262-4658-a372-b75ddba236b4",
+       "nombre": "George McCrae"
+      },
+      {
+       "mbid": "b3fa1a75-d947-4f32-9f5d-dc72d7438afa",
+       "nombre": "Demis Roussos",
+       "fin": 2015
+      },
+      {
+       "mbid": "d9581fbb-e1d1-4353-b2b8-033ddaf4f40c",
+       "nombre": "Brotherhood of Man"
+      },
+      {
+       "mbid": "77cc643d-8e35-45e0-ae52-a8cf1e38f87a",
+       "nombre": "Patrick Hernandez"
+      },
+      {
+       "mbid": "8a73a191-3306-4350-83ca-58e53937e9ff",
+       "nombre": "María Ostiz"
+      },
+      {
+       "mbid": "02390d49-c321-479b-b6f4-cd76f32fb887",
+       "nombre": "The Manhattan Transfer",
+       "fin": 2023
+      },
+      {
+       "mbid": "623d5f3f-3093-4711-881f-ed33eda10882",
+       "nombre": "The Archies",
+       "fin": 1973
+      },
+      {
+       "mbid": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+       "nombre": "Elton John"
+      },
+      {
+       "mbid": "ccb4d559-44f9-4927-9cf3-cd1530cc5bcc",
+       "nombre": "Kiki Dee"
+      },
+      {
+       "mbid": "6d8fb494-7876-4bee-8811-bd96f1f964ce",
+       "nombre": "Cherry Laine",
+       "fin": 1997
+      },
+      {
+       "mbid": "42a8f507-8412-4611-854f-926571049fa0",
+       "nombre": "George Harrison",
+       "fin": 2001
+      },
+      {
+       "mbid": "a8c04224-d8a9-49ac-8eed-f57019f24ef8",
+       "nombre": "Juan Bau"
+      },
+      {
+       "mbid": "f0226ffb-5d61-43f7-b77f-59131f89fba0",
+       "nombre": "Miguel Gallardo",
+       "fin": 2005
+      },
+      {
+       "mbid": "e96c89d3-b013-48c2-96a6-da06d2eda534",
+       "nombre": "Middle of the Road"
+      },
+      {
+       "mbid": "0baceb7b-6237-48c4-9550-3a02e9a71f44",
+       "nombre": "Richard Clayderman"
+      },
+      {
+       "mbid": "bf0f7e29-dfe1-416c-b5c6-f9ebc19ea810",
+       "nombre": "Bee Gees",
+       "fin": 2003
+      },
+      {
+       "mbid": "3f5be744-e867-42fb-8913-5fd69e4099b5",
+       "nombre": "Chicago"
+      },
+      {
+       "mbid": "b904d624-9e05-4398-8f4f-88fbcf022f79",
+       "nombre": "Barry White",
+       "fin": 2003
+      },
+      {
+       "mbid": "fa737b46-90a1-4e68-93a0-6425bbaa353e",
+       "nombre": "Tony Christie"
+      },
+      {
+       "mbid": "d99a6247-94ab-4685-87df-572ba6ef44b7",
+       "nombre": "Mungo Jerry"
+      },
+      {
+       "mbid": "5d02f264-e225-41ff-83f7-d9b1f0b1874a",
+       "nombre": "Simon & Garfunkel",
+       "fin": 1970
+      },
+      {
+       "mbid": "0aa8294b-6332-4b65-b677-e3a1f8591d3b",
+       "nombre": "Bonnie Tyler",
+       "fin": 2026
+      }
+     ]
+    },
+    {
+     "id": "es-1980",
+     "nombre": "España, años 80",
+     "fuente": "Wikipedia: números uno",
+     "antigua": true,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "0579e174-f377-4fbb-a3bf-db7ddc7aabb1",
+       "nombre": "Fangoria"
+      },
+      {
+       "mbid": "3be4099e-f180-4038-af84-ae18a09eab02",
+       "nombre": "Julio Iglesias"
+      },
+      {
+       "mbid": "7696c8a8-f971-4b8a-820e-b8bd922bfa57",
+       "nombre": "The Communards",
+       "fin": 1988
+      },
+      {
+       "mbid": "e9c8cad5-d9e2-4e64-9b4f-44cb5bc80701",
+       "nombre": "Víctor Manuel"
+      },
+      {
+       "mbid": "b9a23705-56e8-4fb6-9543-7f43ab62eac7",
+       "nombre": "Desireless"
+      },
+      {
+       "mbid": "bc5e04ab-51fe-4364-ac78-54b657ea2848",
+       "nombre": "Kaoma"
+      },
+      {
+       "mbid": "1ee18fb3-18a6-4c7f-8ba0-bc41cdd0462e",
+       "nombre": "Stevie Wonder"
+      },
+      {
+       "mbid": "f27ec8db-af05-4f36-916e-3d57f91ecf5e",
+       "nombre": "Michael Jackson",
+       "fin": 2009
+      },
+      {
+       "mbid": "ccfe7a3c-1a45-4984-a8d0-644549cefe61",
+       "nombre": "Europe"
+      },
+      {
+       "mbid": "79239441-bfd5-4981-a70c-55c3f15c1287",
+       "nombre": "Madonna"
+      },
+      {
+       "mbid": "f8dff62b-2cc1-4ce9-8def-05a45421f3fe",
+       "nombre": "Ana Belén"
+      },
+      {
+       "mbid": "3be5dee4-5fa6-45a5-97c2-98914580bafa",
+       "nombre": "Mecano",
+       "fin": 1998
+      },
+      {
+       "mbid": "1ade789e-c133-43f3-8a92-ec69a30acb85",
+       "nombre": "Opus",
+       "fin": 2021
+      },
+      {
+       "mbid": "81435053-e1a2-48a4-adfd-e89f310c7b38",
+       "nombre": "Culture Club"
+      },
+      {
+       "mbid": "a203c2a4-682c-4d72-bc4e-4c61a4250245",
+       "nombre": "Glenn Medeiros"
+      },
+      {
+       "mbid": "2f9a4b9e-e36d-42a5-be45-0ba00a2c2409",
+       "nombre": "F.R. David"
+      },
+      {
+       "mbid": "be540c02-7898-4b79-9acc-c8122c7d9e83",
+       "nombre": "Pet Shop Boys"
+      },
+      {
+       "mbid": "3fa354b6-aaba-4bb7-99ca-78a843047b4f",
+       "nombre": "Nikka Costa"
+      },
+      {
+       "mbid": "3cb25fb2-5547-4b05-adec-1a5e37830d46",
+       "nombre": "Lionel Richie"
+      },
+      {
+       "mbid": "d3b2711f-2baa-441a-be95-14945ca7e6ea",
+       "nombre": "Roxette"
+      },
+      {
+       "mbid": "9c2f1f4c-8e54-4ba8-8904-9c1edb33c739",
+       "nombre": "Mocedades"
+      },
+      {
+       "mbid": "ba550d0e-adac-4864-b88b-407cab5e76af",
+       "nombre": "Paul McCartney"
+      },
+      {
+       "mbid": "98ad7a28-1949-4786-b1f6-4fa05b9b440c",
+       "nombre": "Miguel Bosé"
+      },
+      {
+       "mbid": "f0924425-e054-4e98-97e8-0f4be5ea89c3",
+       "nombre": "Tino Casal",
+       "fin": 1991
+      },
+      {
+       "mbid": "6d072aa8-c851-49c5-92f9-cbca05f4bed9",
+       "nombre": "Orchestral Manoeuvres in the Dark"
+      },
+      {
+       "mbid": "5827a0a1-7e72-427a-8f75-0eb920986f3a",
+       "nombre": "Gary Low"
+      },
+      {
+       "mbid": "0a92c550-20c7-43bc-98ed-777e13c54dff",
+       "nombre": "Jennifer Rush"
+      },
+      {
+       "mbid": "42ca42ca-51c2-4e6a-8e0b-6f9237533a45",
+       "nombre": "Stars on 45",
+       "fin": 1987
+      },
+      {
+       "mbid": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+       "nombre": "Irene Cara",
+       "fin": 2022
+      },
+      {
+       "mbid": "b0d037e8-00c8-4e37-aeec-58422ed345aa",
+       "nombre": "Ivana Spagna"
+      },
+      {
+       "mbid": "db92a151-1ac2-438b-bc43-b82e149ddd50",
+       "nombre": "Rick Astley"
+      },
+      {
+       "mbid": "72c536dc-7137-4477-a521-567eeb840fa8",
+       "nombre": "Bob Dylan"
+      },
+      {
+       "mbid": "20278bbd-271a-4a1c-b6fd-43a13d43203d",
+       "nombre": "The Buggles",
+       "fin": 1981
+      },
+      {
+       "mbid": "215394ba-3d0c-4b57-b284-ec5bb4a5ad25",
+       "nombre": "Gilbert O’Sullivan"
+      },
+      {
+       "mbid": "103e0762-b111-4fb5-8920-916e3ecd4d67",
+       "nombre": "Video Kids"
+      },
+      {
+       "mbid": "96b1d906-0fda-406d-beb6-19c6758998df",
+       "nombre": "Robert Palmer",
+       "fin": 2003
+      },
+      {
+       "mbid": "f31ec2ac-9071-4306-acd1-d2c8321033b5",
+       "nombre": "The Bangles"
+      },
+      {
+       "mbid": "86845ceb-170e-4bc2-9006-cb360867d04b",
+       "nombre": "José Luis Perales"
+      },
+      {
+       "mbid": "a1684a49-feaa-4150-b758-d9412fc59f12",
+       "nombre": "Mike Oldfield"
+      },
+      {
+       "mbid": "ade10104-f5a1-4483-bfb4-806b8f775a4f",
+       "nombre": "Ryan Paris"
+      },
+      {
+       "mbid": "f98711e5-06f7-43ed-8239-da0f61a9c460",
+       "nombre": "The Alan Parsons Project",
+       "fin": 1990
+      },
+      {
+       "mbid": "f4038a4a-77af-4363-a2a8-5d847bb7f1ba",
+       "nombre": "Imagination"
+      },
+      {
+       "mbid": "2b9967c7-3246-4658-a561-ded5408dd9af",
+       "nombre": "Los Lobos"
+      },
+      {
+       "mbid": "8db89d52-afb2-41c2-8c4a-7f6d4e2451c5",
+       "nombre": "Iván"
+      },
+      {
+       "mbid": "56cd15a1-0d74-438b-8244-c96ffe1cae03",
+       "nombre": "Barbra Streisand"
+      },
+      {
+       "mbid": "0c502791-4ee9-4c5f-9696-0602b721ff3b",
+       "nombre": "Electric Light Orchestra",
+       "fin": 2025
+      },
+      {
+       "mbid": "4497e200-6f1d-4e30-88e1-2566ef34085c",
+       "nombre": "Paloma San Basilio"
+      },
+      {
+       "mbid": "4d5447d7-c61c-4120-ba1b-d7f471d385b9",
+       "nombre": "John Lennon",
+       "fin": 1980
+      },
+      {
+       "mbid": "70248960-cb53-4ea4-943a-edb18f7d336f",
+       "nombre": "Bruce Springsteen"
+      },
+      {
+       "mbid": "1d46cb3a-8071-45ba-855e-74e3cff20974",
+       "nombre": "Deacon Blue"
+      }
+     ]
+    },
+    {
+     "id": "es-1990",
+     "nombre": "España, años 90",
+     "fuente": "Wikipedia: números uno",
+     "antigua": true,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "f27ec8db-af05-4f36-916e-3d57f91ecf5e",
+       "nombre": "Michael Jackson",
+       "fin": 2009
+      },
+      {
+       "mbid": "79239441-bfd5-4981-a70c-55c3f15c1287",
+       "nombre": "Madonna"
+      },
+      {
+       "mbid": "8538e728-ca0b-4321-b7e5-cff6565dd4c0",
+       "nombre": "Depeche Mode"
+      },
+      {
+       "mbid": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+       "nombre": "Elton John"
+      },
+      {
+       "mbid": "94f4c61e-5cf3-4cba-ab3e-9bd5be99f6ab",
+       "nombre": "John Travolta"
+      },
+      {
+       "mbid": "10ccb5d8-f9d5-4954-9441-3419b522a214",
+       "nombre": "Olivia Newton‐John",
+       "fin": 2022
+      },
+      {
+       "mbid": "64f9c914-74a0-4f6b-8589-6261851b0ab9",
+       "nombre": "Lou Bega"
+      },
+      {
+       "mbid": "ccb8f30e-4d71-40c4-8b1d-846dafe73e2c",
+       "nombre": "George Michael",
+       "fin": 2016
+      },
+      {
+       "mbid": "bba7d3bb-3dee-4753-b435-862d052868e0",
+       "nombre": "Chimo Bayo"
+      },
+      {
+       "mbid": "930c86d4-1ed0-4ec0-bcf1-fea7fb7e091a",
+       "nombre": "Londonbeat"
+      },
+      {
+       "mbid": "b72bd66f-178f-4c86-b625-a077408140eb",
+       "nombre": "Whigfield"
+      },
+      {
+       "mbid": "bfcc6d75-a6a5-4bc6-8282-47aec8531818",
+       "nombre": "Cher"
+      },
+      {
+       "mbid": "2f569e60-0a1b-4fb9-95a4-3dc1525d1aad",
+       "nombre": "Backstreet Boys"
+      },
+      {
+       "mbid": "136dd883-5a23-4b75-8079-0cd658d76ba1",
+       "nombre": "Double You"
+      },
+      {
+       "mbid": "cf07508b-4762-4650-990a-23376e023f55",
+       "nombre": "Xuxa"
+      },
+      {
+       "mbid": "f1d1df24-91af-4d27-83a4-9b4ad29b37eb",
+       "nombre": "Enigma"
+      },
+      {
+       "mbid": "0307edfc-437c-4b48-8700-80680e66a228",
+       "nombre": "Whitney Houston",
+       "fin": 2012
+      },
+      {
+       "mbid": "9904bde1-04a7-41cf-a2a3-d09a42445145",
+       "nombre": "Scatman John",
+       "fin": 1999
+      },
+      {
+       "mbid": "a663d7d0-754b-40e2-9ea3-3c6c39fd5937",
+       "nombre": "DJ Jazzy Jeff & the Fresh Prince",
+       "fin": 1994
+      },
+      {
+       "mbid": "f75752c9-73a3-4f3e-8477-a42cd9629ec5",
+       "nombre": "Rosana"
+      },
+      {
+       "mbid": "b202beb7-99bd-47e7-8b72-195c8d72ebdd",
+       "nombre": "Christina Aguilera"
+      },
+      {
+       "mbid": "244f9821-c21b-4c82-abfc-c9c82199ec19",
+       "nombre": "Jordy"
+      },
+      {
+       "mbid": "cd23732d-ffd2-444e-8884-53475d7ac7d9",
+       "nombre": "Snap!"
+      },
+      {
+       "mbid": "a15988bf-2d7d-4576-9405-2352873bc5a4",
+       "nombre": "Jam & Spoon",
+       "fin": 2006
+      },
+      {
+       "mbid": "a27e4059-26ed-4b5a-986b-824d520cd1e2",
+       "nombre": "Plavka"
+      },
+      {
+       "mbid": "847e8a0c-cc20-4213-9e16-975515c2a926",
+       "nombre": "Céline Dion"
+      },
+      {
+       "mbid": "3be5dee4-5fa6-45a5-97c2-98914580bafa",
+       "nombre": "Mecano",
+       "fin": 1998
+      },
+      {
+       "mbid": "db4624cf-0e44-481e-a9dc-2142b833ec2f",
+       "nombre": "Robbie Williams"
+      },
+      {
+       "mbid": "6be2828f-6c0d-4059-99d4-fa18acf1a296",
+       "nombre": "Janet Jackson"
+      },
+      {
+       "mbid": "c999fc02-ab9a-4f4c-a0e7-98ff8325ffb5",
+       "nombre": "Gary Barlow"
+      },
+      {
+       "mbid": "35f866dc-c061-48ba-8157-cf2e0eac4857",
+       "nombre": "Enrique Iglesias"
+      },
+      {
+       "mbid": "bc6c4055-043d-4987-b6bd-4d4298284dff",
+       "nombre": "Big Mountain"
+      },
+      {
+       "mbid": "48461bda-7e92-46f3-aab4-f5cfb787b376",
+       "nombre": "The Outhere Brothers"
+      },
+      {
+       "mbid": "cabb4fcf-4067-4ba5-908d-76ee66fcf0c6",
+       "nombre": "Diddy"
+      },
+      {
+       "mbid": "ebcd0bad-75ef-4203-b7b3-7af38a9ef198",
+       "nombre": "Faith Evans"
+      },
+      {
+       "mbid": "726185da-171b-4e80-b821-2eac5acef6ed",
+       "nombre": "Sin With Sebastian"
+      },
+      {
+       "mbid": "9132d515-dc0e-4494-85ae-20f06eed14f9",
+       "nombre": "112"
+      },
+      {
+       "mbid": "eeb1195b-f213-4ce1-b28c-8565211f8e43",
+       "nombre": "Guns N’ Roses"
+      },
+      {
+       "mbid": "9047fd95-770f-4a8a-a6e3-3b071a882e4d",
+       "nombre": "Bunbury"
+      },
+      {
+       "mbid": "fc8e4da5-8a8c-4c7c-b999-2a9b7a093037",
+       "nombre": "Jive Bunny & the Mastermixers"
+      },
+      {
+       "mbid": "62173ce5-37ef-41b1-86cd-45401a8955fc",
+       "nombre": "Technotronic",
+       "fin": 2000
+      },
+      {
+       "mbid": "60530915-9371-4b16-bc31-5c4456317ae0",
+       "nombre": "Natalie Imbruglia"
+      },
+      {
+       "mbid": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+       "nombre": "Nirvana",
+       "fin": 1994
+      },
+      {
+       "mbid": "e83144dd-bb95-49fe-b1dd-00bab25cca9e",
+       "nombre": "Robert Miles",
+       "fin": 2017
+      },
+      {
+       "mbid": "70248960-cb53-4ea4-943a-edb18f7d336f",
+       "nombre": "Bruce Springsteen"
+      },
+      {
+       "mbid": "24d2505b-388c-46cc-8a64-48223ea6d78d",
+       "nombre": "Take That"
+      },
+      {
+       "mbid": "515b236c-cce1-4dc2-aedd-50de7b1736e2",
+       "nombre": "2 Unlimited"
+      },
+      {
+       "mbid": "d4a1404d-e00c-4bac-b3ba-e3557f6468d6",
+       "nombre": "Ace of Base"
+      },
+      {
+       "mbid": "3ab7295a-54ac-40e8-b1b2-3d110a143550",
+       "nombre": "Eros Ramazzotti"
+      },
+      {
+       "mbid": "70ea63ea-70dc-4b63-951a-2c249d2b3b0a",
+       "nombre": "Ricky Martin"
+      }
+     ]
+    },
+    {
+     "id": "es-2000",
+     "nombre": "España, años 2000",
+     "fuente": "Wikipedia: números uno",
+     "antigua": true,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "6781af9a-175c-4b27-917d-da89060aa15d",
+       "nombre": "Marta Sánchez"
+      },
+      {
+       "mbid": "bbad030f-bf55-4fc2-a643-248708e72f22",
+       "nombre": "Carlos Baute"
+      },
+      {
+       "mbid": "79239441-bfd5-4981-a70c-55c3f15c1287",
+       "nombre": "Madonna"
+      },
+      {
+       "mbid": "b32ffdbf-87d8-4182-babc-88b566ee5a31",
+       "nombre": "Mónica Naranjo"
+      },
+      {
+       "mbid": "a3cb23fc-acd3-4ce0-8f36-1e5aa6a18432",
+       "nombre": "U2"
+      },
+      {
+       "mbid": "5c6f6348-15b5-4eb5-a8ae-d8a3ee3354a1",
+       "nombre": "Las Ketchup"
+      },
+      {
+       "mbid": "0579e174-f377-4fbb-a3bf-db7ddc7aabb1",
+       "nombre": "Fangoria"
+      },
+      {
+       "mbid": "8538e728-ca0b-4321-b7e5-cff6565dd4c0",
+       "nombre": "Depeche Mode"
+      },
+      {
+       "mbid": "d262ea27-3ffe-40f7-b922-85c42d625e67",
+       "nombre": "Pitbull"
+      },
+      {
+       "mbid": "1946a82a-f927-40c2-8235-38d64f50d043",
+       "nombre": "The Chemical Brothers"
+      },
+      {
+       "mbid": "95c8b6b7-1e24-4987-804c-024f6b05cd91",
+       "nombre": "David Bisbal"
+      },
+      {
+       "mbid": "69ee3720-a7cb-4402-b48d-a02c366f2bcf",
+       "nombre": "The Cure"
+      },
+      {
+       "mbid": "e5cbbd69-7996-4b9b-a32d-936630fb2700",
+       "nombre": "Miguel Ángel Muñoz"
+      },
+      {
+       "mbid": "ca891d65-d9b0-4258-89f7-e6ba29d83767",
+       "nombre": "Iron Maiden"
+      },
+      {
+       "mbid": "6f28b158-4d1a-4f31-9339-7f381e3c4ee1",
+       "nombre": "Los Planetas"
+      },
+      {
+       "mbid": "327e24c0-95b4-4754-b509-108dc7f8abfa",
+       "nombre": "Chayanne"
+      },
+      {
+       "mbid": "2fddb92d-24b2-46a5-bf28-3aed46f4684c",
+       "nombre": "Kylie Minogue"
+      },
+      {
+       "mbid": "bf24ca37-25f4-4e34-9aec-460b94364cfc",
+       "nombre": "Shakira"
+      },
+      {
+       "mbid": "9bacf78f-9132-43da-8873-8a9eb49da0e9",
+       "nombre": "Alejandro Sanz"
+      },
+      {
+       "mbid": "3df914b9-e0bc-493c-875a-c412f84ecdad",
+       "nombre": "Crazy Frog"
+      },
+      {
+       "mbid": "e194045c-6fa4-4508-b9a9-dc928665308f",
+       "nombre": "Manuel Carrasco"
+      },
+      {
+       "mbid": "ba340d34-dbe4-4624-8f0c-53460e7f5325",
+       "nombre": "Malú"
+      },
+      {
+       "mbid": "35f866dc-c061-48ba-8157-cf2e0eac4857",
+       "nombre": "Enrique Iglesias"
+      },
+      {
+       "mbid": "f4d5cc07-3bc9-4836-9b15-88a08359bc63",
+       "nombre": "P!nk"
+      },
+      {
+       "mbid": "25b509ef-48ad-461b-a0bc-94cdddb8c919",
+       "nombre": "Melanie C"
+      },
+      {
+       "mbid": "49fc7e46-5441-4b7e-996a-12dddf22a632",
+       "nombre": "Estopa"
+      },
+      {
+       "mbid": "fa8cbf71-787c-41f2-92b9-7876c1e656f3",
+       "nombre": "Yurena"
+      },
+      {
+       "mbid": "9047fd95-770f-4a8a-a6e3-3b071a882e4d",
+       "nombre": "Bunbury"
+      },
+      {
+       "mbid": "47a40555-4df7-41f5-a4a5-6033b198a3e3",
+       "nombre": "Reincidentes"
+      },
+      {
+       "mbid": "b202beb7-99bd-47e7-8b72-195c8d72ebdd",
+       "nombre": "Christina Aguilera"
+      },
+      {
+       "mbid": "f27ec8db-af05-4f36-916e-3d57f91ecf5e",
+       "nombre": "Michael Jackson",
+       "fin": 2009
+      },
+      {
+       "mbid": "7a519099-d4c8-46c8-805b-214dab0e58a2",
+       "nombre": "Amaral"
+      },
+      {
+       "mbid": "ccb8f30e-4d71-40c4-8b1d-846dafe73e2c",
+       "nombre": "George Michael",
+       "fin": 2016
+      },
+      {
+       "mbid": "7570a0dd-5a67-401b-b19a-261eee01a284",
+       "nombre": "Manu Chao"
+      },
+      {
+       "mbid": "05759f85-f2a2-4468-9cb9-d9223232788a",
+       "nombre": "Raúl"
+      },
+      {
+       "mbid": "5dcdb5eb-cb72-4e6e-9e63-b7bace604965",
+       "nombre": "Bon Jovi"
+      },
+      {
+       "mbid": "084308bd-1654-436f-ba03-df6697104e19",
+       "nombre": "Green Day"
+      },
+      {
+       "mbid": "f4857fb9-e255-4dc6-bd01-e4ca7cc68544",
+       "nombre": "Jamiroquai"
+      },
+      {
+       "mbid": "7c20f558-d664-42bd-b6f1-81acf9dbb72d",
+       "nombre": "t.A.T.u.",
+       "fin": 2011
+      },
+      {
+       "mbid": "333108c3-f3e7-4cc3-9e84-68acdafb0679",
+       "nombre": "Astrud",
+       "fin": 2011
+      },
+      {
+       "mbid": "f0602f55-1770-483d-89bd-4bae0d0ac086",
+       "nombre": "Jennifer Lopez"
+      },
+      {
+       "mbid": "65f4f0c5-ef9e-490c-aee3-909e7ae6b2ab",
+       "nombre": "Metallica"
+      },
+      {
+       "mbid": "537ad152-3d35-4b64-9612-e348510da71a",
+       "nombre": "El Sueño de Morfeo"
+      },
+      {
+       "mbid": "b5ee8e66-aa18-4fe1-a702-e80ae117b8bd",
+       "nombre": "Gypsy Teens"
+      },
+      {
+       "mbid": "43706fe2-bf24-4b1b-8d0b-28f8439b3d55",
+       "nombre": "Violadores del Verso"
+      },
+      {
+       "mbid": "b2dbfc09-b332-408b-a235-1850e41971c5",
+       "nombre": "Bloodhound Gang"
+      },
+      {
+       "mbid": "a344d1d3-bc5e-4a59-95f1-814999d009ac",
+       "nombre": "Alizée"
+      },
+      {
+       "mbid": "d3b2bec4-b70e-460e-b433-a865ceac2de8",
+       "nombre": "Anastacia"
+      },
+      {
+       "mbid": "e49f69da-17d5-4c5c-bac0-dadcb0e588f5",
+       "nombre": "Mark Knopfler"
+      },
+      {
+       "mbid": "00a9f935-ba93-4fc8-a33a-993abe9c936b",
+       "nombre": "Nightwish"
+      }
+     ]
+    },
+    {
+     "id": "es-2010",
+     "nombre": "España, años 2010",
+     "fuente": "Wikipedia: números uno",
+     "antigua": false,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "bf24ca37-25f4-4e34-9aec-460b94364cfc",
+       "nombre": "Shakira"
+      },
+      {
+       "mbid": "35f866dc-c061-48ba-8157-cf2e0eac4857",
+       "nombre": "Enrique Iglesias"
+      },
+      {
+       "mbid": "2f522f5c-111c-4ce8-8bd0-d82e97c227ad",
+       "nombre": "Daddy Yankee"
+      },
+      {
+       "mbid": "d68fda90-ab8d-4799-be56-317ba4ae700f",
+       "nombre": "Luis Fonsi"
+      },
+      {
+       "mbid": "f0602f55-1770-483d-89bd-4bae0d0ac086",
+       "nombre": "Jennifer Lopez"
+      },
+      {
+       "mbid": "5bdeb32d-56a5-4b6d-a768-264101fa0a0a",
+       "nombre": "J Balvin"
+      },
+      {
+       "mbid": "e0140a67-e4d1-4f13-8a01-364355bee46e",
+       "nombre": "Justin Bieber"
+      },
+      {
+       "mbid": "c458e9dc-e0d5-45ea-9e83-f9d0395f030d",
+       "nombre": "Nicky Jam"
+      },
+      {
+       "mbid": "c85cfd6b-b1e9-4a50-bd55-eb725f04f7d5",
+       "nombre": "Avicii",
+       "fin": 2018
+      },
+      {
+       "mbid": "c62936e1-7f2a-4c99-b09b-a5bc85d6c1f3",
+       "nombre": "Pablo Alborán"
+      },
+      {
+       "mbid": "35e53195-f6e1-40bc-a3ae-62b1900ee199",
+       "nombre": "Gente de Zona"
+      },
+      {
+       "mbid": "6d00cc0d-2027-41d4-be9f-13770037354b",
+       "nombre": "Michel Teló"
+      },
+      {
+       "mbid": "afb680f2-b6eb-4cd7-a70b-a63b25c763d5",
+       "nombre": "Bruno Mars"
+      },
+      {
+       "mbid": "a099c890-79b2-4afe-a1d8-fad36c489063",
+       "nombre": "Cali y El Dandee"
+      },
+      {
+       "mbid": "0ab49580-c84f-44d4-875f-d83760ea2cfe",
+       "nombre": "Maroon 5"
+      },
+      {
+       "mbid": "ac367c2e-7783-41e5-a184-131da6b0c166",
+       "nombre": "Carlos Vives"
+      },
+      {
+       "mbid": "f99b7d67-4e63-4678-aa66-4c6ac0f7d24a",
+       "nombre": "PSY"
+      },
+      {
+       "mbid": "cc2c9c3c-b7bc-4b8b-84d8-4fbd8779e493",
+       "nombre": "Adele"
+      },
+      {
+       "mbid": "650e7db6-b795-4eb5-a702-5ea2fc46c848",
+       "nombre": "Lady Gaga"
+      },
+      {
+       "mbid": "8b0f05ce-354e-4121-9e0b-8b4732ea844f",
+       "nombre": "Juanes"
+      },
+      {
+       "mbid": "6a6eea03-b435-446c-bab1-312b45580aee",
+       "nombre": "Wisin"
+      },
+      {
+       "mbid": "f2651b63-a44d-4d1d-ba64-d981d971ecd1",
+       "nombre": "Ozuna"
+      },
+      {
+       "mbid": "25607613-aceb-445a-8519-83a2ee0f8402",
+       "nombre": "Marc Anthony"
+      },
+      {
+       "mbid": "faf4cefb-036c-4c88-b93a-5b03dd0a0e6b",
+       "nombre": "Demi Lovato"
+      },
+      {
+       "mbid": "95c8b6b7-1e24-4987-804c-024f6b05cd91",
+       "nombre": "David Bisbal"
+      },
+      {
+       "mbid": "25be91ac-7d7c-441f-a7d2-98e35d642e4c",
+       "nombre": "Natti Natasha"
+      },
+      {
+       "mbid": "fe2d4768-80a4-4a00-b606-4872b6996a6a",
+       "nombre": "Juan Magán"
+      },
+      {
+       "mbid": "73e5e69d-3554-40d8-8516-00cb38737a1c",
+       "nombre": "Rihanna"
+      },
+      {
+       "mbid": "c765e9e5-85b7-488a-86d5-fe8d8d8e9aa5",
+       "nombre": "Pablo López"
+      },
+      {
+       "mbid": "7e9bd05a-117f-4cce-87bc-e011527a8b18",
+       "nombre": "MILEY"
+      },
+      {
+       "mbid": "b8a7c51f-362c-4dcb-a259-bc6e0095f0a6",
+       "nombre": "Ed Sheeran"
+      },
+      {
+       "mbid": "f4d5cc07-3bc9-4836-9b15-88a08359bc63",
+       "nombre": "P!nk"
+      },
+      {
+       "mbid": "25f3abd9-63b5-471a-bd25-feb9672dfa11",
+       "nombre": "ROSALÍA"
+      },
+      {
+       "mbid": "afbdfac9-2955-4404-ae22-c08bf1c1b51e",
+       "nombre": "Don Omar"
+      },
+      {
+       "mbid": "9d93fcb8-f66a-4576-9bdc-04dd4a1b27c6",
+       "nombre": "Lucenzo"
+      },
+      {
+       "mbid": "6f6fd596-76e0-4b82-aa37-f558ac2d337b",
+       "nombre": "Gotye"
+      },
+      {
+       "mbid": "86d61837-890c-4d04-aeec-30d70ad77298",
+       "nombre": "Melendi"
+      },
+      {
+       "mbid": "49fc7e46-5441-4b7e-996a-12dddf22a632",
+       "nombre": "Estopa"
+      },
+      {
+       "mbid": "b0e4bc50-3062-4d31-afad-def6a6b7a8e9",
+       "nombre": "Alan Walker"
+      },
+      {
+       "mbid": "eb90c8b8-d733-4c14-a293-105c3d1ba9b3",
+       "nombre": "Becky G"
+      },
+      {
+       "mbid": "163218c2-9e0f-4d2d-aecb-ebbdef6aab70",
+       "nombre": "Robin Schulz"
+      },
+      {
+       "mbid": "afd6e960-0e48-444d-b65d-99e85cae90ba",
+       "nombre": "Willy William"
+      },
+      {
+       "mbid": "9bacf78f-9132-43da-8873-8a9eb49da0e9",
+       "nombre": "Alejandro Sanz"
+      },
+      {
+       "mbid": "31445b1e-96f3-4c7f-84ec-dd02e647e690",
+       "nombre": "DJ Snake"
+      },
+      {
+       "mbid": "cdfa25d4-b9fa-4e99-a163-18fddf7d514f",
+       "nombre": "Descemer Bueno"
+      },
+      {
+       "mbid": "664f5669-a550-49fc-a38c-951594ddc9a4",
+       "nombre": "Morat"
+      },
+      {
+       "mbid": "2c35e6ad-3046-46cf-bbe3-dc112870cc86",
+       "nombre": "Tacabro"
+      },
+      {
+       "mbid": "ebee61b4-bbdd-4087-9bcb-d5aa099088ec",
+       "nombre": "James Blunt"
+      },
+      {
+       "mbid": "302bd7b9-d012-4360-897a-93b00c855680",
+       "nombre": "David Guetta"
+      },
+      {
+       "mbid": "dacc2d64-7e59-42a8-87a9-10c53919aff2",
+       "nombre": "Clean Bandit"
+      }
+     ]
+    },
+    {
+     "id": "es-2020",
+     "nombre": "España, años 2020",
+     "fuente": "Wikipedia: números uno",
+     "antigua": false,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "de22adae-f8ac-414f-b653-b0162611bd60",
+       "nombre": "KAROL G"
+      },
+      {
+       "mbid": "197b70c7-8910-4030-ad03-632d82aa40e3",
+       "nombre": "Rauw Alejandro"
+      },
+      {
+       "mbid": "905d9c0c-0632-4fab-a7b5-7d33b9699907",
+       "nombre": "Ana Mena"
+      },
+      {
+       "mbid": "3b6abaef-febf-4cfe-943f-6a20cf0afdad",
+       "nombre": "Bizarrap"
+      },
+      {
+       "mbid": "151d9c35-43b8-49b9-a69a-5db6525dbcd2",
+       "nombre": "Sebastián Yatra"
+      },
+      {
+       "mbid": "a24f2bd3-0d1b-4c03-8d91-6297ab5a2811",
+       "nombre": "Aitana"
+      },
+      {
+       "mbid": "89aa5ecb-59ad-46f5-b3eb-2d424e941f19",
+       "nombre": "Bad Bunny"
+      },
+      {
+       "mbid": "bf24ca37-25f4-4e34-9aec-460b94364cfc",
+       "nombre": "Shakira"
+      },
+      {
+       "mbid": "ef9bb29f-f466-4e28-8064-32558f4bb2df",
+       "nombre": "Quevedo"
+      },
+      {
+       "mbid": "1036b808-f58c-4a3e-b461-a2c4492ecf1b",
+       "nombre": "Nicki Minaj"
+      },
+      {
+       "mbid": "25f3abd9-63b5-471a-bd25-feb9672dfa11",
+       "nombre": "ROSALÍA"
+      },
+      {
+       "mbid": "c56f7a49-0e17-4fd8-a830-d334fe773434",
+       "nombre": "Lola Indigo"
+      },
+      {
+       "mbid": "ebca1d88-3991-48e4-bd79-2f219f9c2342",
+       "nombre": "Morad"
+      },
+      {
+       "mbid": "dc7fd424-6ba4-45cc-b407-7716c7bb3605",
+       "nombre": "HUNTR/X"
+      },
+      {
+       "mbid": "d2945137-b01d-4195-9f82-64d20f8ba657",
+       "nombre": "Myke Towers"
+      },
+      {
+       "mbid": "8d953b16-01b8-4901-8986-6203cac5d16c",
+       "nombre": "Yahritza y su Esencia"
+      },
+      {
+       "mbid": "e8979f75-9110-4df8-ac70-898898d080d1",
+       "nombre": "Maluma"
+      },
+      {
+       "mbid": "e2e593af-0b56-4a12-90fd-53611e14abcd",
+       "nombre": "Dellafuente"
+      },
+      {
+       "mbid": "d640938c-84d2-40ed-97ed-9bf2963991cf",
+       "nombre": "Saiko"
+      },
+      {
+       "mbid": "35f343df-3b87-4475-b0e4-d2ba5cc26eea",
+       "nombre": "Romeo Santos"
+      },
+      {
+       "mbid": "d1689304-23ac-4eae-a147-bd2e4100581a",
+       "nombre": "Prince Royce"
+      },
+      {
+       "mbid": "c1a07a33-72c3-4f2d-801a-37c57923daf5",
+       "nombre": "Nicki Nicole"
+      },
+      {
+       "mbid": "eaee97f6-f2e4-414a-966c-f31a1fb4696a",
+       "nombre": "Feid"
+      },
+      {
+       "mbid": "b9de03fa-04ac-4249-8481-badfd26b9190",
+       "nombre": "Dei V"
+      },
+      {
+       "mbid": "04775c0c-b529-4e1e-b3e5-196d23d14a53",
+       "nombre": "Dani Fernández"
+      },
+      {
+       "mbid": "db607377-aace-4a32-a439-373b7236df7e",
+       "nombre": "Trueno"
+      },
+      {
+       "mbid": "d2b3524f-67e8-45ef-bfc1-693cac525135",
+       "nombre": "Farruko"
+      },
+      {
+       "mbid": "b828d419-2928-4286-9509-5d920d524358",
+       "nombre": "Judeline"
+      },
+      {
+       "mbid": "d836bdef-52ef-4142-baba-573e5b529478",
+       "nombre": "rusowsky"
+      },
+      {
+       "mbid": "88e70937-92ae-4a15-bfc6-a94940ce916b",
+       "nombre": "Nathy Peluso"
+      },
+      {
+       "mbid": "c8b03190-306c-4120-bb0b-6f2ebfc06ea9",
+       "nombre": "The Weeknd"
+      },
+      {
+       "mbid": "30a57b7b-47c9-4234-86fd-9b8ff660e7cb",
+       "nombre": "Manuel Turizo"
+      },
+      {
+       "mbid": "0d79fe8e-ba27-4859-bb8c-2f255f346853",
+       "nombre": "BTS"
+      },
+      {
+       "mbid": "add5f522-25df-41c4-815e-0ca9f60b83e4",
+       "nombre": "Ava Max"
+      },
+      {
+       "mbid": "46d3689c-23e6-46f7-8ad6-c12f13ac9dea",
+       "nombre": "C. Tangana"
+      },
+      {
+       "mbid": "c1a3132a-c23e-4283-8f9a-4080dc52a177",
+       "nombre": "Rels B"
+      },
+      {
+       "mbid": "3552b260-6380-43c3-8878-d1745e41194d",
+       "nombre": "David Otero"
+      },
+      {
+       "mbid": "78a19169-ac75-4868-b504-7e2e073118e0",
+       "nombre": "Burna Boy"
+      },
+      {
+       "mbid": "06ce3b27-f371-4a77-9b4b-1f0e71f59e61",
+       "nombre": "Jowell & Randy"
+      },
+      {
+       "mbid": "b7f5054e-c9de-49d8-b0eb-6deefb89b86b",
+       "nombre": "Ñengo Flow"
+      },
+      {
+       "mbid": "f2651b63-a44d-4d1d-ba64-d981d971ecd1",
+       "nombre": "Ozuna"
+      },
+      {
+       "mbid": "2b67658e-429f-425a-adf5-345b13112fc1",
+       "nombre": "JHAYCO"
+      },
+      {
+       "mbid": "60e7a87a-2a15-42cb-831a-fd699a8d9863",
+       "nombre": "Chencho Corleone"
+      },
+      {
+       "mbid": "c4442130-e7f2-40aa-bcab-b921cc45a365",
+       "nombre": "Young Miko"
+      },
+      {
+       "mbid": "6f1a58bf-9b1b-49cf-a44a-6cefad7ae04f",
+       "nombre": "Dua Lipa"
+      },
+      {
+       "mbid": "c62936e1-7f2a-4c99-b09b-a5bc85d6c1f3",
+       "nombre": "Pablo Alborán"
+      },
+      {
+       "mbid": "7e9bd05a-117f-4cce-87bc-e011527a8b18",
+       "nombre": "MILEY"
+      },
+      {
+       "mbid": "12c0f608-d993-4926-8c7b-489b2afc5c91",
+       "nombre": "Los Legendarios"
+      },
+      {
+       "mbid": "6a6eea03-b435-446c-bab1-312b45580aee",
+       "nombre": "Wisin"
+      },
+      {
+       "mbid": "302bd7b9-d012-4360-897a-93b00c855680",
+       "nombre": "David Guetta"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "us",
+   "nombre": "Éxitos en Estados Unidos",
+   "listas": [
+    {
+     "id": "us-1960",
+     "nombre": "Estados Unidos, años 60",
+     "fuente": "Wikipedia: Billboard Hot 100 de cada año",
+     "antigua": true,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "b10bbbfc-cf9e-42e0-be17-e2c3e1d2600d",
+       "nombre": "The Beatles",
+       "fin": 1970
+      },
+      {
+       "mbid": "01809552-4f87-45b0-afff-2c6f0730a3be",
+       "nombre": "Elvis Presley",
+       "fin": 1977
+      },
+      {
+       "mbid": "c1aa2ec9-53e7-4d90-8d36-bac75832e986",
+       "nombre": "The Supremes",
+       "fin": 1977
+      },
+      {
+       "mbid": "6ca4886a-8f77-4133-b404-46fb3908e24a",
+       "nombre": "Brenda Lee"
+      },
+      {
+       "mbid": "afdb7919-059d-43c1-b668-ba1d265e7e42",
+       "nombre": "Marvin Gaye",
+       "fin": 1984
+      },
+      {
+       "mbid": "ebfc1398-8d96-47e3-82c3-f782abcdb13d",
+       "nombre": "The Beach Boys",
+       "fin": 2026
+      },
+      {
+       "mbid": "2ce02909-598b-44ef-a456-151ba0a3bd70",
+       "nombre": "Ray Charles",
+       "fin": 2004
+      },
+      {
+       "mbid": "d8df96ae-8fcf-4997-b3e6-e5d1aaf0f69e",
+       "nombre": "The Temptations"
+      },
+      {
+       "mbid": "0bbbc496-c7b5-4b3f-bb6d-bd312827d6e5",
+       "nombre": "Roy Orbison",
+       "fin": 1988
+      },
+      {
+       "mbid": "b071f9fa-14b0-4217-8e97-eb41da73f598",
+       "nombre": "The Rolling Stones"
+      },
+      {
+       "mbid": "920febb2-ea05-4339-8a08-17294e60c736",
+       "nombre": "Chubby Checker"
+      },
+      {
+       "mbid": "fc9ec2b3-b44a-4dad-8bc3-ff3738ee02ae",
+       "nombre": "Herman’s Hermits",
+       "fin": 1971
+      },
+      {
+       "mbid": "5fcd7daf-25e1-47fd-9ba1-830b42708f84",
+       "nombre": "Connie Francis",
+       "fin": 2025
+      },
+      {
+       "mbid": "0b511854-c21c-4af1-9c31-e3fc178ded61",
+       "nombre": "Rick Nelson",
+       "fin": 1985
+      },
+      {
+       "mbid": "6da6a053-618f-4f17-aea1-c8075bd8cc2d",
+       "nombre": "The Dave Clark Five",
+       "fin": 1970
+      },
+      {
+       "mbid": "6784ee31-6d79-4a37-9e1f-01d6ef31940e",
+       "nombre": "Dionne Warwick"
+      },
+      {
+       "mbid": "091ec508-877f-4e3c-92a3-10903bbbc7ad",
+       "nombre": "The Everly Brothers",
+       "fin": 2014
+      },
+      {
+       "mbid": "219ce30a-0f3a-468c-9a13-55ee358ac0f0",
+       "nombre": "The Rascals",
+       "fin": 1972
+      },
+      {
+       "mbid": "57c6f649-6cde-48a7-8114-2a200247601a",
+       "nombre": "Tom Jones"
+      },
+      {
+       "mbid": "335b6182-0da8-4dc6-a5ec-fe13f0f87e4b",
+       "nombre": "The Turtles",
+       "fin": 1970
+      },
+      {
+       "mbid": "a8540ea0-1a74-4c22-8b70-1348a77a74a0",
+       "nombre": "The Shirelles",
+       "fin": 1982
+      },
+      {
+       "mbid": "a13c01e2-7739-4b25-af65-38e2fcb560e2",
+       "nombre": "Tommy James & the Shondells",
+       "fin": 1970
+      },
+      {
+       "mbid": "05ae3db6-4d20-4ea2-97a6-024d3f0e56c8",
+       "nombre": "Bobby Rydell",
+       "fin": 2022
+      },
+      {
+       "mbid": "89efeadd-8080-4cf9-af33-2e68a173df02",
+       "nombre": "Dion"
+      },
+      {
+       "mbid": "2f9ecbed-27be-40e6-abca-6de49d50299e",
+       "nombre": "Aretha Franklin",
+       "fin": 2018
+      },
+      {
+       "mbid": "7239a68e-2b03-42b0-95b6-dc268fe91806",
+       "nombre": "Gary Lewis & the Playboys",
+       "fin": 1970
+      },
+      {
+       "mbid": "3f64d38c-1ad4-4fb0-941e-7f4b51d4c9e6",
+       "nombre": "The Four Seasons"
+      },
+      {
+       "mbid": "6c8fd0be-d961-454c-aee0-4366a6dbc993",
+       "nombre": "Sam Cooke",
+       "fin": 1964
+      },
+      {
+       "mbid": "6a4c2d34-7f7f-4f87-b17f-b5540aa840db",
+       "nombre": "The Miracles",
+       "fin": 1978
+      },
+      {
+       "mbid": "0d21b01f-21f2-419b-8d98-4158ba0c0aa4",
+       "nombre": "Four Tops"
+      },
+      {
+       "mbid": "f37f26ea-6a9a-49b8-9614-bdad762f1ba6",
+       "nombre": "Bobby Vinton"
+      },
+      {
+       "mbid": "b8549efe-f4fd-4dc0-8ef1-226e9c400233",
+       "nombre": "The Monkees",
+       "fin": 1970
+      },
+      {
+       "mbid": "40e69149-45a7-4dab-8128-c5a4d9654eeb",
+       "nombre": "Petula Clark"
+      },
+      {
+       "mbid": "1ee18fb3-18a6-4c7f-8ba0-bc41cdd0462e",
+       "nombre": "Stevie Wonder"
+      },
+      {
+       "mbid": "7f6c83a6-f048-4895-99a1-94caf32a47ef",
+       "nombre": "Paul Revere and the Raiders"
+      },
+      {
+       "mbid": "97ebb1b4-1d9c-4303-bb60-074c993e2d53",
+       "nombre": "Bobby Vee",
+       "fin": 2016
+      },
+      {
+       "mbid": "77e92ee5-1a51-472e-b03e-3366663cf793",
+       "nombre": "Gary Puckett & the Union Gap",
+       "fin": 1971
+      },
+      {
+       "mbid": "1f223eed-aa38-49da-9e76-62ab3adc2e04",
+       "nombre": "Bobby Darin",
+       "fin": 1973
+      },
+      {
+       "mbid": "9d1bc10a-24fe-4b41-8338-ea92d8101a09",
+       "nombre": "Martha Reeves and the Vandellas",
+       "fin": 1972
+      },
+      {
+       "mbid": "83ae615f-b54a-4a80-8ab0-1de96820dd80",
+       "nombre": "Johnny Rivers"
+      },
+      {
+       "mbid": "420c6768-0885-415a-bb59-d6a275121125",
+       "nombre": "Paul Anka"
+      },
+      {
+       "mbid": "e449337e-4192-415d-88d0-81352c068d2c",
+       "nombre": "Brook Benton",
+       "fin": 1988
+      },
+      {
+       "mbid": "20ff3303-4fe2-4a47-a1b6-291e26aa3438",
+       "nombre": "James Brown",
+       "fin": 2006
+      },
+      {
+       "mbid": "1c78ab62-db33-4433-8d0b-7c8dcf1849c2",
+       "nombre": "The Box Tops",
+       "fin": 2010
+      },
+      {
+       "mbid": "4f1949ab-fefd-4bf3-9317-814084c29cc0",
+       "nombre": "The 5th Dimension"
+      },
+      {
+       "mbid": "f578244c-6054-4eca-96ec-41fcae83d8f1",
+       "nombre": "Dee Dee Sharp"
+      },
+      {
+       "mbid": "e1fae923-bf20-4d7b-89fb-38ecc0a8236b",
+       "nombre": "The Association"
+      },
+      {
+       "mbid": "2e885bfb-1f59-49cf-8d51-e743445e1b48",
+       "nombre": "Del Shannon",
+       "fin": 1990
+      },
+      {
+       "mbid": "1ac3366a-a0e9-4a55-8f6e-796fce32a3b2",
+       "nombre": "The Righteous Brothers",
+       "fin": 2003
+      },
+      {
+       "mbid": "01e708f5-bb89-44b5-84db-df544cff636d",
+       "nombre": "Tommy Roe"
+      }
+     ]
+    },
+    {
+     "id": "us-1970",
+     "nombre": "Estados Unidos, años 70",
+     "fuente": "Wikipedia: Billboard Hot 100 de cada año",
+     "antigua": true,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+       "nombre": "Elton John"
+      },
+      {
+       "mbid": "bf0f7e29-dfe1-416c-b5c6-f9ebc19ea810",
+       "nombre": "Bee Gees",
+       "fin": 2003
+      },
+      {
+       "mbid": "d922d727-240a-4432-9a88-05a7cf9bc403",
+       "nombre": "Wings",
+       "fin": 1981
+      },
+      {
+       "mbid": "4580d83b-093e-4241-91fb-2dd71f5f1f3f",
+       "nombre": "Carpenters",
+       "fin": 1983
+      },
+      {
+       "mbid": "10ccb5d8-f9d5-4954-9441-3419b522a214",
+       "nombre": "Olivia Newton‐John",
+       "fin": 2022
+      },
+      {
+       "mbid": "1ee18fb3-18a6-4c7f-8ba0-bc41cdd0462e",
+       "nombre": "Stevie Wonder"
+      },
+      {
+       "mbid": "e5257dc5-1edd-4fca-b7e6-1158e00522c8",
+       "nombre": "The Jacksons"
+      },
+      {
+       "mbid": "7bb60591-46f3-4147-b692-1814a87e832e",
+       "nombre": "Barry Manilow"
+      },
+      {
+       "mbid": "535afeda-2538-435d-9dd1-5e10be586774",
+       "nombre": "Earth, Wind & Fire"
+      },
+      {
+       "mbid": "0c502791-4ee9-4c5f-9696-0602b721ff3b",
+       "nombre": "Electric Light Orchestra",
+       "fin": 2025
+      },
+      {
+       "mbid": "3e6bbdb8-66c8-439c-a3d9-87391ce88740",
+       "nombre": "War",
+       "fin": 1994
+      },
+      {
+       "mbid": "3f5be744-e867-42fb-8913-5fd69e4099b5",
+       "nombre": "Chicago"
+      },
+      {
+       "mbid": "1a48176d-1414-4a18-9792-50ba585d4d59",
+       "nombre": "Three Dog Night"
+      },
+      {
+       "mbid": "0caf9760-a755-4f14-a0ac-f669991527ab",
+       "nombre": "Donny Osmond"
+      },
+      {
+       "mbid": "0f4681f3-1d4d-4463-8a68-eaa60d6d6865",
+       "nombre": "Helen Reddy",
+       "fin": 2020
+      },
+      {
+       "mbid": "ca825016-f7fd-4ccf-a523-6ee36ea88828",
+       "nombre": "Gladys Knight & the Pips",
+       "fin": 1989
+      },
+      {
+       "mbid": "b60527cc-54f3-4bbe-a01b-dcf34c95ae14",
+       "nombre": "Donna Summer",
+       "fin": 2012
+      },
+      {
+       "mbid": "60d41417-feda-4734-bbbf-7dcc30e08a83",
+       "nombre": "Diana Ross"
+      },
+      {
+       "mbid": "34e10b51-b5c6-4bc1-b70e-f05f141eda1e",
+       "nombre": "John Denver",
+       "fin": 1997
+      },
+      {
+       "mbid": "c4df30f5-5487-4806-9189-b69c9f27532c",
+       "nombre": "Carly Simon"
+      },
+      {
+       "mbid": "fb7272ba-f130-4f0a-934d-6eeea4c18c9a",
+       "nombre": "Al Green"
+      },
+      {
+       "mbid": "1c893468-37a9-4fb7-909f-929751a8ebed",
+       "nombre": "Dr. Hook",
+       "fin": 1985
+      },
+      {
+       "mbid": "8153c6ef-026c-481f-b081-974f2c948d9f",
+       "nombre": "The O’Jays"
+      },
+      {
+       "mbid": "cff63c14-b081-4686-9357-eea84d5348fc",
+       "nombre": "Anne Murray"
+      },
+      {
+       "mbid": "fd2b6371-5b61-4068-8baa-9c333c97dfd7",
+       "nombre": "The Spinners"
+      },
+      {
+       "mbid": "db0bffb2-d6fd-47af-8b3a-d1f1af905096",
+       "nombre": "Tony Orlando & Dawn",
+       "fin": 1977
+      },
+      {
+       "mbid": "5298bbcb-7330-49bf-a780-2d757f10a20a",
+       "nombre": "Roberta Flack",
+       "fin": 2025
+      },
+      {
+       "mbid": "56cd15a1-0d74-438b-8244-c96ffe1cae03",
+       "nombre": "Barbra Streisand"
+      },
+      {
+       "mbid": "f1d174fc-6bd9-41fe-b4c8-972ab578fb5c",
+       "nombre": "Andy Gibb",
+       "fin": 1988
+      },
+      {
+       "mbid": "afdb7919-059d-43c1-b668-ba1d265e7e42",
+       "nombre": "Marvin Gaye",
+       "fin": 1984
+      },
+      {
+       "mbid": "d8df96ae-8fcf-4997-b3e6-e5d1aaf0f69e",
+       "nombre": "The Temptations"
+      },
+      {
+       "mbid": "05517043-ff78-4988-9c22-88c68588ebb9",
+       "nombre": "Paul Simon"
+      },
+      {
+       "mbid": "f46bd570-5768-462e-b84c-c7c993bbf47e",
+       "nombre": "Eagles"
+      },
+      {
+       "mbid": "76a5a114-ed6a-4eb6-8a81-ad5768d4b41c",
+       "nombre": "KC and the Sunshine Band"
+      },
+      {
+       "mbid": "2f9ecbed-27be-40e6-abca-6de49d50299e",
+       "nombre": "Aretha Franklin",
+       "fin": 2018
+      },
+      {
+       "mbid": "d87e52c5-bb8d-4da8-b941-9f4928627dc8",
+       "nombre": "ABBA",
+       "fin": 2022
+      },
+      {
+       "mbid": "107d0c22-d051-4d98-8206-4e14de02132a",
+       "nombre": "James Taylor"
+      },
+      {
+       "mbid": "0383dadf-2a4e-4d10-a46a-e9e041da8eb3",
+       "nombre": "Queen"
+      },
+      {
+       "mbid": "bfcc6d75-a6a5-4bc6-8282-47aec8531818",
+       "nombre": "Cher"
+      },
+      {
+       "mbid": "300c4c73-33ac-4255-9d57-4e32627f5e13",
+       "nombre": "Ringo Starr"
+      },
+      {
+       "mbid": "bd13909f-1c29-4c27-a874-d4aaf27c5b1a",
+       "nombre": "Fleetwood Mac",
+       "fin": 2022
+      },
+      {
+       "mbid": "498f2581-be21-4eef-8756-fbb89d79b1c0",
+       "nombre": "Linda Ronstadt"
+      },
+      {
+       "mbid": "e01c3376-15fa-40d7-b747-5f219bdefdd7",
+       "nombre": "Steely Dan"
+      },
+      {
+       "mbid": "a35237a0-4f47-40a6-b6f3-1e786db23402",
+       "nombre": "Rod Stewart"
+      },
+      {
+       "mbid": "ae27f1d1-b8c4-4b2f-88a0-094c3333ed24",
+       "nombre": "Captain & Tennille",
+       "fin": 2013
+      },
+      {
+       "mbid": "57976431-1a5c-4968-a422-b92c5e9b0d4f",
+       "nombre": "Glen Campbell",
+       "fin": 2017
+      },
+      {
+       "mbid": "fcfa9543-e113-4ef9-9ef6-455ba4cbe7af",
+       "nombre": "Jim Croce",
+       "fin": 1973
+      },
+      {
+       "mbid": "a4ed036b-5f18-439c-b1e1-96d205bab255",
+       "nombre": "Chic"
+      },
+      {
+       "mbid": "42a19448-ff60-4fd2-9d10-959bf2000729",
+       "nombre": "B.J. Thomas",
+       "fin": 2021
+      },
+      {
+       "mbid": "103241b0-6adf-4b4f-9cff-5c87459f61a4",
+       "nombre": "Grand Funk Railroad"
+      }
+     ]
+    },
+    {
+     "id": "us-1980",
+     "nombre": "Estados Unidos, años 80",
+     "fuente": "Wikipedia: Billboard Hot 100 de cada año",
+     "antigua": true,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "79239441-bfd5-4981-a70c-55c3f15c1287",
+       "nombre": "Madonna"
+      },
+      {
+       "mbid": "f27ec8db-af05-4f36-916e-3d57f91ecf5e",
+       "nombre": "Michael Jackson",
+       "fin": 2009
+      },
+      {
+       "mbid": "debabff3-2559-46e5-862d-ef2a906d7010",
+       "nombre": "Daryl Hall & John Oates",
+       "fin": 2024
+      },
+      {
+       "mbid": "3cb25fb2-5547-4b05-adec-1a5e37830d46",
+       "nombre": "Lionel Richie"
+      },
+      {
+       "mbid": "2469950a-f0ca-425a-bfbc-baf55ea3afde",
+       "nombre": "Kool & the Gang"
+      },
+      {
+       "mbid": "070d193a-845c-479f-980e-bef15710653e",
+       "nombre": "Prince",
+       "fin": 2016
+      },
+      {
+       "mbid": "c3d14b41-a48d-488f-bfed-ce0597bb0b1f",
+       "nombre": "Kenny Rogers",
+       "fin": 2020
+      },
+      {
+       "mbid": "401c3991-b76b-499d-8082-9f2df958ef78",
+       "nombre": "Phil Collins"
+      },
+      {
+       "mbid": "2be6ae30-d220-4419-80da-2a46813ed872",
+       "nombre": "Huey Lewis and the News"
+      },
+      {
+       "mbid": "ccb8f30e-4d71-40c4-8b1d-846dafe73e2c",
+       "nombre": "George Michael",
+       "fin": 2016
+      },
+      {
+       "mbid": "0307edfc-437c-4b48-8700-80680e66a228",
+       "nombre": "Whitney Houston",
+       "fin": 2012
+      },
+      {
+       "mbid": "1ee18fb3-18a6-4c7f-8ba0-bc41cdd0462e",
+       "nombre": "Stevie Wonder"
+      },
+      {
+       "mbid": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+       "nombre": "Elton John"
+      },
+      {
+       "mbid": "1a1cd7f3-e5df-4eca-bae2-2757c9e656b5",
+       "nombre": "Duran Duran"
+      },
+      {
+       "mbid": "0aad6b52-fd93-4ea4-9c5d-1f66e1bc9f0a",
+       "nombre": "John Mellencamp"
+      },
+      {
+       "mbid": "7b004920-b04e-4ff2-b2e5-55d8f1cc0522",
+       "nombre": "Sheena Easton"
+      },
+      {
+       "mbid": "becd8cc6-a453-4183-af88-dedaaec859a6",
+       "nombre": "Gloria Estefan"
+      },
+      {
+       "mbid": "df9a1914-7fad-4900-bdd4-d7811712a2a8",
+       "nombre": "Air Supply"
+      },
+      {
+       "mbid": "60d41417-feda-4734-bbbf-7dcc30e08a83",
+       "nombre": "Diana Ross"
+      },
+      {
+       "mbid": "ba550d0e-adac-4864-b88b-407cab5e76af",
+       "nombre": "Paul McCartney"
+      },
+      {
+       "mbid": "64b94289-9474-4d43-8c93-918ccc1920d1",
+       "nombre": "Billy Joel"
+      },
+      {
+       "mbid": "5dcdb5eb-cb72-4e6e-9e63-b7bace604965",
+       "nombre": "Bon Jovi"
+      },
+      {
+       "mbid": "70248960-cb53-4ea4-943a-edb18f7d336f",
+       "nombre": "Bruce Springsteen"
+      },
+      {
+       "mbid": "8e3fcd7d-bda1-4ca0-b987-b8528d2ee74e",
+       "nombre": "Genesis",
+       "fin": 2022
+      },
+      {
+       "mbid": "3f5be744-e867-42fb-8913-5fd69e4099b5",
+       "nombre": "Chicago"
+      },
+      {
+       "mbid": "bdbd48f5-abf3-4a4f-9a21-4551dbc3fde9",
+       "nombre": "Heart"
+      },
+      {
+       "mbid": "d11f9c07-0eac-4a1f-a443-19cd0f63d5f0",
+       "nombre": "Bobby Brown"
+      },
+      {
+       "mbid": "6be2828f-6c0d-4059-99d4-fa18acf1a296",
+       "nombre": "Janet Jackson"
+      },
+      {
+       "mbid": "885f90ef-6bd9-409a-b2df-e165e553c68e",
+       "nombre": "Steve Winwood"
+      },
+      {
+       "mbid": "81435053-e1a2-48a4-adfd-e89f310c7b38",
+       "nombre": "Culture Club"
+      },
+      {
+       "mbid": "e33c460f-011a-469a-b934-08932a3729c4",
+       "nombre": "Richard Marx"
+      },
+      {
+       "mbid": "0e422e91-a42a-4b4d-8413-9baff67350f2",
+       "nombre": "Billy Ocean"
+      },
+      {
+       "mbid": "7bd9e20e-74b9-446a-a2ed-a223f82a36e7",
+       "nombre": "Cyndi Lauper"
+      },
+      {
+       "mbid": "883e4ba4-8ccc-47ed-81df-df51e41792a9",
+       "nombre": "Christopher Cross"
+      },
+      {
+       "mbid": "b60527cc-54f3-4bbe-a01b-dcf34c95ae14",
+       "nombre": "Donna Summer",
+       "fin": 2012
+      },
+      {
+       "mbid": "81bac815-97c5-4723-8f0b-4d8edfad1010",
+       "nombre": "The Pointer Sisters"
+      },
+      {
+       "mbid": "10ccb5d8-f9d5-4954-9441-3419b522a214",
+       "nombre": "Olivia Newton‐John",
+       "fin": 2022
+      },
+      {
+       "mbid": "9e0e2b01-41db-4008-bd8b-988977d6019a",
+       "nombre": "The Police",
+       "fin": 1986
+      },
+      {
+       "mbid": "f31ec2ac-9071-4306-acd1-d2c8321033b5",
+       "nombre": "The Bangles"
+      },
+      {
+       "mbid": "55ef024a-6cc0-49ed-8ce2-2e12193c0f46",
+       "nombre": "Survivor",
+       "fin": 2020
+      },
+      {
+       "mbid": "9072df14-b61e-42e2-b4f4-6bbb7fdb5586",
+       "nombre": "Tina Turner",
+       "fin": 2023
+      },
+      {
+       "mbid": "481bf5f9-2e7c-4c44-b08a-05b32bc7c00d",
+       "nombre": "INXS",
+       "fin": 2012
+      },
+      {
+       "mbid": "160629ab-ec18-4931-8c95-02cb92d06186",
+       "nombre": "Foreigner"
+      },
+      {
+       "mbid": "15042d2b-2d4c-4451-a96a-6f547642de13",
+       "nombre": "Kenny Loggins"
+      },
+      {
+       "mbid": "5c7c8529-dcbb-4ff8-b2c9-d363a91756ea",
+       "nombre": "Debbie Gibson"
+      },
+      {
+       "mbid": "c9a9f9c2-2396-446e-8220-603114bef4dc",
+       "nombre": "Exposé"
+      },
+      {
+       "mbid": "835a6d9c-fea0-4a71-ae52-9c4da946433a",
+       "nombre": "Styx"
+      },
+      {
+       "mbid": "917976a6-75b1-46af-b57b-71f13de20422",
+       "nombre": "Laura Branigan",
+       "fin": 2004
+      },
+      {
+       "mbid": "092b603f-eb4c-4958-b10e-02420de5885b",
+       "nombre": "The Cars",
+       "fin": 1988
+      },
+      {
+       "mbid": "4dbf5678-7a31-406a-abbe-232f8ac2cd63",
+       "nombre": "Bryan Adams"
+      }
+     ]
+    },
+    {
+     "id": "us-1990",
+     "nombre": "Estados Unidos, años 90",
+     "fuente": "Wikipedia: Billboard Hot 100 de cada año",
+     "antigua": true,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "494e8d09-f85b-4543-892f-a5096aed1cd4",
+       "nombre": "Mariah Carey"
+      },
+      {
+       "mbid": "6be2828f-6c0d-4059-99d4-fa18acf1a296",
+       "nombre": "Janet Jackson"
+      },
+      {
+       "mbid": "79239441-bfd5-4981-a70c-55c3f15c1287",
+       "nombre": "Madonna"
+      },
+      {
+       "mbid": "0307edfc-437c-4b48-8700-80680e66a228",
+       "nombre": "Whitney Houston",
+       "fin": 2012
+      },
+      {
+       "mbid": "b42eca0f-9381-43db-badb-1cba080a7dc2",
+       "nombre": "Boyz II Men"
+      },
+      {
+       "mbid": "cabb4fcf-4067-4ba5-908d-76ee66fcf0c6",
+       "nombre": "Diddy"
+      },
+      {
+       "mbid": "847e8a0c-cc20-4213-9e16-975515c2a926",
+       "nombre": "Céline Dion"
+      },
+      {
+       "mbid": "e8bee5d1-a3a5-4c1a-ada4-f1ca22101e84",
+       "nombre": "Michael Bolton"
+      },
+      {
+       "mbid": "99790314-885a-4975-8614-9c5bc890364d",
+       "nombre": "TLC"
+      },
+      {
+       "mbid": "c2d25856-a09a-4d15-b404-77dd19c19e63",
+       "nombre": "R. Kelly"
+      },
+      {
+       "mbid": "76716b81-e361-427e-a931-19373388387d",
+       "nombre": "Mase"
+      },
+      {
+       "mbid": "4dbf5678-7a31-406a-abbe-232f8ac2cd63",
+       "nombre": "Bryan Adams"
+      },
+      {
+       "mbid": "af84073d-3b6d-4390-9d3f-bf65a91c824f",
+       "nombre": "Monica"
+      },
+      {
+       "mbid": "3c8a8696-e176-4c46-a2d3-48b6b1525c7f",
+       "nombre": "Toni Braxton"
+      },
+      {
+       "mbid": "9a883a69-436b-4d17-9ffd-122a9bf4419a",
+       "nombre": "En Vogue"
+      },
+      {
+       "mbid": "33ecb3d1-9ece-4462-b231-ce6e7a82dd50",
+       "nombre": "Keith Sweat"
+      },
+      {
+       "mbid": "98b5a1d4-3f58-412f-950c-ee9d82743705",
+       "nombre": "Tupac Shakur",
+       "fin": 1996
+      },
+      {
+       "mbid": "d5d97b2b-b83b-4976-814a-056d9076c8c3",
+       "nombre": "The Notorious B.I.G.",
+       "fin": 1997
+      },
+      {
+       "mbid": "3d2b98e5-556f-4451-a3ff-c50ea18d57cb",
+       "nombre": "Aerosmith"
+      },
+      {
+       "mbid": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+       "nombre": "Elton John"
+      },
+      {
+       "mbid": "c7f33343-7870-4e03-9892-65ad81d18db5",
+       "nombre": "Color Me Badd"
+      },
+      {
+       "mbid": "ebcd0bad-75ef-4203-b7b3-7af38a9ef198",
+       "nombre": "Faith Evans"
+      },
+      {
+       "mbid": "9132d515-dc0e-4494-85ae-20f06eed14f9",
+       "nombre": "112"
+      },
+      {
+       "mbid": "fffc6a35-ae65-48be-bcc0-9d604e05665e",
+       "nombre": "SWV"
+      },
+      {
+       "mbid": "a35237a0-4f47-40a6-b6f3-1e786db23402",
+       "nombre": "Rod Stewart"
+      },
+      {
+       "mbid": "5f6ab597-f57a-40da-be9e-adad48708203",
+       "nombre": "Dr. Dre"
+      },
+      {
+       "mbid": "80ccfede-c258-4575-a7ad-c982e9932e0f",
+       "nombre": "Sheryl Crow"
+      },
+      {
+       "mbid": "2d7d0a67-ae5d-4ac0-93aa-aa52ef3a976a",
+       "nombre": "Dru Hill"
+      },
+      {
+       "mbid": "2ac0f4e0-ce3c-454b-b734-89d549c3b387",
+       "nombre": "Total",
+       "fin": 2000
+      },
+      {
+       "mbid": "cc30e630-8c75-4d78-b205-8e2edc6bdaa7",
+       "nombre": "Coolio",
+       "fin": 2022
+      },
+      {
+       "mbid": "275d1fca-22e8-46b9-85e6-c3523098a599",
+       "nombre": "Paula Abdul"
+      },
+      {
+       "mbid": "f053ae01-dae6-4aae-9883-e8c279fdbef4",
+       "nombre": "Seal"
+      },
+      {
+       "mbid": "401c3991-b76b-499d-8082-9f2df958ef78",
+       "nombre": "Phil Collins"
+      },
+      {
+       "mbid": "3cd18a93-1797-4bbb-9b8a-c096d5e7864c",
+       "nombre": "Amy Grant"
+      },
+      {
+       "mbid": "bf0caafc-2b20-4e07-ab85-87e14ff430ce",
+       "nombre": "Spice Girls",
+       "fin": 2008
+      },
+      {
+       "mbid": "f27ec8db-af05-4f36-916e-3d57f91ecf5e",
+       "nombre": "Michael Jackson",
+       "fin": 2009
+      },
+      {
+       "mbid": "2f569e60-0a1b-4fb9-95a4-3dc1525d1aad",
+       "nombre": "Backstreet Boys"
+      },
+      {
+       "mbid": "070d193a-845c-479f-980e-bef15710653e",
+       "nombre": "Prince",
+       "fin": 2016
+      },
+      {
+       "mbid": "a4dd0e77-83b8-4e92-89b7-effb0e47fd8c",
+       "nombre": "LL Cool J"
+      },
+      {
+       "mbid": "ccb8f30e-4d71-40c4-8b1d-846dafe73e2c",
+       "nombre": "George Michael",
+       "fin": 2016
+      },
+      {
+       "mbid": "d72d000b-b860-44f4-9ac1-5d82e3fff9a9",
+       "nombre": "Blackstreet"
+      },
+      {
+       "mbid": "10a9ff92-9637-4498-afea-7044b2ab0dc0",
+       "nombre": "Busta Rhymes"
+      },
+      {
+       "mbid": "f545eed4-cd4c-40a3-89c0-edf4d195e52e",
+       "nombre": "Da Brat"
+      },
+      {
+       "mbid": "177fde26-5a95-46d9-922f-0933940d97e5",
+       "nombre": "98°"
+      },
+      {
+       "mbid": "cf905ea4-8e81-40d0-9cf9-7aa2af41fa3e",
+       "nombre": "Xscape"
+      },
+      {
+       "mbid": "32b2e717-9e01-4f45-ac73-9542ccf18d4d",
+       "nombre": "Wilson Phillips"
+      },
+      {
+       "mbid": "d4a1404d-e00c-4bac-b3ba-e3557f6468d6",
+       "nombre": "Ace of Base"
+      },
+      {
+       "mbid": "7700b039-cba9-46fa-a863-dcfb4c916d99",
+       "nombre": "Next"
+      },
+      {
+       "mbid": "d3b2711f-2baa-441a-be95-14945ca7e6ea",
+       "nombre": "Roxette"
+      },
+      {
+       "mbid": "abae8575-ec8a-4736-abc3-1ad5093a68aa",
+       "nombre": "Jewel"
+      }
+     ]
+    },
+    {
+     "id": "us-2000",
+     "nombre": "Estados Unidos, años 2000",
+     "fuente": "Wikipedia: Billboard Hot 100 de cada año",
+     "antigua": true,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "0638ba22-040f-438d-83a5-9b670c4adaf5",
+       "nombre": "Ludacris"
+      },
+      {
+       "mbid": "ce55e49a-32f4-4757-9849-bf04d06d5fcc",
+       "nombre": "T‐Pain"
+      },
+      {
+       "mbid": "1138a764-2212-4d0a-b02d-0dc14df91e08",
+       "nombre": "Akon"
+      },
+      {
+       "mbid": "164f0d73-1234-4e2c-8743-d77bf2191051",
+       "nombre": "Ye"
+      },
+      {
+       "mbid": "c2d25856-a09a-4d15-b404-77dd19c19e63",
+       "nombre": "R. Kelly"
+      },
+      {
+       "mbid": "ac9a487a-d9d2-4f27-bb23-0f4686488345",
+       "nombre": "Lil Wayne"
+      },
+      {
+       "mbid": "b95ce3ff-3d05-4e87-9e01-c97b66af13d4",
+       "nombre": "Eminem"
+      },
+      {
+       "mbid": "859d0860-d480-4efd-970c-c05d5f1776b8",
+       "nombre": "Beyoncé"
+      },
+      {
+       "mbid": "f82bcf78-5b69-4622-a5ef-73800768d9ac",
+       "nombre": "JAŸ-Z"
+      },
+      {
+       "mbid": "f7ba7fbe-c6bd-4ac0-bee9-c25c558d7d62",
+       "nombre": "T.I."
+      },
+      {
+       "mbid": "73e5e69d-3554-40d8-8516-00cb38737a1c",
+       "nombre": "Rihanna"
+      },
+      {
+       "mbid": "811900b2-68fc-4d41-8bad-69b7a1f4d628",
+       "nombre": "Nelly"
+      },
+      {
+       "mbid": "596ffa74-3d08-44ef-b113-765d43d12738",
+       "nombre": "Justin Timberlake"
+      },
+      {
+       "mbid": "f4d5cc07-3bc9-4836-9b15-88a08359bc63",
+       "nombre": "P!nk"
+      },
+      {
+       "mbid": "3414d446-735a-443c-931f-10634f57e5b9",
+       "nombre": "Usher"
+      },
+      {
+       "mbid": "8e68819d-71be-4e7d-b41d-f1df81b01d3f",
+       "nombre": "50 Cent"
+      },
+      {
+       "mbid": "8ef1df30-ae4f-4dbd-9351-1a32b208a01e",
+       "nombre": "Alicia Keys"
+      },
+      {
+       "mbid": "d339efbb-77b9-4147-ba9e-59f2f24550b2",
+       "nombre": "Kelly Clarkson"
+      },
+      {
+       "mbid": "a47ed6d5-480e-428c-8ce9-d7a6a571e857",
+       "nombre": "Ashanti"
+      },
+      {
+       "mbid": "c234fa42-e6a6-443e-937e-2f4b073538a3",
+       "nombre": "Chris Brown"
+      },
+      {
+       "mbid": "a4a01f5d-18e7-4571-8c3a-76ec0e24e2d7",
+       "nombre": "Ne‐Yo"
+      },
+      {
+       "mbid": "bc710bcf-8815-42cf-bad2-3f1d12246aeb",
+       "nombre": "Nickelback"
+      },
+      {
+       "mbid": "c3da3346-2643-48a7-93cd-011f6834b3d7",
+       "nombre": "Sean Paul"
+      },
+      {
+       "mbid": "d5be5333-4171-427e-8e12-732087c6b78e",
+       "nombre": "Black Eyed Peas"
+      },
+      {
+       "mbid": "a0b8cb9e-7532-45fe-a74c-30e7c4009a39",
+       "nombre": "Missy Elliott"
+      },
+      {
+       "mbid": "b504f625-4ef6-4a5a-81e8-870a61e8dc9c",
+       "nombre": "Ja Rule"
+      },
+      {
+       "mbid": "a796b92e-c137-4895-9c89-10f900617a4f",
+       "nombre": "Destiny’s Child",
+       "fin": 2006
+      },
+      {
+       "mbid": "f90e8b26-9e52-4669-a5c9-e28529c47894",
+       "nombre": "Snoop Dogg"
+      },
+      {
+       "mbid": "45a663b5-b1cb-4a91-bff6-2bef7bbfdd76",
+       "nombre": "Britney Spears"
+      },
+      {
+       "mbid": "494e8d09-f85b-4543-892f-a5096aed1cd4",
+       "nombre": "Mariah Carey"
+      },
+      {
+       "mbid": "a95384b1-6aec-468c-ae0d-8c6daf87c4c2",
+       "nombre": "Lil Jon"
+      },
+      {
+       "mbid": "f0602f55-1770-483d-89bd-4bae0d0ac086",
+       "nombre": "Jennifer Lopez"
+      },
+      {
+       "mbid": "03172286-f7ed-4864-a4db-459cd5ca9790",
+       "nombre": "Ciara"
+      },
+      {
+       "mbid": "b202beb7-99bd-47e7-8b72-195c8d72ebdd",
+       "nombre": "Christina Aguilera"
+      },
+      {
+       "mbid": "daa09819-5da5-4c7a-8bef-eb372bb27ff1",
+       "nombre": "Timbaland"
+      },
+      {
+       "mbid": "2386cd66-e923-4e8e-bf14-2eebe2e9b973",
+       "nombre": "3 Doors Down"
+      },
+      {
+       "mbid": "2e41ae9c-afd2-4f20-8f1e-17281ce9b472",
+       "nombre": "Gwen Stefani"
+      },
+      {
+       "mbid": "20244d07-534f-4eff-b4d4-930878889970",
+       "nombre": "Taylor Swift"
+      },
+      {
+       "mbid": "f59c5520-5f46-4d2c-b2c4-822eabf53419",
+       "nombre": "Linkin Park"
+      },
+      {
+       "mbid": "cabb4fcf-4067-4ba5-908d-76ee66fcf0c6",
+       "nombre": "Diddy"
+      },
+      {
+       "mbid": "0103c1cc-4a09-4a5d-a344-56ad99a77193",
+       "nombre": "Avril Lavigne"
+      },
+      {
+       "mbid": "db76c5ca-d555-4f09-b1db-baa1b713d875",
+       "nombre": "Mary J. Blige"
+      },
+      {
+       "mbid": "149f91ef-1287-46da-9a8e-87fee02f1471",
+       "nombre": "Pharrell Williams"
+      },
+      {
+       "mbid": "6fd44ae7-097d-4979-94ba-5dfc40d9f7ad",
+       "nombre": "Bow Wow"
+      },
+      {
+       "mbid": "9a3bf45c-347d-4630-894d-7cf3e8e0b632",
+       "nombre": "Santana"
+      },
+      {
+       "mbid": "13655113-cd16-4b43-9dca-cadbbf26ee05",
+       "nombre": "Nelly Furtado"
+      },
+      {
+       "mbid": "bf24ca37-25f4-4e34-9aec-460b94364cfc",
+       "nombre": "Shakira"
+      },
+      {
+       "mbid": "1c46e82f-4764-4d82-a33b-5d5aee5e2881",
+       "nombre": "Fergie"
+      },
+      {
+       "mbid": "73fdb566-a9b1-494c-9f32-51768ec9fd27",
+       "nombre": "OutKast"
+      },
+      {
+       "mbid": "2c311e1d-5da3-4ffb-a46e-572981b5849f",
+       "nombre": "Chingy"
+      }
+     ]
+    },
+    {
+     "id": "us-2010",
+     "nombre": "Estados Unidos, años 2010",
+     "fuente": "Wikipedia: Billboard Hot 100 de cada año",
+     "antigua": false,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "9fff2f8a-21e6-47de-a2b8-7f449929d43f",
+       "nombre": "Drake"
+      },
+      {
+       "mbid": "73e5e69d-3554-40d8-8516-00cb38737a1c",
+       "nombre": "Rihanna"
+      },
+      {
+       "mbid": "1036b808-f58c-4a3e-b461-a2c4492ecf1b",
+       "nombre": "Nicki Minaj"
+      },
+      {
+       "mbid": "20244d07-534f-4eff-b4d4-930878889970",
+       "nombre": "Taylor Swift"
+      },
+      {
+       "mbid": "0ab49580-c84f-44d4-875f-d83760ea2cfe",
+       "nombre": "Maroon 5"
+      },
+      {
+       "mbid": "c234fa42-e6a6-443e-937e-2f4b073538a3",
+       "nombre": "Chris Brown"
+      },
+      {
+       "mbid": "e0140a67-e4d1-4f13-8a01-364355bee46e",
+       "nombre": "Justin Bieber"
+      },
+      {
+       "mbid": "afb680f2-b6eb-4cd7-a70b-a63b25c763d5",
+       "nombre": "Bruno Mars"
+      },
+      {
+       "mbid": "f4fdbb4c-e4b7-47a0-b83b-d91bbfcfa387",
+       "nombre": "Ariana Grande"
+      },
+      {
+       "mbid": "ac9a487a-d9d2-4f27-bb23-0f4686488345",
+       "nombre": "Lil Wayne"
+      },
+      {
+       "mbid": "122d63fc-8671-43e4-9752-34e846d62a9c",
+       "nombre": "Katy Perry"
+      },
+      {
+       "mbid": "2f3c4d70-0462-40da-bba3-0aec5772c556",
+       "nombre": "Cardi B"
+      },
+      {
+       "mbid": "3414d446-735a-443c-931f-10634f57e5b9",
+       "nombre": "Usher"
+      },
+      {
+       "mbid": "012151a8-0f9a-44c9-997f-ebd68b5389f9",
+       "nombre": "Imagine Dragons"
+      },
+      {
+       "mbid": "c8b03190-306c-4120-bb0b-6f2ebfc06ea9",
+       "nombre": "The Weeknd"
+      },
+      {
+       "mbid": "b8a7c51f-362c-4dcb-a259-bc6e0095f0a6",
+       "nombre": "Ed Sheeran"
+      },
+      {
+       "mbid": "b1e26560-60e5-4236-bbdb-9aa5a8d5ee19",
+       "nombre": "Post Malone"
+      },
+      {
+       "mbid": "d262ea27-3ffe-40f7-b922-85c42d625e67",
+       "nombre": "Pitbull"
+      },
+      {
+       "mbid": "28737730-ec70-4da5-89c5-77ac13c5c34d",
+       "nombre": "Khalid"
+      },
+      {
+       "mbid": "8dd98bdc-80ec-4e93-8509-2f46bafc09a7",
+       "nombre": "Calvin Harris"
+      },
+      {
+       "mbid": "fab34286-b8e1-4879-bce3-194e1358fbd2",
+       "nombre": "Kesha"
+      },
+      {
+       "mbid": "cc2c9c3c-b7bc-4b8b-84d8-4fbd8779e493",
+       "nombre": "Adele"
+      },
+      {
+       "mbid": "381086ea-f511-4aba-bdf9-71c753dc5077",
+       "nombre": "Kendrick Lamar"
+      },
+      {
+       "mbid": "f5dfa020-ad69-41cd-b3d4-fd7af0414e94",
+       "nombre": "Wiz Khalifa"
+      },
+      {
+       "mbid": "6de0f914-3e60-4418-be3b-42e0feb6eb4d",
+       "nombre": "Jason Derulo"
+      },
+      {
+       "mbid": "0221734a-35a8-40f7-b5c5-2f61a200bc7c",
+       "nombre": "Migos",
+       "fin": 2023
+      },
+      {
+       "mbid": "650e7db6-b795-4eb5-a702-5ea2fc46c848",
+       "nombre": "Lady Gaga"
+      },
+      {
+       "mbid": "5a85c140-dcf9-4dd2-b2c8-aff0471549f3",
+       "nombre": "Sam Smith"
+      },
+      {
+       "mbid": "b7d92248-97e3-4450-8057-6fe06738f735",
+       "nombre": "Shawn Mendes"
+      },
+      {
+       "mbid": "e4bc69e2-a064-4f93-ada1-f7f209cc1cc3",
+       "nombre": "Selena Gomez"
+      },
+      {
+       "mbid": "164f0d73-1234-4e2c-8743-d77bf2191051",
+       "nombre": "Ye"
+      },
+      {
+       "mbid": "596ffa74-3d08-44ef-b113-765d43d12738",
+       "nombre": "Justin Timberlake"
+      },
+      {
+       "mbid": "b2029169-2574-4305-820f-252a5fde3697",
+       "nombre": "Meghan Trainor"
+      },
+      {
+       "mbid": "4593d49a-7f67-46ba-9ec0-126bd676286f",
+       "nombre": "Flo Rida"
+      },
+      {
+       "mbid": "48262e82-db9f-4a92-b650-dfef979b73ec",
+       "nombre": "Future"
+      },
+      {
+       "mbid": "859d0860-d480-4efd-970c-c05d5f1776b8",
+       "nombre": "Beyoncé"
+      },
+      {
+       "mbid": "942a9807-9c1a-4a0e-a285-1fde2c5be9d1",
+       "nombre": "Big Sean"
+      },
+      {
+       "mbid": "aab35942-f176-4f77-bbf9-1d6aa98ccf3f",
+       "nombre": "Luke Bryan"
+      },
+      {
+       "mbid": "c16817df-0160-490d-a437-c128cbca9218",
+       "nombre": "Florida Georgia Line",
+       "fin": 2022
+      },
+      {
+       "mbid": "3377f3bb-60fc-4403-aea9-7e800612e060",
+       "nombre": "Halsey"
+      },
+      {
+       "mbid": "f4d5cc07-3bc9-4836-9b15-88a08359bc63",
+       "nombre": "P!nk"
+      },
+      {
+       "mbid": "e4a51f17-a57b-47b1-b37b-f552d0f8e9e6",
+       "nombre": "Travis Scott"
+      },
+      {
+       "mbid": "31445b1e-96f3-4c7f-84ec-dd02e647e690",
+       "nombre": "DJ Snake"
+      },
+      {
+       "mbid": "f82bcf78-5b69-4622-a5ef-73800768d9ac",
+       "nombre": "JAŸ-Z"
+      },
+      {
+       "mbid": "302bd7b9-d012-4360-897a-93b00c855680",
+       "nombre": "David Guetta"
+      },
+      {
+       "mbid": "525f1f1c-03f0-4bc8-8dfd-e7521f87631b",
+       "nombre": "Charlie Puth"
+      },
+      {
+       "mbid": "01b8b5bf-06cb-45da-85fb-61ada72fcd69",
+       "nombre": "Camila Cabello"
+      },
+      {
+       "mbid": "56c4b861-0922-4c3a-a9b9-3bfcb00f8274",
+       "nombre": "Zedd"
+      },
+      {
+       "mbid": "7e9bd05a-117f-4cce-87bc-e011527a8b18",
+       "nombre": "MILEY"
+      },
+      {
+       "mbid": "800760de-bdf8-43a2-8fe0-44a2401a5515",
+       "nombre": "Young Thug"
+      }
+     ]
+    },
+    {
+     "id": "us-2020",
+     "nombre": "Estados Unidos, años 2020",
+     "fuente": "Wikipedia: Billboard Hot 100 de cada año",
+     "antigua": false,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "2077273e-eaa1-4f49-903c-f286ededecb9",
+       "nombre": "Morgan Wallen"
+      },
+      {
+       "mbid": "9fff2f8a-21e6-47de-a2b8-7f449929d43f",
+       "nombre": "Drake"
+      },
+      {
+       "mbid": "5df62a88-cac9-490a-b62c-c7c88f4020f4",
+       "nombre": "Doja Cat"
+      },
+      {
+       "mbid": "c20ee61f-071f-4e65-9c81-45ee931a54ce",
+       "nombre": "Luke Combs"
+      },
+      {
+       "mbid": "89aa5ecb-59ad-46f5-b3eb-2d424e941f19",
+       "nombre": "Bad Bunny"
+      },
+      {
+       "mbid": "e0140a67-e4d1-4f13-8a01-364355bee46e",
+       "nombre": "Justin Bieber"
+      },
+      {
+       "mbid": "20244d07-534f-4eff-b4d4-930878889970",
+       "nombre": "Taylor Swift"
+      },
+      {
+       "mbid": "c8b03190-306c-4120-bb0b-6f2ebfc06ea9",
+       "nombre": "The Weeknd"
+      },
+      {
+       "mbid": "272989c8-5535-492d-a25c-9f58803e027f",
+       "nombre": "SZA"
+      },
+      {
+       "mbid": "b1e26560-60e5-4236-bbdb-9aa5a8d5ee19",
+       "nombre": "Post Malone"
+      },
+      {
+       "mbid": "f4fdbb4c-e4b7-47a0-b83b-d91bbfcfa387",
+       "nombre": "Ariana Grande"
+      },
+      {
+       "mbid": "d42a5768-ada1-4fb6-85fd-f61aba6264e0",
+       "nombre": "Lil Baby"
+      },
+      {
+       "mbid": "f4abc0b5-3f7a-4eff-8f78-ac078dbce533",
+       "nombre": "Billie Eilish"
+      },
+      {
+       "mbid": "6f1a58bf-9b1b-49cf-a44a-6cefad7ae04f",
+       "nombre": "Dua Lipa"
+      },
+      {
+       "mbid": "6925db17-f35e-42f3-a4eb-84ee6bf5d4b0",
+       "nombre": "Olivia Rodrigo"
+      },
+      {
+       "mbid": "48262e82-db9f-4a92-b650-dfef979b73ec",
+       "nombre": "Future"
+      },
+      {
+       "mbid": "1882fe91-cdd9-49c9-9956-8e06a3810bd4",
+       "nombre": "Sabrina Carpenter"
+      },
+      {
+       "mbid": "381086ea-f511-4aba-bdf9-71c753dc5077",
+       "nombre": "Kendrick Lamar"
+      },
+      {
+       "mbid": "87ae83df-6173-40cc-a0f2-bad543faa6aa",
+       "nombre": "DaBaby"
+      },
+      {
+       "mbid": "37b2cb82-ef79-4d46-a184-a549450aa231",
+       "nombre": "21 Savage"
+      },
+      {
+       "mbid": "ee27b2d8-648c-4a9d-a68c-e55066959975",
+       "nombre": "Megan Thee Stallion"
+      },
+      {
+       "mbid": "a62e299b-4707-4ff5-ad53-d80b2b03319d",
+       "nombre": "Kane Brown"
+      },
+      {
+       "mbid": "ab5a7a60-1b71-4e5b-b622-e0ae2ce84c32",
+       "nombre": "Jelly Roll"
+      },
+      {
+       "mbid": "f9133869-f87c-459c-9aa7-2f176cda7e06",
+       "nombre": "Tate McRae"
+      },
+      {
+       "mbid": "c9cd225b-4883-428e-82c2-73e0b6282fb6",
+       "nombre": "Lil Durk"
+      },
+      {
+       "mbid": "b16c0872-31a7-4db9-8569-0e3146fcecfc",
+       "nombre": "Ella Langley"
+      },
+      {
+       "mbid": "7eb1ce54-a355-41f9-8d68-e018b096d427",
+       "nombre": "Harry Styles"
+      },
+      {
+       "mbid": "5721c227-4caf-48b1-bbfc-1a4ed3276963",
+       "nombre": "Roddy Ricch"
+      },
+      {
+       "mbid": "20543896-ec2c-48c4-b6b2-507c6cbe9918",
+       "nombre": "Bailey Zimmerman"
+      },
+      {
+       "mbid": "c234fa42-e6a6-443e-937e-2f4b073538a3",
+       "nombre": "Chris Brown"
+      },
+      {
+       "mbid": "100b8734-f4f0-4536-9960-47f7c59d1b4c",
+       "nombre": "Gunna"
+      },
+      {
+       "mbid": "494e8d09-f85b-4543-892f-a5096aed1cd4",
+       "nombre": "Mariah Carey"
+      },
+      {
+       "mbid": "0f0a0c02-0aa6-4fc0-aad0-bb2e9d5bcbbb",
+       "nombre": "EJAE"
+      },
+      {
+       "mbid": "5b2a8faa-ffee-4706-a1a8-58f109bc8ca2",
+       "nombre": "Tems"
+      },
+      {
+       "mbid": "253c9ae7-850b-46be-8fbb-65e9fa621058",
+       "nombre": "Pop Smoke",
+       "fin": 2020
+      },
+      {
+       "mbid": "1036b808-f58c-4a3e-b461-a2c4492ecf1b",
+       "nombre": "Nicki Minaj"
+      },
+      {
+       "mbid": "6ca4886a-8f77-4133-b404-46fb3908e24a",
+       "nombre": "Brenda Lee"
+      },
+      {
+       "mbid": "a6e613d6-ff65-4972-beff-303a1b10ab05",
+       "nombre": "Lainey Wilson"
+      },
+      {
+       "mbid": "650e7db6-b795-4eb5-a702-5ea2fc46c848",
+       "nombre": "Lady Gaga"
+      },
+      {
+       "mbid": "afb680f2-b6eb-4cd7-a70b-a63b25c763d5",
+       "nombre": "Bruno Mars"
+      },
+      {
+       "mbid": "62b914a7-d775-4bb4-bb5e-d46e7df115b5",
+       "nombre": "Benson Boone"
+      },
+      {
+       "mbid": "134cb0bc-06fa-42f7-8078-b0c858349975",
+       "nombre": "Jack Harlow"
+      },
+      {
+       "mbid": "b8a7c51f-362c-4dcb-a259-bc6e0095f0a6",
+       "nombre": "Ed Sheeran"
+      },
+      {
+       "mbid": "dc7fd424-6ba4-45cc-b407-7716c7bb3605",
+       "nombre": "HUNTR/X"
+      },
+      {
+       "mbid": "7b54e5e4-82f7-4dfe-9cd8-fc8d9f6815e3",
+       "nombre": "AUDREY NUNA"
+      },
+      {
+       "mbid": "59adde12-dd9d-40c6-9906-bd4357633915",
+       "nombre": "REI AMI"
+      },
+      {
+       "mbid": "51e90731-08c0-4f60-89b6-5b78e5844de8",
+       "nombre": "Zach Bryan"
+      },
+      {
+       "mbid": "0b30341b-b59d-4979-8130-b66c0e475321",
+       "nombre": "Lil Nas X"
+      },
+      {
+       "mbid": "a2a3f910-b188-43e7-81d0-f1ac2a2f3e12",
+       "nombre": "Noah Kahan"
+      },
+      {
+       "mbid": "2baf3276-ed6a-4349-8d2e-f4601e7b2167",
+       "nombre": "Playboi Carti"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uk",
+   "nombre": "Éxitos en el Reino Unido",
+   "listas": [
+    {
+     "id": "uk-1960",
+     "nombre": "Reino Unido, años 60",
+     "fuente": "Wikipedia: números uno",
+     "antigua": true,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "b10bbbfc-cf9e-42e0-be17-e2c3e1d2600d",
+       "nombre": "The Beatles",
+       "fin": 1970
+      },
+      {
+       "mbid": "01809552-4f87-45b0-afff-2c6f0730a3be",
+       "nombre": "Elvis Presley",
+       "fin": 1977
+      },
+      {
+       "mbid": "b5c2fdfc-d037-45b8-84f9-09ebb7ff8aa1",
+       "nombre": "Cliff Richard"
+      },
+      {
+       "mbid": "b071f9fa-14b0-4217-8e97-eb41da73f598",
+       "nombre": "The Rolling Stones"
+      },
+      {
+       "mbid": "c7cf4584-bfb1-4cf5-be41-aef384310bbb",
+       "nombre": "The Shadows"
+      },
+      {
+       "mbid": "7fb61f7b-2ad3-4d5b-96fd-5c5327456abb",
+       "nombre": "Frank Ifield",
+       "fin": 2024
+      },
+      {
+       "mbid": "0bbbc496-c7b5-4b3f-bb6d-bd312827d6e5",
+       "nombre": "Roy Orbison",
+       "fin": 1988
+      },
+      {
+       "mbid": "091ec508-877f-4e3c-92a3-10903bbbc7ad",
+       "nombre": "The Everly Brothers",
+       "fin": 2014
+      },
+      {
+       "mbid": "fe5fb618-2f8b-4158-92b6-464f31672bca",
+       "nombre": "Gerry and the Pacemakers"
+      },
+      {
+       "mbid": "06b6f280-8787-4a3d-8ab6-c6487b465320",
+       "nombre": "Manfred Mann",
+       "fin": 1969
+      },
+      {
+       "mbid": "17b53d9f-5c63-4a09-a593-dde4608e0db9",
+       "nombre": "The Kinks",
+       "fin": 1996
+      },
+      {
+       "mbid": "16963107-9288-43a2-946c-81de2f5eddfa",
+       "nombre": "Sandie Shaw"
+      },
+      {
+       "mbid": "62c28bc0-f696-4c50-8e54-5f8e9120bdb8",
+       "nombre": "Engelbert Humperdinck"
+      },
+      {
+       "mbid": "2c07a0d6-b71f-4530-8059-065137ee2a10",
+       "nombre": "The Seekers"
+      },
+      {
+       "mbid": "57c6f649-6cde-48a7-8114-2a200247601a",
+       "nombre": "Tom Jones"
+      },
+      {
+       "mbid": "9a93190b-3e24-4586-bc10-aefd1ad8de01",
+       "nombre": "Anthony Newley",
+       "fin": 1999
+      },
+      {
+       "mbid": "40e69149-45a7-4dab-8128-c5a4d9654eeb",
+       "nombre": "Petula Clark"
+      },
+      {
+       "mbid": "267f7395-1854-4eda-9d07-49368181fc14",
+       "nombre": "Helen Shapiro"
+      },
+      {
+       "mbid": "4486b1d3-d648-4a79-acbb-aa61da629813",
+       "nombre": "John Leyton"
+      },
+      {
+       "mbid": "86d312b4-3081-4a47-9679-10e9660886bc",
+       "nombre": "Billy J. Kramer"
+      },
+      {
+       "mbid": "49a8883c-3b93-45a3-821a-f53b9d4610bb",
+       "nombre": "The Dakotas"
+      },
+      {
+       "mbid": "e002853b-7843-449b-a46a-c35fe6b8bed5",
+       "nombre": "Cilla Black",
+       "fin": 2015
+      },
+      {
+       "mbid": "d8fca938-6479-4697-bdcd-71e493977877",
+       "nombre": "Georgie Fame & the Blue Flames",
+       "fin": 1966
+      },
+      {
+       "mbid": "d4305549-6b4e-4a57-b24d-8af0743fe191",
+       "nombre": "The Hollies"
+      },
+      {
+       "mbid": "45433c63-c874-47e9-a761-c20963d47fa7",
+       "nombre": "The Walker Brothers",
+       "fin": 1978
+      },
+      {
+       "mbid": "1632e145-800c-47da-b2a4-bdde648a73fa",
+       "nombre": "Ken Dodd",
+       "fin": 2018
+      },
+      {
+       "mbid": "178fdfdf-e02e-4608-9b51-e53471e28a58",
+       "nombre": "The Spencer Davis Group",
+       "fin": 1969
+      },
+      {
+       "mbid": "c2e36518-9c3b-4dcb-82ad-a3fc7fe99c67",
+       "nombre": "Nancy Sinatra"
+      },
+      {
+       "mbid": "197450cd-0124-4164-b723-3c22dd16494d",
+       "nombre": "Frank Sinatra",
+       "fin": 1998
+      },
+      {
+       "mbid": "ebfc1398-8d96-47e3-82c3-f782abcdb13d",
+       "nombre": "The Beach Boys",
+       "fin": 2026
+      },
+      {
+       "mbid": "bf0f7e29-dfe1-416c-b5c6-f9ebc19ea810",
+       "nombre": "Bee Gees",
+       "fin": 2003
+      },
+      {
+       "mbid": "17776099-2662-48e0-9a51-7e3cbe0930fa",
+       "nombre": "Georgie Fame"
+      },
+      {
+       "mbid": "a13c01e2-7739-4b25-af65-38e2fcb560e2",
+       "nombre": "Tommy James & the Shondells",
+       "fin": 1970
+      },
+      {
+       "mbid": "5bacccbb-aedc-48df-abb9-07b204ca9403",
+       "nombre": "The Scaffold"
+      },
+      {
+       "mbid": "b15f5684-f132-43a1-a577-f7f7986b31a0",
+       "nombre": "Marmalade"
+      },
+      {
+       "mbid": "623d5f3f-3093-4711-881f-ed33eda10882",
+       "nombre": "The Archies",
+       "fin": 1973
+      },
+      {
+       "mbid": "8279e65a-bcdb-4796-82dd-ddfe577ccc04",
+       "nombre": "Emile Ford",
+       "fin": 2016
+      },
+      {
+       "mbid": "6db5facc-418b-452d-ae0a-3211bc8d64d4",
+       "nombre": "Michael Holliday",
+       "fin": 1963
+      },
+      {
+       "mbid": "e3cd1a30-7c61-49b0-bbdd-39425200334b",
+       "nombre": "Adam Faith",
+       "fin": 2003
+      },
+      {
+       "mbid": "ac5fc994-05fc-4bf2-ac01-25977bf9e76b",
+       "nombre": "Johnny Preston",
+       "fin": 2011
+      },
+      {
+       "mbid": "a021814d-8911-481d-903a-bbbfc6d24068",
+       "nombre": "Lonnie Donegan",
+       "fin": 2002
+      },
+      {
+       "mbid": "17995d1c-5b3c-4ee9-98f5-105ee3b4ada1",
+       "nombre": "Eddie Cochran",
+       "fin": 1960
+      },
+      {
+       "mbid": "a1a288ec-57b8-4e7d-b57b-751c242e0aa8",
+       "nombre": "Jimmy Jones",
+       "fin": 2012
+      },
+      {
+       "mbid": "bfa837a6-4373-4024-b608-c2c8944fc6ae",
+       "nombre": "Ricky Valance",
+       "fin": 2020
+      },
+      {
+       "mbid": "2e044523-e7a8-4167-99b4-f835b88ff712",
+       "nombre": "Johnny Tillotson",
+       "fin": 2025
+      },
+      {
+       "mbid": "bf34de40-5223-4b4a-9c08-cf170210e041",
+       "nombre": "The Marcels"
+      },
+      {
+       "mbid": "a7921b29-671a-4378-8a61-539cf73d7588",
+       "nombre": "Floyd Cramer",
+       "fin": 1997
+      },
+      {
+       "mbid": "0423bf65-b252-4c90-a59f-3d085fb067d9",
+       "nombre": "The Temperance Seven"
+      },
+      {
+       "mbid": "2e885bfb-1f59-49cf-8d51-e743445e1b48",
+       "nombre": "Del Shannon",
+       "fin": 1990
+      },
+      {
+       "mbid": "d45ae808-611f-4625-9dcc-61d4b1e37a45",
+       "nombre": "Eden Kane"
+      }
+     ]
+    },
+    {
+     "id": "uk-1970",
+     "nombre": "Reino Unido, años 70",
+     "fuente": "Wikipedia: números uno",
+     "antigua": true,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "d87e52c5-bb8d-4da8-b941-9f4928627dc8",
+       "nombre": "ABBA",
+       "fin": 2022
+      },
+      {
+       "mbid": "2e700147-56a3-416b-a95d-381ea42f947f",
+       "nombre": "Slade",
+       "fin": 1992
+      },
+      {
+       "mbid": "c842d29f-a297-48cd-bb71-4f77fd672b16",
+       "nombre": "T. Rex",
+       "fin": 1977
+      },
+      {
+       "mbid": "a35237a0-4f47-40a6-b6f3-1e786db23402",
+       "nombre": "Rod Stewart"
+      },
+      {
+       "mbid": "d9581fbb-e1d1-4353-b2b8-033ddaf4f40c",
+       "nombre": "Brotherhood of Man"
+      },
+      {
+       "mbid": "5e05d900-51e0-4dda-81e2-f4c0bd7ed5e6",
+       "nombre": "Gary Glitter"
+      },
+      {
+       "mbid": "94f4c61e-5cf3-4cba-ab3e-9bd5be99f6ab",
+       "nombre": "John Travolta"
+      },
+      {
+       "mbid": "10ccb5d8-f9d5-4954-9441-3419b522a214",
+       "nombre": "Olivia Newton‐John",
+       "fin": 2022
+      },
+      {
+       "mbid": "0caf9760-a755-4f14-a0ac-f669991527ab",
+       "nombre": "Donny Osmond"
+      },
+      {
+       "mbid": "f37c537b-3557-4031-bfd6-ab63ced32854",
+       "nombre": "10cc"
+      },
+      {
+       "mbid": "233f3611-b9d7-4ce3-a835-ed01b19d2d2d",
+       "nombre": "Mud",
+       "fin": 1990
+      },
+      {
+       "mbid": "fc0a5289-4b77-4246-9c8d-857c8b617f5d",
+       "nombre": "Art Garfunkel"
+      },
+      {
+       "mbid": "5403bf6e-bc1d-4e62-b31f-926a2bf66a14",
+       "nombre": "Boney M.",
+       "fin": 1986
+      },
+      {
+       "mbid": "d99a6247-94ab-4685-87df-572ba6ef44b7",
+       "nombre": "Mungo Jerry"
+      },
+      {
+       "mbid": "01809552-4f87-45b0-afff-2c6f0730a3be",
+       "nombre": "Elvis Presley",
+       "fin": 1977
+      },
+      {
+       "mbid": "cabebdc4-5803-4605-8f3f-ddaf92f7b5ad",
+       "nombre": "The New Seekers"
+      },
+      {
+       "mbid": "28cc1f98-add6-49d5-820a-ce973ee2954b",
+       "nombre": "Bay City Rollers",
+       "fin": 1987
+      },
+      {
+       "mbid": "0383dadf-2a4e-4d10-a46a-e9e041da8eb3",
+       "nombre": "Queen"
+      },
+      {
+       "mbid": "6dd17597-10fc-49e1-bb5a-cb889534e43c",
+       "nombre": "David Soul",
+       "fin": 2024
+      },
+      {
+       "mbid": "d922d727-240a-4432-9a88-05a7cf9bc403",
+       "nombre": "Wings",
+       "fin": 1981
+      },
+      {
+       "mbid": "4d2956d1-a3f7-44bb-9a41-67563e1a0c94",
+       "nombre": "Blondie"
+      },
+      {
+       "mbid": "6d1a5b3d-730c-4b10-b83d-ef2c98ce86f3",
+       "nombre": "Freda Payne"
+      },
+      {
+       "mbid": "ec4b6d29-527c-4cc0-89bb-8a4775f350d0",
+       "nombre": "Dave Edmunds"
+      },
+      {
+       "mbid": "db0bffb2-d6fd-47af-8b3a-d1f1af905096",
+       "nombre": "Tony Orlando & Dawn",
+       "fin": 1977
+      },
+      {
+       "mbid": "37095068-147b-4c68-8d79-ea25a92b590a",
+       "nombre": "David Cassidy",
+       "fin": 2017
+      },
+      {
+       "mbid": "215394ba-3d0c-4b57-b284-ec5bb4a5ad25",
+       "nombre": "Gilbert O’Sullivan"
+      },
+      {
+       "mbid": "9a121283-e355-4741-8729-f4b84650ff78",
+       "nombre": "Wizzard",
+       "fin": 1975
+      },
+      {
+       "mbid": "2c16cb3f-e85f-4158-889f-ffc038f5792d",
+       "nombre": "Suzi Quatro"
+      },
+      {
+       "mbid": "c1fcc2cd-60f0-4a55-a2a2-5068830f8ddd",
+       "nombre": "Simon Park Orchestra"
+      },
+      {
+       "mbid": "822e180a-061a-4da0-a1f3-35e8bdf5f240",
+       "nombre": "David Essex"
+      },
+      {
+       "mbid": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+       "nombre": "Elton John"
+      },
+      {
+       "mbid": "ccb4d559-44f9-4927-9cf3-cd1530cc5bcc",
+       "nombre": "Kiki Dee"
+      },
+      {
+       "mbid": "d750e56b-e64e-4062-a69f-861b9ed975ad",
+       "nombre": "Julie Covington"
+      },
+      {
+       "mbid": "bf0f7e29-dfe1-416c-b5c6-f9ebc19ea810",
+       "nombre": "Bee Gees",
+       "fin": 2003
+      },
+      {
+       "mbid": "47aa3e97-f623-4472-8e54-da886c6a6e20",
+       "nombre": "The Boomtown Rats",
+       "fin": 1986
+      },
+      {
+       "mbid": "f19d3d49-be22-4ca6-9903-64d86984fbf2",
+       "nombre": "Village People"
+      },
+      {
+       "mbid": "ee9290ab-f193-4b22-80b1-a9fbbbda1686",
+       "nombre": "The Blockheads"
+      },
+      {
+       "mbid": "9e0e2b01-41db-4008-bd8b-988977d6019a",
+       "nombre": "The Police",
+       "fin": 1986
+      },
+      {
+       "mbid": "83d91898-7763-47d7-b03b-b92132375c47",
+       "nombre": "Pink Floyd",
+       "fin": 2014
+      },
+      {
+       "mbid": "a56dfbb1-a51d-46c3-a0bd-c60dcad1f27c",
+       "nombre": "Rolf Harris",
+       "fin": 2023
+      },
+      {
+       "mbid": "5528ebce-9a4e-4e16-8e75-211e475928d6",
+       "nombre": "Edison Lighthouse"
+      },
+      {
+       "mbid": "b74b7690-082b-49d8-882f-330f3b36b613",
+       "nombre": "Lee Marvin",
+       "fin": 1987
+      },
+      {
+       "mbid": "5d02f264-e225-41ff-83f7-d9b1f0b1874a",
+       "nombre": "Simon & Garfunkel",
+       "fin": 1970
+      },
+      {
+       "mbid": "e0d70573-a721-489f-8ccb-824fcee4fb51",
+       "nombre": "Dana"
+      },
+      {
+       "mbid": "8f6ade41-0e4d-477c-9ef7-42591fed1133",
+       "nombre": "Norman Greenbaum"
+      },
+      {
+       "mbid": "1fd8dfc0-12b3-485e-8c4d-a49ec4fb7de1",
+       "nombre": "England National Football Team"
+      },
+      {
+       "mbid": "ecdfbb29-8e09-467e-a4cf-25a8d3d2d83b",
+       "nombre": "Christie"
+      },
+      {
+       "mbid": "6a4c2d34-7f7f-4f87-b17f-b5540aa840db",
+       "nombre": "The Miracles",
+       "fin": 1978
+      },
+      {
+       "mbid": "dcc682d6-f7cb-4863-8a34-aaea25d84e2f",
+       "nombre": "Matthews’ Southern Comfort"
+      },
+      {
+       "mbid": "06fb1c8b-566e-4cb2-985b-b467c90781d4",
+       "nombre": "Jimi Hendrix",
+       "fin": 1970
+      }
+     ]
+    },
+    {
+     "id": "uk-1980",
+     "nombre": "Reino Unido, años 80",
+     "fuente": "Wikipedia: números uno",
+     "antigua": true,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "c09c8263-40ef-4352-8031-e438b1ce68fc",
+       "nombre": "Frankie Goes to Hollywood",
+       "fin": 2023
+      },
+      {
+       "mbid": "79239441-bfd5-4981-a70c-55c3f15c1287",
+       "nombre": "Madonna"
+      },
+      {
+       "mbid": "d570bb31-b9ca-45a4-a2d9-11b186d9c159",
+       "nombre": "Wham!",
+       "fin": 1986
+      },
+      {
+       "mbid": "2fddb92d-24b2-46a5-bf28-3aed46f4684c",
+       "nombre": "Kylie Minogue"
+      },
+      {
+       "mbid": "fc8e4da5-8a8c-4c7c-b999-2a9b7a093037",
+       "nombre": "Jive Bunny & the Mastermixers"
+      },
+      {
+       "mbid": "23228f18-01d5-493e-94ce-cfcde82a8db2",
+       "nombre": "The Jam",
+       "fin": 1982
+      },
+      {
+       "mbid": "5441c29d-3602-4898-b1a1-b77fa23b8e50",
+       "nombre": "David Bowie",
+       "fin": 2016
+      },
+      {
+       "mbid": "4d5447d7-c61c-4120-ba1b-d7f471d385b9",
+       "nombre": "John Lennon",
+       "fin": 1980
+      },
+      {
+       "mbid": "e0195400-ad63-4a21-8d56-9a96647cb24e",
+       "nombre": "Shakin’ Stevens"
+      },
+      {
+       "mbid": "ccb8f30e-4d71-40c4-8b1d-846dafe73e2c",
+       "nombre": "George Michael",
+       "fin": 2016
+      },
+      {
+       "mbid": "be540c02-7898-4b79-9acc-c8122c7d9e83",
+       "nombre": "Pet Shop Boys"
+      },
+      {
+       "mbid": "e2f73100-bd6d-4891-9e1d-5de68a76e484",
+       "nombre": "Jason Donovan"
+      },
+      {
+       "mbid": "4d2956d1-a3f7-44bb-9a41-67563e1a0c94",
+       "nombre": "Blondie"
+      },
+      {
+       "mbid": "9e0e2b01-41db-4008-bd8b-988977d6019a",
+       "nombre": "The Police",
+       "fin": 1986
+      },
+      {
+       "mbid": "81b9c72d-8d46-446b-a420-ba618d89636e",
+       "nombre": "Bucks Fizz"
+      },
+      {
+       "mbid": "75d4f194-969c-4538-b789-742f3eb3d02c",
+       "nombre": "Adam and the Ants",
+       "fin": 1982
+      },
+      {
+       "mbid": "f27ec8db-af05-4f36-916e-3d57f91ecf5e",
+       "nombre": "Michael Jackson",
+       "fin": 2009
+      },
+      {
+       "mbid": "ba550d0e-adac-4864-b88b-407cab5e76af",
+       "nombre": "Paul McCartney"
+      },
+      {
+       "mbid": "1ee18fb3-18a6-4c7f-8ba0-bc41cdd0462e",
+       "nombre": "Stevie Wonder"
+      },
+      {
+       "mbid": "81435053-e1a2-48a4-adfd-e89f310c7b38",
+       "nombre": "Culture Club"
+      },
+      {
+       "mbid": "401c3991-b76b-499d-8082-9f2df958ef78",
+       "nombre": "Phil Collins"
+      },
+      {
+       "mbid": "0307edfc-437c-4b48-8700-80680e66a228",
+       "nombre": "Whitney Houston",
+       "fin": 2012
+      },
+      {
+       "mbid": "ccce2053-7007-4c36-b1e7-f8fcf5023a12",
+       "nombre": "Dexys Midnight Runners"
+      },
+      {
+       "mbid": "7adaabfb-acfb-47bc-8c7c-59471c2f0db8",
+       "nombre": "The Human League"
+      },
+      {
+       "mbid": "7113aab7-628f-4050-ae49-dbecac110ca8",
+       "nombre": "UB40"
+      },
+      {
+       "mbid": "64b94289-9474-4d43-8c93-918ccc1920d1",
+       "nombre": "Billy Joel"
+      },
+      {
+       "mbid": "0a92c550-20c7-43bc-98ed-777e13c54dff",
+       "nombre": "Jennifer Rush"
+      },
+      {
+       "mbid": "d73596bb-a8f8-4aae-a323-d881f5245149",
+       "nombre": "Black Box",
+       "fin": 1998
+      },
+      {
+       "mbid": "07eb40a2-2914-439c-a01d-15a685b84ddf",
+       "nombre": "The Specials"
+      },
+      {
+       "mbid": "d87e52c5-bb8d-4da8-b941-9f4928627dc8",
+       "nombre": "ABBA",
+       "fin": 2022
+      },
+      {
+       "mbid": "b299aed1-a9ac-4fc5-bd4a-022eecc46d08",
+       "nombre": "Tight Fit"
+      },
+      {
+       "mbid": "26358fa2-80c2-47b0-a08b-33817caca7e8",
+       "nombre": "Irene Cara",
+       "fin": 2022
+      },
+      {
+       "mbid": "55ef024a-6cc0-49ed-8ce2-2e12193c0f46",
+       "nombre": "Survivor",
+       "fin": 2020
+      },
+      {
+       "mbid": "1a1cd7f3-e5df-4eca-bae2-2757c9e656b5",
+       "nombre": "Duran Duran"
+      },
+      {
+       "mbid": "9652d56e-ee75-4a19-a1db-6637a4f1bfbe",
+       "nombre": "The Flying Pickets"
+      },
+      {
+       "mbid": "3cb25fb2-5547-4b05-adec-1a5e37830d46",
+       "nombre": "Lionel Richie"
+      },
+      {
+       "mbid": "58e2800d-991d-4fe9-860b-1d27931ae8de",
+       "nombre": "Paul Hardcastle"
+      },
+      {
+       "mbid": "b5c2fdfc-d037-45b8-84f9-09ebb7ff8aa1",
+       "nombre": "Cliff Richard"
+      },
+      {
+       "mbid": "db92a151-1ac2-438b-bc43-b82e149ddd50",
+       "nombre": "Rick Astley"
+      },
+      {
+       "mbid": "63721b20-b058-4176-a057-50dcd8044af6",
+       "nombre": "T’Pau",
+       "fin": 1992
+      },
+      {
+       "mbid": "6041bca6-d070-4894-8019-da9538f2c33d",
+       "nombre": "Yazz"
+      },
+      {
+       "mbid": "83d91898-7763-47d7-b03b-b92132375c47",
+       "nombre": "Pink Floyd",
+       "fin": 2014
+      },
+      {
+       "mbid": "e9c832b0-384b-4ee6-aec0-111372784aac",
+       "nombre": "Pretenders"
+      },
+      {
+       "mbid": "c3d14b41-a48d-488f-bfed-ce0597bb0b1f",
+       "nombre": "Kenny Rogers",
+       "fin": 2020
+      },
+      {
+       "mbid": "b97d3b5f-f939-4559-9782-5890a9b64963",
+       "nombre": "Fern Kinney"
+      },
+      {
+       "mbid": "fd2b6371-5b61-4068-8baa-9c333c97dfd7",
+       "nombre": "The Spinners"
+      },
+      {
+       "mbid": "6f929291-881c-4eb3-8711-54546f52dd01",
+       "nombre": "Johnny Logan"
+      },
+      {
+       "mbid": "fa19ee38-c2a9-4ed1-9b24-a18100cf9db3",
+       "nombre": "Don McLean",
+       "fin": 2026
+      },
+      {
+       "mbid": "10ccb5d8-f9d5-4954-9441-3419b522a214",
+       "nombre": "Olivia Newton‐John",
+       "fin": 2022
+      },
+      {
+       "mbid": "0c502791-4ee9-4c5f-9696-0602b721ff3b",
+       "nombre": "Electric Light Orchestra",
+       "fin": 2025
+      }
+     ]
+    },
+    {
+     "id": "uk-1990",
+     "nombre": "Reino Unido, años 90",
+     "fuente": "Wikipedia: números uno",
+     "antigua": true,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "bf0caafc-2b20-4e07-ab85-87e14ff430ce",
+       "nombre": "Spice Girls",
+       "fin": 2008
+      },
+      {
+       "mbid": "24d2505b-388c-46cc-8a64-48223ea6d78d",
+       "nombre": "Take That"
+      },
+      {
+       "mbid": "5523ed49-38bc-44fa-8670-2a9c354de0b1",
+       "nombre": "Boyzone"
+      },
+      {
+       "mbid": "e713d234-4271-493b-bce2-79a3be25d565",
+       "nombre": "Robson & Jerome",
+       "fin": 1997
+      },
+      {
+       "mbid": "f27ec8db-af05-4f36-916e-3d57f91ecf5e",
+       "nombre": "Michael Jackson",
+       "fin": 2009
+      },
+      {
+       "mbid": "39ab1aed-75e0-4140-bd47-540276886b60",
+       "nombre": "Oasis"
+      },
+      {
+       "mbid": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+       "nombre": "Elton John"
+      },
+      {
+       "mbid": "bfcc6d75-a6a5-4bc6-8282-47aec8531818",
+       "nombre": "Cher"
+      },
+      {
+       "mbid": "847e8a0c-cc20-4213-9e16-975515c2a926",
+       "nombre": "Céline Dion"
+      },
+      {
+       "mbid": "2e4c4409-4fdd-4654-a2cf-9a4247f307de",
+       "nombre": "B*Witched"
+      },
+      {
+       "mbid": "5f000e69-3cfd-4871-8f1b-faa7f0d4bcbc",
+       "nombre": "Westlife"
+      },
+      {
+       "mbid": "0383dadf-2a4e-4d10-a46a-e9e041da8eb3",
+       "nombre": "Queen"
+      },
+      {
+       "mbid": "ccb8f30e-4d71-40c4-8b1d-846dafe73e2c",
+       "nombre": "George Michael",
+       "fin": 2016
+      },
+      {
+       "mbid": "a1ed5e33-22ff-4e7d-a457-42f4309e135f",
+       "nombre": "Aqua",
+       "fin": 2026
+      },
+      {
+       "mbid": "a371601f-c184-4683-806d-2eb35e88f0d7",
+       "nombre": "All Saints"
+      },
+      {
+       "mbid": "4dbf5678-7a31-406a-abbe-232f8ac2cd63",
+       "nombre": "Bryan Adams"
+      },
+      {
+       "mbid": "45bbfc68-2523-49e4-96f7-d7d1c3d41aac",
+       "nombre": "Wet Wet Wet"
+      },
+      {
+       "mbid": "4f69a7a1-a499-48f7-b0f4-d9bf2270cbd8",
+       "nombre": "David Baddiel"
+      },
+      {
+       "mbid": "f035320f-c286-475f-9fd1-8ef9884c1a6b",
+       "nombre": "Frank Skinner"
+      },
+      {
+       "mbid": "1ba601a0-3401-4b28-8ddd-9af8203661e8",
+       "nombre": "The Lightning Seeds"
+      },
+      {
+       "mbid": "cd23732d-ffd2-444e-8884-53475d7ac7d9",
+       "nombre": "Snap!"
+      },
+      {
+       "mbid": "0307edfc-437c-4b48-8700-80680e66a228",
+       "nombre": "Whitney Houston",
+       "fin": 2012
+      },
+      {
+       "mbid": "b134d1bf-c7c7-4427-93ac-9fdbc2b59ef1",
+       "nombre": "Meat Loaf",
+       "fin": 2022
+      },
+      {
+       "mbid": "ea321799-9b1d-4e74-a074-a5facf597d82",
+       "nombre": "Fugees"
+      },
+      {
+       "mbid": "cabb4fcf-4067-4ba5-908d-76ee66fcf0c6",
+       "nombre": "Diddy"
+      },
+      {
+       "mbid": "ebcd0bad-75ef-4203-b7b3-7af38a9ef198",
+       "nombre": "Faith Evans"
+      },
+      {
+       "mbid": "5ecc3f72-20a6-47a0-8dc5-fb0b3dadeea0",
+       "nombre": "Run‐D.M.C.",
+       "fin": 2002
+      },
+      {
+       "mbid": "c9df45d4-b84b-499f-ae58-3d5a4b94d5e8",
+       "nombre": "Jason Nevins"
+      },
+      {
+       "mbid": "b5c2fdfc-d037-45b8-84f9-09ebb7ff8aa1",
+       "nombre": "Cliff Richard"
+      },
+      {
+       "mbid": "4f20b3e2-adda-4063-a43b-2432ddf9ba8d",
+       "nombre": "Shakespears Sister"
+      },
+      {
+       "mbid": "7113aab7-628f-4050-ae49-dbecac110ca8",
+       "nombre": "UB40"
+      },
+      {
+       "mbid": "5b8e2fed-2444-4458-973f-f501add4ba83",
+       "nombre": "Mr Blobby"
+      },
+      {
+       "mbid": "4a4ee089-93b1-4470-af9a-6ff575d32704",
+       "nombre": "The Prodigy"
+      },
+      {
+       "mbid": "c2d25856-a09a-4d15-b404-77dd19c19e63",
+       "nombre": "R. Kelly"
+      },
+      {
+       "mbid": "9132d515-dc0e-4494-85ae-20f06eed14f9",
+       "nombre": "112"
+      },
+      {
+       "mbid": "db4624cf-0e44-481e-a9dc-2142b833ec2f",
+       "nombre": "Robbie Williams"
+      },
+      {
+       "mbid": "c78a77fa-507c-4c07-947a-0355029453bd",
+       "nombre": "Sinéad O’Connor",
+       "fin": 2023
+      },
+      {
+       "mbid": "79239441-bfd5-4981-a70c-55c3f15c1287",
+       "nombre": "Madonna"
+      },
+      {
+       "mbid": "1ac3366a-a0e9-4a55-8f6e-796fce32a3b2",
+       "nombre": "The Righteous Brothers",
+       "fin": 2003
+      },
+      {
+       "mbid": "2d5583be-aafd-41ec-addd-df85913855ef",
+       "nombre": "Vanilla Ice"
+      },
+      {
+       "mbid": "a3cb23fc-acd3-4ce0-8f36-1e5aa6a18432",
+       "nombre": "U2"
+      },
+      {
+       "mbid": "07eaca09-98e9-421a-ac3e-cc007550b2f5",
+       "nombre": "Charles & Eddie",
+       "fin": 1995
+      },
+      {
+       "mbid": "fc63d806-ca89-4ea3-a404-ee6de695743f",
+       "nombre": "Shaggy"
+      },
+      {
+       "mbid": "d4a1404d-e00c-4bac-b3ba-e3557f6468d6",
+       "nombre": "Ace of Base"
+      },
+      {
+       "mbid": "b72bd66f-178f-4c86-b625-a077408140eb",
+       "nombre": "Whigfield"
+      },
+      {
+       "mbid": "71e439be-9da4-40ed-a52a-6b1f950cd31a",
+       "nombre": "Pato Banton"
+      },
+      {
+       "mbid": "ee20d564-25ca-4ef5-aba7-93a39f78ed60",
+       "nombre": "East 17"
+      },
+      {
+       "mbid": "64585ad9-a908-422f-b675-8ab7386d5164",
+       "nombre": "Rednex"
+      },
+      {
+       "mbid": "48461bda-7e92-46f3-aab4-f5cfb787b376",
+       "nombre": "The Outhere Brothers"
+      },
+      {
+       "mbid": "ba853904-ae25-4ebb-89d6-c44cfbd71bd2",
+       "nombre": "Blur"
+      }
+     ]
+    },
+    {
+     "id": "uk-2000",
+     "nombre": "Reino Unido, años 2000",
+     "fuente": "Wikipedia: números uno",
+     "antigua": true,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "5f000e69-3cfd-4871-8f1b-faa7f0d4bcbc",
+       "nombre": "Westlife"
+      },
+      {
+       "mbid": "b95ce3ff-3d05-4e87-9e01-c97b66af13d4",
+       "nombre": "Eminem"
+      },
+      {
+       "mbid": "72d3dc3f-3984-42b9-89de-42d6eeb1abf3",
+       "nombre": "McFly"
+      },
+      {
+       "mbid": "dfa715ac-b536-44df-af43-570d3ea3edec",
+       "nombre": "Sugababes"
+      },
+      {
+       "mbid": "d5be5333-4171-427e-8e12-732087c6b78e",
+       "nombre": "Black Eyed Peas"
+      },
+      {
+       "mbid": "79239441-bfd5-4981-a70c-55c3f15c1287",
+       "nombre": "Madonna"
+      },
+      {
+       "mbid": "db4624cf-0e44-481e-a9dc-2142b833ec2f",
+       "nombre": "Robbie Williams"
+      },
+      {
+       "mbid": "7240a9e1-01d1-4322-b34a-ad573703f108",
+       "nombre": "Will Young"
+      },
+      {
+       "mbid": "32b81271-e4e7-4ee0-a095-63c7bdac69b8",
+       "nombre": "Gareth Gates"
+      },
+      {
+       "mbid": "a0b2f210-cd3a-453d-937d-e4f2658d17c7",
+       "nombre": "Girls Aloud"
+      },
+      {
+       "mbid": "859d0860-d480-4efd-970c-c05d5f1776b8",
+       "nombre": "Beyoncé"
+      },
+      {
+       "mbid": "f82bcf78-5b69-4622-a5ef-73800768d9ac",
+       "nombre": "JAŸ-Z"
+      },
+      {
+       "mbid": "45a663b5-b1cb-4a91-bff6-2bef7bbfdd76",
+       "nombre": "Britney Spears"
+      },
+      {
+       "mbid": "39ab1aed-75e0-4140-bd47-540276886b60",
+       "nombre": "Oasis"
+      },
+      {
+       "mbid": "a3cb23fc-acd3-4ce0-8f36-1e5aa6a18432",
+       "nombre": "U2"
+      },
+      {
+       "mbid": "01809552-4f87-45b0-afff-2c6f0730a3be",
+       "nombre": "Elvis Presley",
+       "fin": 1977
+      },
+      {
+       "mbid": "811900b2-68fc-4d41-8bad-69b7a1f4d628",
+       "nombre": "Nelly"
+      },
+      {
+       "mbid": "35b9706f-a6bb-4876-acf3-94fb82c62388",
+       "nombre": "Busted"
+      },
+      {
+       "mbid": "c4901095-0bc2-4cea-a8d3-e76de3cc325e",
+       "nombre": "S Club"
+      },
+      {
+       "mbid": "6fda00c2-449a-4bf4-838f-038d41a07c73",
+       "nombre": "Atomic Kitten",
+       "fin": 2024
+      },
+      {
+       "mbid": "9169bdc6-5725-45ec-bba5-e9df75dbe8cc",
+       "nombre": "Daniel Bedingfield"
+      },
+      {
+       "mbid": "bf24ca37-25f4-4e34-9aec-460b94364cfc",
+       "nombre": "Shakira"
+      },
+      {
+       "mbid": "8d552dfc-648f-401f-90de-e925013ca537",
+       "nombre": "Leona Lewis"
+      },
+      {
+       "mbid": "73e5e69d-3554-40d8-8516-00cb38737a1c",
+       "nombre": "Rihanna"
+      },
+      {
+       "mbid": "1a99cc88-aea3-4fe3-96b9-20791667f65f",
+       "nombre": "Dizzee Rascal"
+      },
+      {
+       "mbid": "650e7db6-b795-4eb5-a702-5ea2fc46c848",
+       "nombre": "Lady Gaga"
+      },
+      {
+       "mbid": "2fddb92d-24b2-46a5-bf28-3aed46f4684c",
+       "nombre": "Kylie Minogue"
+      },
+      {
+       "mbid": "b202beb7-99bd-47e7-8b72-195c8d72ebdd",
+       "nombre": "Christina Aguilera"
+      },
+      {
+       "mbid": "f4d5cc07-3bc9-4836-9b15-88a08359bc63",
+       "nombre": "P!nk"
+      },
+      {
+       "mbid": "9c79224c-70cd-4367-8d90-35ca99401b75",
+       "nombre": "Blue"
+      },
+      {
+       "mbid": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+       "nombre": "Elton John"
+      },
+      {
+       "mbid": "c6b86e5b-fc0a-4ac9-9b6e-962fc27b3516",
+       "nombre": "Peter Kay"
+      },
+      {
+       "mbid": "1138a764-2212-4d0a-b02d-0dc14df91e08",
+       "nombre": "Akon"
+      },
+      {
+       "mbid": "596ffa74-3d08-44ef-b113-765d43d12738",
+       "nombre": "Justin Timberlake"
+      },
+      {
+       "mbid": "24d2505b-388c-46cc-8a64-48223ea6d78d",
+       "nombre": "Take That"
+      },
+      {
+       "mbid": "164f0d73-1234-4e2c-8743-d77bf2191051",
+       "nombre": "Ye"
+      },
+      {
+       "mbid": "ed3d345c-20e1-4c26-8384-427c5ac58c38",
+       "nombre": "Alexandra Burke"
+      },
+      {
+       "mbid": "a371601f-c184-4683-806d-2eb35e88f0d7",
+       "nombre": "All Saints"
+      },
+      {
+       "mbid": "23207c32-6743-4982-9f46-e297b2e4eb14",
+       "nombre": "Geri Halliwell"
+      },
+      {
+       "mbid": "25b509ef-48ad-461b-a0bc-94cdddb8c919",
+       "nombre": "Melanie C"
+      },
+      {
+       "mbid": "89e39f67-65cc-4f90-b145-b1b56c209f8a",
+       "nombre": "Craig David"
+      },
+      {
+       "mbid": "f1cd545b-f17b-4d3a-98de-68b695bfe211",
+       "nombre": "Ronan Keating"
+      },
+      {
+       "mbid": "88d6db37-0d87-4e84-a949-9cf8e8879505",
+       "nombre": "Five"
+      },
+      {
+       "mbid": "dfd8ee47-6169-403a-be9e-31c75293280e",
+       "nombre": "A1",
+       "fin": 2002
+      },
+      {
+       "mbid": "a796b92e-c137-4895-9c89-10f900617a4f",
+       "nombre": "Destiny’s Child",
+       "fin": 2006
+      },
+      {
+       "mbid": "f0602f55-1770-483d-89bd-4bae0d0ac086",
+       "nombre": "Jennifer Lopez"
+      },
+      {
+       "mbid": "fc63d806-ca89-4ea3-a404-ee6de695743f",
+       "nombre": "Shaggy"
+      },
+      {
+       "mbid": "7e95e908-bc59-4881-a5f6-b545acc56154",
+       "nombre": "Hear’Say",
+       "fin": 2002
+      },
+      {
+       "mbid": "31bea673-d23a-4889-8da1-7cb040863268",
+       "nombre": "Kelly Rowland"
+      },
+      {
+       "mbid": "c2d25856-a09a-4d15-b404-77dd19c19e63",
+       "nombre": "R. Kelly"
+      }
+     ]
+    },
+    {
+     "id": "uk-2010",
+     "nombre": "Reino Unido, años 2010",
+     "fuente": "Wikipedia: números uno",
+     "antigua": false,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "e0140a67-e4d1-4f13-8a01-364355bee46e",
+       "nombre": "Justin Bieber"
+      },
+      {
+       "mbid": "8dd98bdc-80ec-4e93-8509-2f46bafc09a7",
+       "nombre": "Calvin Harris"
+      },
+      {
+       "mbid": "b8a7c51f-362c-4dcb-a259-bc6e0095f0a6",
+       "nombre": "Ed Sheeran"
+      },
+      {
+       "mbid": "5a85c140-dcf9-4dd2-b2c8-aff0471549f3",
+       "nombre": "Sam Smith"
+      },
+      {
+       "mbid": "73e5e69d-3554-40d8-8516-00cb38737a1c",
+       "nombre": "Rihanna"
+      },
+      {
+       "mbid": "3cce3d37-d44f-46a2-b1e3-cd7247d5015c",
+       "nombre": "Tinie Tempah"
+      },
+      {
+       "mbid": "afb680f2-b6eb-4cd7-a70b-a63b25c763d5",
+       "nombre": "Bruno Mars"
+      },
+      {
+       "mbid": "149f91ef-1287-46da-9a8e-87fee02f1471",
+       "nombre": "Pharrell Williams"
+      },
+      {
+       "mbid": "89ccd7c3-b4f8-45a6-a53f-e903eaaf96be",
+       "nombre": "Jess Glynne"
+      },
+      {
+       "mbid": "f4fdbb4c-e4b7-47a0-b83b-d91bbfcfa387",
+       "nombre": "Ariana Grande"
+      },
+      {
+       "mbid": "9fff2f8a-21e6-47de-a2b8-7f449929d43f",
+       "nombre": "Drake"
+      },
+      {
+       "mbid": "dacc2d64-7e59-42a8-87a9-10c53919aff2",
+       "nombre": "Clean Bandit"
+      },
+      {
+       "mbid": "6de0f914-3e60-4418-be3b-42e0feb6eb4d",
+       "nombre": "Jason Derulo"
+      },
+      {
+       "mbid": "d574c9bd-46f6-440a-8d6a-8412a283eeb1",
+       "nombre": "will.i.am"
+      },
+      {
+       "mbid": "1a425bbd-cca4-4b2c-aeb7-71cb176c828a",
+       "nombre": "One Direction",
+       "fin": 2015
+      },
+      {
+       "mbid": "302bd7b9-d012-4360-897a-93b00c855680",
+       "nombre": "David Guetta"
+      },
+      {
+       "mbid": "122d63fc-8671-43e4-9752-34e846d62a9c",
+       "nombre": "Katy Perry"
+      },
+      {
+       "mbid": "0b108024-ccb5-468f-b2e9-77ed4f5615c6",
+       "nombre": "Olly Murs"
+      },
+      {
+       "mbid": "38f59974-2f4d-4bfa-b2e3-d2696de1b675",
+       "nombre": "Little Mix"
+      },
+      {
+       "mbid": "c9dd033c-0270-463c-b3ec-f4b7712486fe",
+       "nombre": "Rita Ora"
+      },
+      {
+       "mbid": "d68fda90-ab8d-4799-be56-317ba4ae700f",
+       "nombre": "Luis Fonsi"
+      },
+      {
+       "mbid": "2f522f5c-111c-4ce8-8bd0-d82e97c227ad",
+       "nombre": "Daddy Yankee"
+      },
+      {
+       "mbid": "01b8b5bf-06cb-45da-85fb-61ada72fcd69",
+       "nombre": "Camila Cabello"
+      },
+      {
+       "mbid": "1533b219-74ef-4512-826f-42bca397fbb4",
+       "nombre": "JLS"
+      },
+      {
+       "mbid": "2d499150-1c42-4ffb-a90c-1cc635519d33",
+       "nombre": "Cheryl"
+      },
+      {
+       "mbid": "b7d92248-97e3-4450-8057-6fe06738f735",
+       "nombre": "Shawn Mendes"
+      },
+      {
+       "mbid": "6f1a58bf-9b1b-49cf-a44a-6cefad7ae04f",
+       "nombre": "Dua Lipa"
+      },
+      {
+       "mbid": "650e7db6-b795-4eb5-a702-5ea2fc46c848",
+       "nombre": "Lady Gaga"
+      },
+      {
+       "mbid": "94c338ff-1985-4429-9dc8-997b61bb5932",
+       "nombre": "B.o.B"
+      },
+      {
+       "mbid": "a4a01f5d-18e7-4571-8c3a-76ec0e24e2d7",
+       "nombre": "Ne‐Yo"
+      },
+      {
+       "mbid": "4593d49a-7f67-46ba-9ec0-126bd676286f",
+       "nombre": "Flo Rida"
+      },
+      {
+       "mbid": "d24fb461-dee8-41fc-bb15-2f13bb2644a6",
+       "nombre": "Jessie J"
+      },
+      {
+       "mbid": "cc2c9c3c-b7bc-4b8b-84d8-4fbd8779e493",
+       "nombre": "Adele"
+      },
+      {
+       "mbid": "b09ced80-aa65-43c1-9aa7-58b1e982eada",
+       "nombre": "Rudimental"
+      },
+      {
+       "mbid": "589ef702-7f3a-4a1c-8f2c-4727005cfc0e",
+       "nombre": "John Newman"
+      },
+      {
+       "mbid": "f5dfa020-ad69-41cd-b3d4-fd7af0414e94",
+       "nombre": "Wiz Khalifa"
+      },
+      {
+       "mbid": "56f62fe8-d3a0-46e0-b5df-a64a8b4b4274",
+       "nombre": "James Arthur"
+      },
+      {
+       "mbid": "c3da3346-2643-48a7-93cd-011f6834b3d7",
+       "nombre": "Sean Paul"
+      },
+      {
+       "mbid": "c3c82bdc-d9e7-4836-9746-c24ead47ca19",
+       "nombre": "Mark Ronson"
+      },
+      {
+       "mbid": "663f33f4-8e5f-4773-93ea-493a1135de9a",
+       "nombre": "Tones and I"
+      },
+      {
+       "mbid": "8b6f809d-a078-4042-81aa-659c79c8f4c2",
+       "nombre": "Roll Deep"
+      },
+      {
+       "mbid": "1a99cc88-aea3-4fe3-96b9-20791667f65f",
+       "nombre": "Dizzee Rascal"
+      },
+      {
+       "mbid": "bcb16f22-b064-4b80-b3a3-c824bccdbab1",
+       "nombre": "The Wanted"
+      },
+      {
+       "mbid": "fab34286-b8e1-4879-bce3-194e1358fbd2",
+       "nombre": "Kesha"
+      },
+      {
+       "mbid": "d262ea27-3ffe-40f7-b922-85c42d625e67",
+       "nombre": "Pitbull"
+      },
+      {
+       "mbid": "ddeb3502-8693-4619-b41d-263105f84477",
+       "nombre": "Example"
+      },
+      {
+       "mbid": "77049387-0580-4a3a-a05f-d12b5d6b5042",
+       "nombre": "DJ Fresh"
+      },
+      {
+       "mbid": "7cfaac66-62e5-4fcd-af1b-9d3aa8f68e8b",
+       "nombre": "Emeli Sandé"
+      },
+      {
+       "mbid": "0c2ffd64-7437-48ad-9bc4-a5aad0ed60d3",
+       "nombre": "Gareth Malone"
+      },
+      {
+       "mbid": "6f6fd596-76e0-4b82-aa37-f558ac2d337b",
+       "nombre": "Gotye"
+      }
+     ]
+    },
+    {
+     "id": "uk-2020",
+     "nombre": "Reino Unido, años 2020",
+     "fuente": "Wikipedia: números uno",
+     "antigua": false,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "d570bb31-b9ca-45a4-a2d9-11b186d9c159",
+       "nombre": "Wham!",
+       "fin": 1986
+      },
+      {
+       "mbid": "b8a7c51f-362c-4dcb-a259-bc6e0095f0a6",
+       "nombre": "Ed Sheeran"
+      },
+      {
+       "mbid": "20244d07-534f-4eff-b4d4-930878889970",
+       "nombre": "Taylor Swift"
+      },
+      {
+       "mbid": "1882fe91-cdd9-49c9-9956-8e06a3810bd4",
+       "nombre": "Sabrina Carpenter"
+      },
+      {
+       "mbid": "f93bac9e-b20a-403e-abc9-06a2fc151df1",
+       "nombre": "Dave"
+      },
+      {
+       "mbid": "15e0d608-0869-429b-898d-3d8db3ecedd5",
+       "nombre": "Olivia Dean"
+      },
+      {
+       "mbid": "526aab94-697f-44a9-b630-41d1c0505953",
+       "nombre": "Lewis Capaldi"
+      },
+      {
+       "mbid": "6925db17-f35e-42f3-a4eb-84ee6bf5d4b0",
+       "nombre": "Olivia Rodrigo"
+      },
+      {
+       "mbid": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+       "nombre": "Elton John"
+      },
+      {
+       "mbid": "7eb1ce54-a355-41f9-8d68-e018b096d427",
+       "nombre": "Harry Styles"
+      },
+      {
+       "mbid": "3478a5d1-bd96-4584-aa54-4d6e0a329658",
+       "nombre": "Sam Fender"
+      },
+      {
+       "mbid": "dc7fd424-6ba4-45cc-b407-7716c7bb3605",
+       "nombre": "HUNTR/X"
+      },
+      {
+       "mbid": "0f0a0c02-0aa6-4fc0-aad0-bb2e9d5bcbbb",
+       "nombre": "EJAE"
+      },
+      {
+       "mbid": "7b54e5e4-82f7-4dfe-9cd8-fc8d9f6815e3",
+       "nombre": "AUDREY NUNA"
+      },
+      {
+       "mbid": "59adde12-dd9d-40c6-9906-bd4357633915",
+       "nombre": "REI AMI"
+      },
+      {
+       "mbid": "f4abc0b5-3f7a-4eff-8f78-ac078dbce533",
+       "nombre": "Billie Eilish"
+      },
+      {
+       "mbid": "f4fdbb4c-e4b7-47a0-b83b-d91bbfcfa387",
+       "nombre": "Ariana Grande"
+      },
+      {
+       "mbid": "5051cf88-9e17-41e9-a923-44ea9c2116b8",
+       "nombre": "LadBaby"
+      },
+      {
+       "mbid": "609a2ea3-f446-4e31-8eef-9f7591afb55a",
+       "nombre": "Alex Warren"
+      },
+      {
+       "mbid": "33ca19f4-18c8-4411-98df-ac23890ce9f5",
+       "nombre": "Ellie Goulding"
+      },
+      {
+       "mbid": "c8b03190-306c-4120-bb0b-6f2ebfc06ea9",
+       "nombre": "The Weeknd"
+      },
+      {
+       "mbid": "7e9bd05a-117f-4cce-87bc-e011527a8b18",
+       "nombre": "MILEY"
+      },
+      {
+       "mbid": "b0337af1-8d93-4671-b6c9-ba306bf942bf",
+       "nombre": "Central Cee"
+      },
+      {
+       "mbid": "67fd5116-7a49-4abf-a34f-b08774128a7a",
+       "nombre": "Stormzy"
+      },
+      {
+       "mbid": "b95ce3ff-3d05-4e87-9e01-c97b66af13d4",
+       "nombre": "Eminem"
+      },
+      {
+       "mbid": "87ae83df-6173-40cc-a0f2-bad543faa6aa",
+       "nombre": "DaBaby"
+      },
+      {
+       "mbid": "5721c227-4caf-48b1-bbfc-1a4ed3276963",
+       "nombre": "Roddy Ricch"
+      },
+      {
+       "mbid": "494e8d09-f85b-4543-892f-a5096aed1cd4",
+       "nombre": "Mariah Carey"
+      },
+      {
+       "mbid": "6f1a58bf-9b1b-49cf-a44a-6cefad7ae04f",
+       "nombre": "Dua Lipa"
+      },
+      {
+       "mbid": "cc2c9c3c-b7bc-4b8b-84d8-4fbd8779e493",
+       "nombre": "Adele"
+      },
+      {
+       "mbid": "8be564c3-dfba-440b-af8c-4ffbceeef45e",
+       "nombre": "RAYE"
+      },
+      {
+       "mbid": "8dd98bdc-80ec-4e93-8509-2f46bafc09a7",
+       "nombre": "Calvin Harris"
+      },
+      {
+       "mbid": "859d0860-d480-4efd-970c-c05d5f1776b8",
+       "nombre": "Beyoncé"
+      },
+      {
+       "mbid": "f7441bc7-d7de-4813-a2fc-31a4033d396d",
+       "nombre": "Gracie Abrams"
+      },
+      {
+       "mbid": "56a55378-f155-48de-80a5-d80104221267",
+       "nombre": "Chappell Roan"
+      },
+      {
+       "mbid": "5b2a8faa-ffee-4706-a1a8-58f109bc8ca2",
+       "nombre": "Tems"
+      },
+      {
+       "mbid": "78a19169-ac75-4868-b504-7e2e073118e0",
+       "nombre": "Burna Boy"
+      },
+      {
+       "mbid": "4e4ebde4-0c56-4dec-844b-6c73adcdd92d",
+       "nombre": "Juice WRLD",
+       "fin": 2019
+      },
+      {
+       "mbid": "0f16ba6c-1874-42b9-b7a6-e060c2be454e",
+       "nombre": "SAINt JHN"
+      },
+      {
+       "mbid": "09402904-94b8-467d-a894-4a7b40045eaf",
+       "nombre": "Michael Ball"
+      },
+      {
+       "mbid": "122c4dbc-b20c-442d-80b7-62fe1a3f1838",
+       "nombre": "Tom Moore",
+       "fin": 2021
+      },
+      {
+       "mbid": "9fff2f8a-21e6-47de-a2b8-7f449929d43f",
+       "nombre": "Drake"
+      },
+      {
+       "mbid": "650e7db6-b795-4eb5-a702-5ea2fc46c848",
+       "nombre": "Lady Gaga"
+      },
+      {
+       "mbid": "b49817f8-3343-4639-9461-386fb951fa4b",
+       "nombre": "Jawsh 685"
+      },
+      {
+       "mbid": "6de0f914-3e60-4418-be3b-42e0feb6eb4d",
+       "nombre": "Jason Derulo"
+      },
+      {
+       "mbid": "7b545a9d-0be7-4a32-90ff-154489117216",
+       "nombre": "Joel Corry"
+      },
+      {
+       "mbid": "27e7c2e8-badc-4a97-8b93-24b6c530b038",
+       "nombre": "MNEK"
+      },
+      {
+       "mbid": "2f3c4d70-0462-40da-bba3-0aec5772c556",
+       "nombre": "Cardi B"
+      },
+      {
+       "mbid": "ee27b2d8-648c-4a9d-a68c-e55066959975",
+       "nombre": "Megan Thee Stallion"
+      },
+      {
+       "mbid": "0fe5df51-ba65-4784-ba85-7d024a107a8a",
+       "nombre": "24kGoldn"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "premios",
+   "nombre": "Premios",
+   "listas": [
+    {
+     "id": "grammy-disco",
+     "nombre": "Grammy al mejor disco",
+     "fuente": "Wikipedia: ganadores y nominados",
+     "antigua": true,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "197450cd-0124-4164-b723-3c22dd16494d",
+       "nombre": "Frank Sinatra",
+       "fin": 1998
+      },
+      {
+       "mbid": "20244d07-534f-4eff-b4d4-930878889970",
+       "nombre": "Taylor Swift"
+      },
+      {
+       "mbid": "650e7db6-b795-4eb5-a702-5ea2fc46c848",
+       "nombre": "Lady Gaga"
+      },
+      {
+       "mbid": "381086ea-f511-4aba-bdf9-71c753dc5077",
+       "nombre": "Kendrick Lamar"
+      },
+      {
+       "mbid": "56cd15a1-0d74-438b-8244-c96ffe1cae03",
+       "nombre": "Barbra Streisand"
+      },
+      {
+       "mbid": "859d0860-d480-4efd-970c-c05d5f1776b8",
+       "nombre": "Beyoncé"
+      },
+      {
+       "mbid": "164f0d73-1234-4e2c-8743-d77bf2191051",
+       "nombre": "Ye"
+      },
+      {
+       "mbid": "05517043-ff78-4988-9c22-88c68588ebb9",
+       "nombre": "Paul Simon"
+      },
+      {
+       "mbid": "64b94289-9474-4d43-8c93-918ccc1920d1",
+       "nombre": "Billy Joel"
+      },
+      {
+       "mbid": "b10bbbfc-cf9e-42e0-be17-e2c3e1d2600d",
+       "nombre": "The Beatles",
+       "fin": 1970
+      },
+      {
+       "mbid": "6925db17-f35e-42f3-a4eb-84ee6bf5d4b0",
+       "nombre": "Olivia Rodrigo"
+      },
+      {
+       "mbid": "e0140a67-e4d1-4f13-8a01-364355bee46e",
+       "nombre": "Justin Bieber"
+      },
+      {
+       "mbid": "cc197bad-dc9c-440d-a5b5-d52ba2e14234",
+       "nombre": "Coldplay"
+      },
+      {
+       "mbid": "93998e01-ff53-4af7-ba2a-5674adcdf21e",
+       "nombre": "H.E.R."
+      },
+      {
+       "mbid": "b95ce3ff-3d05-4e87-9e01-c97b66af13d4",
+       "nombre": "Eminem"
+      },
+      {
+       "mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+       "nombre": "Radiohead"
+      },
+      {
+       "mbid": "3248ed2d-bada-41b5-a7b6-ac88faa1f1ac",
+       "nombre": "The Chicks"
+      },
+      {
+       "mbid": "494e8d09-f85b-4543-892f-a5096aed1cd4",
+       "nombre": "Mariah Carey"
+      },
+      {
+       "mbid": "ba550d0e-adac-4864-b88b-407cab5e76af",
+       "nombre": "Paul McCartney"
+      },
+      {
+       "mbid": "a3cb23fc-acd3-4ce0-8f36-1e5aa6a18432",
+       "nombre": "U2"
+      },
+      {
+       "mbid": "7944ed53-2a58-4035-9b93-140a71e41c34",
+       "nombre": "Sting"
+      },
+      {
+       "mbid": "b83bc61f-8451-4a5d-8b8e-7e9ed295e822",
+       "nombre": "Elton John"
+      },
+      {
+       "mbid": "83e71a21-caf7-4e48-8ff7-6512d51e88a3",
+       "nombre": "Henry Mancini",
+       "fin": 1994
+      },
+      {
+       "mbid": "afb680f2-b6eb-4cd7-a70b-a63b25c763d5",
+       "nombre": "Bruno Mars"
+      },
+      {
+       "mbid": "1882fe91-cdd9-49c9-9956-8e06a3810bd4",
+       "nombre": "Sabrina Carpenter"
+      },
+      {
+       "mbid": "f4abc0b5-3f7a-4eff-8f78-ac078dbce533",
+       "nombre": "Billie Eilish"
+      },
+      {
+       "mbid": "1df15ee0-b52b-4315-9cb9-bc5a27a685e9",
+       "nombre": "Jacob Collier"
+      },
+      {
+       "mbid": "b7539c32-53e7-4908-bda3-81449c367da6",
+       "nombre": "Lana Del Rey"
+      },
+      {
+       "mbid": "ee190f6b-7d98-43ec-b924-da5f8018eca0",
+       "nombre": "Janelle Monáe"
+      },
+      {
+       "mbid": "8fb5370b-9568-4b61-9da5-2aa12c9928db",
+       "nombre": "Lizzo"
+      },
+      {
+       "mbid": "baf05baf-69fb-47dd-93c2-033536b8c385",
+       "nombre": "Brandi Carlile"
+      },
+      {
+       "mbid": "cc2c9c3c-b7bc-4b8b-84d8-4fbd8779e493",
+       "nombre": "Adele"
+      },
+      {
+       "mbid": "0b30341b-b59d-4979-8130-b66c0e475321",
+       "nombre": "Lil Nas X"
+      },
+      {
+       "mbid": "8be0594f-8c13-46bb-ab06-f93ffba5c776",
+       "nombre": "Tony Bennett",
+       "fin": 2023
+      },
+      {
+       "mbid": "b1e26560-60e5-4236-bbdb-9aa5a8d5ee19",
+       "nombre": "Post Malone"
+      },
+      {
+       "mbid": "9fff2f8a-21e6-47de-a2b8-7f449929d43f",
+       "nombre": "Drake"
+      },
+      {
+       "mbid": "67f66c07-6e61-4026-ade5-7e782fad3a5d",
+       "nombre": "Foo Fighters"
+      },
+      {
+       "mbid": "596ffa74-3d08-44ef-b113-765d43d12738",
+       "nombre": "Justin Timberlake"
+      },
+      {
+       "mbid": "70248960-cb53-4ea4-943a-edb18f7d336f",
+       "nombre": "Bruce Springsteen"
+      },
+      {
+       "mbid": "309c62ba-7a22-4277-9f67-4a162526d18a",
+       "nombre": "Beck"
+      },
+      {
+       "mbid": "f27ec8db-af05-4f36-916e-3d57f91ecf5e",
+       "nombre": "Michael Jackson",
+       "fin": 2009
+      },
+      {
+       "mbid": "0f0da09c-3940-4cb5-879f-4cea28907810",
+       "nombre": "Bonnie Raitt"
+      },
+      {
+       "mbid": "70047e57-0153-4117-b0fc-a1d2e322e5ef",
+       "nombre": "Donald Fagen"
+      },
+      {
+       "mbid": "ea4dfa26-f633-4da6-a52a-f49ea4897b58",
+       "nombre": "R.E.M.",
+       "fin": 2011
+      },
+      {
+       "mbid": "885f90ef-6bd9-409a-b2df-e165e553c68e",
+       "nombre": "Steve Winwood"
+      },
+      {
+       "mbid": "070d193a-845c-479f-980e-bef15710653e",
+       "nombre": "Prince",
+       "fin": 2016
+      },
+      {
+       "mbid": "498f2581-be21-4eef-8756-fbb89d79b1c0",
+       "nombre": "Linda Ronstadt"
+      },
+      {
+       "mbid": "0307edfc-437c-4b48-8700-80680e66a228",
+       "nombre": "Whitney Houston",
+       "fin": 2012
+      },
+      {
+       "mbid": "e01c3376-15fa-40d7-b747-5f219bdefdd7",
+       "nombre": "Steely Dan"
+      },
+      {
+       "mbid": "107d0c22-d051-4d98-8206-4e14de02132a",
+       "nombre": "James Taylor"
+      }
+     ]
+    },
+    {
+     "id": "grammy-nuevo",
+     "nombre": "Grammy al mejor artista nuevo",
+     "fuente": "Wikipedia: ganadores y nominados",
+     "antigua": true,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "afb6cc6d-a060-4f5e-bc3a-00d4b6832e41",
+       "nombre": "Remi Wolf"
+      },
+      {
+       "mbid": "a0723a3c-4135-438e-85c5-012712144ede",
+       "nombre": "Don Toliver"
+      },
+      {
+       "mbid": "ea696191-407a-4bf2-8302-7e05f6c163c5",
+       "nombre": "Sienna Spiro"
+      },
+      {
+       "mbid": "9058d01e-8afc-47a4-8664-621fb5f159c0",
+       "nombre": "Slayyyter"
+      },
+      {
+       "mbid": "b16c0872-31a7-4db9-8569-0e3146fcecfc",
+       "nombre": "Ella Langley"
+      },
+      {
+       "mbid": "e0c97a4d-c392-41a9-a374-57af3e3eeab3",
+       "nombre": "Geese"
+      },
+      {
+       "mbid": "5fd29907-c3c5-4b1d-a799-7cf9bbd288fc",
+       "nombre": "Angine de Poitrine"
+      },
+      {
+       "mbid": "43b896c5-5652-4b04-bde1-2e4224bc99b3",
+       "nombre": "Lola Young"
+      },
+      {
+       "mbid": "609a2ea3-f446-4e31-8eef-9f7591afb55a",
+       "nombre": "Alex Warren"
+      },
+      {
+       "mbid": "412ff65d-26bf-4849-ba19-d2a58030fd1a",
+       "nombre": "Leon Thomas"
+      },
+      {
+       "mbid": "502cf908-9921-48bc-bf0e-265c881c0156",
+       "nombre": "sombr"
+      },
+      {
+       "mbid": "610b71d9-fa78-47d6-9073-083922e73840",
+       "nombre": "Addison Rae"
+      },
+      {
+       "mbid": "7a3970c9-ecd8-4eee-a267-4d8c77d97ff3",
+       "nombre": "The Marías"
+      },
+      {
+       "mbid": "abbf7d85-9a7f-4a6c-80bd-bf71f2c7d520",
+       "nombre": "KATSEYE"
+      },
+      {
+       "mbid": "15e0d608-0869-429b-898d-3d8db3ecedd5",
+       "nombre": "Olivia Dean"
+      },
+      {
+       "mbid": "35feae82-8b2c-4f8f-ae7a-af5662848947",
+       "nombre": "Teddy Swims"
+      },
+      {
+       "mbid": "0b427dad-1ee5-48f1-aa4b-026680a3338e",
+       "nombre": "Shaboozey"
+      },
+      {
+       "mbid": "8be564c3-dfba-440b-af8c-4ffbceeef45e",
+       "nombre": "RAYE"
+      },
+      {
+       "mbid": "aea4c9b9-9f8d-49dc-b2ca-57d6f26e8634",
+       "nombre": "Khruangbin"
+      },
+      {
+       "mbid": "9f75277c-b283-4846-ac8c-f932255cd0ac",
+       "nombre": "Doechii"
+      },
+      {
+       "mbid": "1882fe91-cdd9-49c9-9956-8e06a3810bd4",
+       "nombre": "Sabrina Carpenter"
+      },
+      {
+       "mbid": "62b914a7-d775-4bb4-bb5e-d46e7df115b5",
+       "nombre": "Benson Boone"
+      },
+      {
+       "mbid": "56a55378-f155-48de-80a5-d80104221267",
+       "nombre": "Chappell Roan"
+      },
+      {
+       "mbid": "db15e7aa-7b0b-400a-b8e3-dcb17e646e4a",
+       "nombre": "The War and Treaty"
+      },
+      {
+       "mbid": "a2a3f910-b188-43e7-81d0-f1ac2a2f3e12",
+       "nombre": "Noah Kahan"
+      },
+      {
+       "mbid": "bc089d56-5551-482f-babd-36365f9d9f0f",
+       "nombre": "Coco Jones"
+      },
+      {
+       "mbid": "ab5a7a60-1b71-4e5b-b622-e0ae2ce84c32",
+       "nombre": "Jelly Roll"
+      },
+      {
+       "mbid": "6f2c949d-9540-4421-bf02-27ae27e00e33",
+       "nombre": "Ice Spice"
+      },
+      {
+       "mbid": "bca46a0c-25c9-42ca-98c2-e64c8a5e337e",
+       "nombre": "Fred again.."
+      },
+      {
+       "mbid": "f7441bc7-d7de-4813-a2fc-31a4033d396d",
+       "nombre": "Gracie Abrams"
+      },
+      {
+       "mbid": "28d83274-26ab-4a6a-b9ff-340f4784e7dd",
+       "nombre": "Victoria Monét"
+      },
+      {
+       "mbid": "90744b3e-363a-458e-8da1-e3e392a489c4",
+       "nombre": "Wet Leg"
+      },
+      {
+       "mbid": "968fb129-2c95-4fd5-b195-86552ba45c94",
+       "nombre": "Molly Tuttle"
+      },
+      {
+       "mbid": "7de9971f-3e29-48b9-9647-f47841eb99db",
+       "nombre": "Tobe Nwigwe"
+      },
+      {
+       "mbid": "66acfbaf-a28e-49c1-aeff-ef92e4358d90",
+       "nombre": "Muni Long"
+      },
+      {
+       "mbid": "3862342a-43c4-4cdb-8250-bfdbfb5e1419",
+       "nombre": "Måneskin"
+      },
+      {
+       "mbid": "355cc194-b8db-4af2-8678-c7ad54213f4b",
+       "nombre": "Latto"
+      },
+      {
+       "mbid": "bbe3ca80-7fb3-4a7f-acef-071606af0d3d",
+       "nombre": "DOMi & JD BECK"
+      },
+      {
+       "mbid": "0b966a38-5ad9-43c1-b86b-c07079523165",
+       "nombre": "Omar Apollo"
+      },
+      {
+       "mbid": "d606b860-cc03-4959-a3fd-3a24bccf2560",
+       "nombre": "Anitta"
+      },
+      {
+       "mbid": "bf9bd7ab-57f1-426e-bf4f-2da6103b9c17",
+       "nombre": "Samara Joy"
+      },
+      {
+       "mbid": "72d424d0-c349-4164-ae3e-8e5274f97b98",
+       "nombre": "Saweetie"
+      },
+      {
+       "mbid": "6e8e3717-a62d-4a3f-886d-6a4e82507930",
+       "nombre": "Arlo Parks"
+      },
+      {
+       "mbid": "80609a00-b394-4a49-975b-2db6b543fa97",
+       "nombre": "The Kid LAROI"
+      },
+      {
+       "mbid": "8c529495-91f5-4e2f-b71b-adcb66878d04",
+       "nombre": "Japanese Breakfast"
+      },
+      {
+       "mbid": "20395131-fbde-43ce-b141-b700cfdae99c",
+       "nombre": "Glass Animals"
+      },
+      {
+       "mbid": "151cd917-1ee2-4702-859f-90899ad897f8",
+       "nombre": "FINNEAS"
+      },
+      {
+       "mbid": "81d12ca7-5b89-4d21-8736-860b7400b4eb",
+       "nombre": "Baby Keem"
+      },
+      {
+       "mbid": "33f3276d-4d1a-46b1-9949-bbacfee41651",
+       "nombre": "Jimmie Allen"
+      },
+      {
+       "mbid": "12d0b276-b102-4779-ac35-6939c584d9da",
+       "nombre": "Arooj Aftab"
+      }
+     ]
+    },
+    {
+     "id": "latin-disco",
+     "nombre": "Grammy Latino al mejor disco",
+     "fuente": "Wikipedia: ganadores y nominados",
+     "antigua": true,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "9bacf78f-9132-43da-8873-8a9eb49da0e9",
+       "nombre": "Alejandro Sanz"
+      },
+      {
+       "mbid": "c3dcad1b-1380-4a94-98d8-3f8272f19df6",
+       "nombre": "Juan Luis Guerra"
+      },
+      {
+       "mbid": "8b0f05ce-354e-4121-9e0b-8b4732ea844f",
+       "nombre": "Juanes"
+      },
+      {
+       "mbid": "f050673a-dfb3-4200-b057-bf78213de36c",
+       "nombre": "Rubén Blades"
+      },
+      {
+       "mbid": "2ceb4e66-4eaa-4dba-ad3a-30df3b742557",
+       "nombre": "Natalia Lafourcade"
+      },
+      {
+       "mbid": "ac367c2e-7783-41e5-a184-131da6b0c166",
+       "nombre": "Carlos Vives"
+      },
+      {
+       "mbid": "98ad7a28-1949-4786-b1f6-4fa05b9b440c",
+       "nombre": "Miguel Bosé"
+      },
+      {
+       "mbid": "89aa5ecb-59ad-46f5-b3eb-2d424e941f19",
+       "nombre": "Bad Bunny"
+      },
+      {
+       "mbid": "c62936e1-7f2a-4c99-b09b-a5bc85d6c1f3",
+       "nombre": "Pablo Alborán"
+      },
+      {
+       "mbid": "bf24ca37-25f4-4e34-9aec-460b94364cfc",
+       "nombre": "Shakira"
+      },
+      {
+       "mbid": "5be7d200-5499-4bba-b29b-1ac554199d23",
+       "nombre": "Calle 13"
+      },
+      {
+       "mbid": "25f3abd9-63b5-471a-bd25-feb9672dfa11",
+       "nombre": "ROSALÍA"
+      },
+      {
+       "mbid": "d0277098-df31-47ec-be22-4d2512b2cba7",
+       "nombre": "Roberto Delgado & Orquesta"
+      },
+      {
+       "mbid": "64b85e52-08db-4995-a6e3-d2a6acc5a058",
+       "nombre": "Jesse & Joy"
+      },
+      {
+       "mbid": "b73433e9-24bd-4446-bf0c-40826bd48b44",
+       "nombre": "Kany García"
+      },
+      {
+       "mbid": "5bdeb32d-56a5-4b6d-a768-264101fa0a0a",
+       "nombre": "J Balvin"
+      },
+      {
+       "mbid": "f84e0f7d-86b0-4957-8b17-6b46d6e47246",
+       "nombre": "Fonseca"
+      },
+      {
+       "mbid": "86a4ab3c-011c-4dca-afa3-80d9d49e9fb5",
+       "nombre": "Andrés Cepeda"
+      },
+      {
+       "mbid": "1f4c0c5a-be94-43e2-ab01-1aa623daa530",
+       "nombre": "Bebe"
+      },
+      {
+       "mbid": "2f31098d-1258-4f8f-af5f-95815b02f2d2",
+       "nombre": "Ivan Lins"
+      },
+      {
+       "mbid": "ed90e3b4-8eb8-4f9d-a24e-533c0c60c720",
+       "nombre": "Camilo"
+      },
+      {
+       "mbid": "2088799f-df57-4e21-a3b3-c4c983f1265d",
+       "nombre": "Paula Arenas"
+      },
+      {
+       "mbid": "70ea63ea-70dc-4b63-951a-2c249d2b3b0a",
+       "nombre": "Ricky Martin"
+      },
+      {
+       "mbid": "644c9096-41be-4d89-87b6-deceabf08930",
+       "nombre": "Monsieur Periné"
+      },
+      {
+       "mbid": "abb91078-f7db-41f2-8f07-7f37bb739143",
+       "nombre": "Jorge Drexler"
+      },
+      {
+       "mbid": "3a5d1cc7-627e-48ea-aba3-fdd20d782c33",
+       "nombre": "Chico Buarque"
+      },
+      {
+       "mbid": "90270118-8ed0-4446-bf97-8a09b3f9e8f3",
+       "nombre": "Luis Miguel"
+      },
+      {
+       "mbid": "601f8530-9009-4f73-94fb-a355b4497b70",
+       "nombre": "Julieta Venegas"
+      },
+      {
+       "mbid": "96938fe0-ae23-4a71-b3dd-fb54b1971eee",
+       "nombre": "Diego Torres"
+      },
+      {
+       "mbid": "6100e9f6-4316-4553-8f23-80466e253fc5",
+       "nombre": "Camila",
+       "fin": 2017
+      },
+      {
+       "mbid": "cf6b70f6-2616-481c-912c-0263cabfc974",
+       "nombre": "Gilberto Gil"
+      },
+      {
+       "mbid": "f07dbc2f-317b-470f-bad4-5f1b0eb6faf1",
+       "nombre": "Caetano Veloso"
+      },
+      {
+       "mbid": "c2b37a39-c66a-44b2-b190-a69485ae5d95",
+       "nombre": "Café Tacvba"
+      },
+      {
+       "mbid": "de22adae-f8ac-414f-b653-b0162611bd60",
+       "nombre": "KAROL G"
+      },
+      {
+       "mbid": "46d3689c-23e6-46f7-8ad6-c12f13ac9dea",
+       "nombre": "C. Tangana"
+      },
+      {
+       "mbid": "c5597943-f7bc-48de-b00e-4b34c9f8558c",
+       "nombre": "Nana Caymmi",
+       "fin": 2025
+      },
+      {
+       "mbid": "54bd120a-6bac-4d7c-8b10-ba167bc7e26c",
+       "nombre": "Fito Páez"
+      },
+      {
+       "mbid": "151d9c35-43b8-49b9-a69a-5db6525dbcd2",
+       "nombre": "Sebastián Yatra"
+      },
+      {
+       "mbid": "aa9cfba9-dc89-4857-8dff-c4a82266b921",
+       "nombre": "Tony Succar"
+      },
+      {
+       "mbid": "c757e9ae-b246-4a55-8b43-726a64f4012a",
+       "nombre": "Ximena Sariñana"
+      },
+      {
+       "mbid": "d68fda90-ab8d-4799-be56-317ba4ae700f",
+       "nombre": "Luis Fonsi"
+      },
+      {
+       "mbid": "5a092e7c-faa9-45d0-88c6-052205804e6c",
+       "nombre": "Andrés Calamaro"
+      },
+      {
+       "mbid": "0432dc38-a03b-4325-9609-1caada06f47a",
+       "nombre": "Rozalén"
+      },
+      {
+       "mbid": "eea38270-2bc5-41d6-b4a2-01921a783c6c",
+       "nombre": "El David Aguilar"
+      },
+      {
+       "mbid": "82f04998-7da8-4259-aa7f-d623e6ea2b91",
+       "nombre": "Danay Suárez"
+      },
+      {
+       "mbid": "b38a00f2-3746-4e9e-93de-8257ca5b1680",
+       "nombre": "Residente"
+      },
+      {
+       "mbid": "ab966c0f-e526-46ae-b492-82c27b87f81f",
+       "nombre": "Mon Laferte"
+      },
+      {
+       "mbid": "c458e9dc-e0d5-45ea-9e83-f9d0395f030d",
+       "nombre": "Nicky Jam"
+      },
+      {
+       "mbid": "2f1507e5-6e8b-4a67-828e-5ce3f75c1281",
+       "nombre": "Vicente García"
+      },
+      {
+       "mbid": "56aa4670-42c0-4dc0-a2d5-c61a5bf21b06",
+       "nombre": "Antonio Carmona"
+      }
+     ]
+    },
+    {
+     "id": "latin-nuevo",
+     "nombre": "Grammy Latino al mejor artista nuevo",
+     "fuente": "Wikipedia: ganadores y nominados",
+     "antigua": true,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "b9916449-0bfe-4023-ab46-a3a83fee8a21",
+       "nombre": "ARIA VEGA"
+      },
+      {
+       "mbid": "1f10b37b-a76e-4e18-9e81-ae59326795dd",
+       "nombre": "Isadora"
+      },
+      {
+       "mbid": "9c9a7d26-8598-481e-a3aa-a51c6be8f0ac",
+       "nombre": "Yerai Cortés"
+      },
+      {
+       "mbid": "62a91677-5dbe-4779-a37f-0ae2bdf169b2",
+       "nombre": "Íñigo Quintero"
+      },
+      {
+       "mbid": "a071dcac-042c-4ab1-9058-e37891c7c181",
+       "nombre": "Os Garotin"
+      },
+      {
+       "mbid": "33118d4b-cec1-4030-b37c-0e81fdf97dc8",
+       "nombre": "LATIN MAFIA"
+      },
+      {
+       "mbid": "95f37d02-ecd0-48d1-853c-679b6fec3c00",
+       "nombre": "GALE"
+      },
+      {
+       "mbid": "b2ff8b3c-7260-42b3-a21c-c8ab42b0425e",
+       "nombre": "Joaquina"
+      },
+      {
+       "mbid": "8d953b16-01b8-4901-8986-6203cac5d16c",
+       "nombre": "Yahritza y su Esencia"
+      },
+      {
+       "mbid": "cb1ac513-987e-46fa-9272-255ebfb11f87",
+       "nombre": "Pol Granch"
+      },
+      {
+       "mbid": "d306c4dc-f9c9-4ec6-aa74-2e2a7210537f",
+       "nombre": "Silvana Estrada"
+      },
+      {
+       "mbid": "3ed933fd-b98b-4f0b-bb2a-b5304c31d685",
+       "nombre": "Angela Álvarez",
+       "fin": 2024
+      },
+      {
+       "mbid": "90f83751-ee85-48c4-b401-6396ee13fb9b",
+       "nombre": "Paloma Mami"
+      },
+      {
+       "mbid": "feb0a14b-63c9-43f9-958b-148488c79f23",
+       "nombre": "Lasso"
+      },
+      {
+       "mbid": "0ee75c5f-09ac-4c68-a86b-42734c461bee",
+       "nombre": "Rita Indiana"
+      },
+      {
+       "mbid": "20246310-000d-4228-819e-2d600053349c",
+       "nombre": "HUMBE"
+      },
+      {
+       "mbid": "3b6abaef-febf-4cfe-943f-6a20cf0afdad",
+       "nombre": "Bizarrap"
+      },
+      {
+       "mbid": "a69b643d-2cd9-4914-8a1a-3f3797a7323c",
+       "nombre": "María Becerra"
+      },
+      {
+       "mbid": "b5fdcadd-ec88-492e-9d85-f55eeb16bc2d",
+       "nombre": "Giulia Be"
+      },
+      {
+       "mbid": "4b7fc891-1e81-4090-bb4f-148620d40e1d",
+       "nombre": "Juliana Velásquez"
+      },
+      {
+       "mbid": "63572bc8-bc59-419c-997d-4846ff9f5cc5",
+       "nombre": "WOS"
+      },
+      {
+       "mbid": "88e70937-92ae-4a15-bfc6-a94940ce916b",
+       "nombre": "Nathy Peluso"
+      },
+      {
+       "mbid": "c1a07a33-72c3-4f2d-801a-37c57923daf5",
+       "nombre": "Nicki Nicole"
+      },
+      {
+       "mbid": "55c6be8a-17e4-4f2c-b5b9-8f27f618d494",
+       "nombre": "Conociendo Rusia"
+      },
+      {
+       "mbid": "1d47b224-2cd9-4852-8e55-b9ec635e0c43",
+       "nombre": "Cazzu"
+      },
+      {
+       "mbid": "197b70c7-8910-4030-ad03-632d82aa40e3",
+       "nombre": "Rauw Alejandro"
+      },
+      {
+       "mbid": "87a75fc3-59e7-4598-925c-8e230bce5db9",
+       "nombre": "Anuel AA"
+      },
+      {
+       "mbid": "e9f46bd3-9c4d-4a9b-98fa-0e288d7f9107",
+       "nombre": "Mike Bahía"
+      },
+      {
+       "mbid": "3c490f79-d333-47d6-8a4a-8d676da4d1d2",
+       "nombre": "Paulo Londra"
+      },
+      {
+       "mbid": "b2aa6322-3617-4a0f-a2f0-778be6f78e95",
+       "nombre": "Greeicy"
+      },
+      {
+       "mbid": "2a6426e5-966e-4fec-a8c0-36908abbb866",
+       "nombre": "Elsa y Elmar"
+      },
+      {
+       "mbid": "64111af8-d6bc-4746-a228-be89e97e4ad4",
+       "nombre": "Cami"
+      },
+      {
+       "mbid": "a24f2bd3-0d1b-4c03-8d91-6297ab5a2811",
+       "nombre": "Aitana"
+      },
+      {
+       "mbid": "308744fd-1647-4b28-95e0-f969c9401502",
+       "nombre": "Nella"
+      },
+      {
+       "mbid": "7f464f95-2410-4040-a88e-1dbe96f17fcd",
+       "nombre": "Christian Nodal"
+      },
+      {
+       "mbid": "eea38270-2bc5-41d6-b4a2-01921a783c6c",
+       "nombre": "El David Aguilar"
+      },
+      {
+       "mbid": "cda7b93f-f9e9-4a1b-b66a-7d0c8678d4ae",
+       "nombre": "Ángela Aguilar"
+      },
+      {
+       "mbid": "de22adae-f8ac-414f-b653-b0162611bd60",
+       "nombre": "KAROL G"
+      },
+      {
+       "mbid": "151d9c35-43b8-49b9-a69a-5db6525dbcd2",
+       "nombre": "Sebastián Yatra"
+      },
+      {
+       "mbid": "82f04998-7da8-4259-aa7f-d623e6ea2b91",
+       "nombre": "Danay Suárez"
+      },
+      {
+       "mbid": "25f3abd9-63b5-471a-bd25-feb9672dfa11",
+       "nombre": "ROSALÍA"
+      },
+      {
+       "mbid": "d2f9426f-1dc9-4b95-9ed9-f101787378e4",
+       "nombre": "Sofía Reyes"
+      },
+      {
+       "mbid": "7de398f0-b4cf-476d-ac60-41d47d3511ca",
+       "nombre": "Rawayana"
+      },
+      {
+       "mbid": "8116d0a6-f9de-42f6-b2f6-8c3c419043dd",
+       "nombre": "Mau y Ricky"
+      },
+      {
+       "mbid": "c2258df3-cfce-4dec-a721-33ca87c1be8f",
+       "nombre": "CNCO",
+       "fin": 2023
+      },
+      {
+       "mbid": "2088799f-df57-4e21-a3b3-c4c983f1265d",
+       "nombre": "Paula Arenas"
+      },
+      {
+       "mbid": "2f1507e5-6e8b-4a67-828e-5ce3f75c1281",
+       "nombre": "Vicente García"
+      },
+      {
+       "mbid": "664f5669-a550-49fc-a38c-951594ddc9a4",
+       "nombre": "Morat"
+      },
+      {
+       "mbid": "ab966c0f-e526-46ae-b492-82c27b87f81f",
+       "nombre": "Mon Laferte"
+      },
+      {
+       "mbid": "25e7697d-24cb-4cba-904e-a90b53cc3004",
+       "nombre": "iLe"
+      }
+     ]
+    },
+    {
+     "id": "mercury",
+     "nombre": "Mercury Prize",
+     "fuente": "Wikipedia: ganadores y nominados",
+     "antigua": true,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "e795e03d-b5d5-4a5f-834d-162cfb308a2c",
+       "nombre": "PJ Harvey"
+      },
+      {
+       "mbid": "8be564c3-dfba-440b-af8c-4ffbceeef45e",
+       "nombre": "RAYE"
+      },
+      {
+       "mbid": "3478a5d1-bd96-4584-aa54-4d6e0a329658",
+       "nombre": "Sam Fender"
+      },
+      {
+       "mbid": "b60fd6f1-a47a-4021-b8df-83f8e8893e91",
+       "nombre": "English Teacher"
+      },
+      {
+       "mbid": "d51acca9-a88b-4f5c-a2fe-f069de70ca1d",
+       "nombre": "Ezra Collective"
+      },
+      {
+       "mbid": "3cdb40fe-a63e-4bb9-b40d-17cda5f50979",
+       "nombre": "Little Simz"
+      },
+      {
+       "mbid": "6e8e3717-a62d-4a3f-886d-6a4e82507930",
+       "nombre": "Arlo Parks"
+      },
+      {
+       "mbid": "11f570ff-44d9-4e9c-8812-e6d56103c5c1",
+       "nombre": "Michael Kiwanuka"
+      },
+      {
+       "mbid": "f93bac9e-b20a-403e-abc9-06a2fc151df1",
+       "nombre": "Dave"
+      },
+      {
+       "mbid": "3547f34a-db02-4ab7-b4a0-380e1ef951a9",
+       "nombre": "Wolf Alice"
+      },
+      {
+       "mbid": "130c2184-14f2-4180-a216-04b5a333be57",
+       "nombre": "Sampha"
+      },
+      {
+       "mbid": "38474d18-9204-4f60-a137-1fcc6750b869",
+       "nombre": "Skepta"
+      },
+      {
+       "mbid": "578e5d1c-be21-4158-b147-30aad67f207d",
+       "nombre": "Benjamin Clementine"
+      },
+      {
+       "mbid": "24aa5c20-a275-468a-93a9-b3d96b344b6c",
+       "nombre": "Young Fathers"
+      },
+      {
+       "mbid": "8dc08b1f-e393-4f85-a5dd-300f7693a8b8",
+       "nombre": "James Blake"
+      },
+      {
+       "mbid": "fc7bbf00-fbaa-4736-986b-b3ac0266ca9b",
+       "nombre": "alt‐J"
+      },
+      {
+       "mbid": "c5c2ea1c-4bde-4f4d-bd0b-47b200bf99d6",
+       "nombre": "The xx"
+      },
+      {
+       "mbid": "808391d8-ef0e-481a-b4d8-59312365e669",
+       "nombre": "Speech Debelle"
+      },
+      {
+       "mbid": "3cb3928a-526c-4a3d-93c5-53315fa9bde0",
+       "nombre": "Elbow"
+      },
+      {
+       "mbid": "63011a8d-0117-4f7e-9991-1ef1f337ff70",
+       "nombre": "Klaxons",
+       "fin": 2015
+      },
+      {
+       "mbid": "ada7a83c-e3e1-40f1-93f9-3e73dbc9298a",
+       "nombre": "Arctic Monkeys"
+      },
+      {
+       "mbid": "90cc2464-234e-4da0-b39b-576f36e633bc",
+       "nombre": "ANOHNI and the Johnsons"
+      },
+      {
+       "mbid": "aa7a2827-f74b-473c-bd79-03d065835cf7",
+       "nombre": "Franz Ferdinand"
+      },
+      {
+       "mbid": "1a99cc88-aea3-4fe3-96b9-20791667f65f",
+       "nombre": "Dizzee Rascal"
+      },
+      {
+       "mbid": "c0c5e158-d61d-4043-a0eb-dc6cc1e0a539",
+       "nombre": "Ms. Dynamite"
+      },
+      {
+       "mbid": "0881daf1-20df-4a3e-a84f-6476a84bb172",
+       "nombre": "Badly Drawn Boy"
+      },
+      {
+       "mbid": "4fafdd2b-4cd0-4cc7-a338-cd94cfceeea4",
+       "nombre": "Talvin Singh"
+      },
+      {
+       "mbid": "304cdd9d-a04e-4eb2-865c-980a553a0efd",
+       "nombre": "Gomez"
+      },
+      {
+       "mbid": "45e00f0f-f52b-4db8-a480-cf87b71c4800",
+       "nombre": "Roni Size / Reprazent"
+      },
+      {
+       "mbid": "76b2e842-5e85-4c97-ab62-d5bc315595b5",
+       "nombre": "Pulp"
+      },
+      {
+       "mbid": "8f6bd1e4-fbe1-4f50-aa9b-94c450ec0f11",
+       "nombre": "Portishead"
+      },
+      {
+       "mbid": "f6f69dba-4c49-4f1b-a6bc-678c1154f32d",
+       "nombre": "M People"
+      },
+      {
+       "mbid": "a55c2f1b-3f3f-4d6a-aa30-5e186dbadce6",
+       "nombre": "Suede"
+      },
+      {
+       "mbid": "55704c38-224f-4b75-b29f-d43653f8bc9a",
+       "nombre": "Primal Scream"
+      }
+     ]
+    },
+    {
+     "id": "brit-grupo",
+     "nombre": "Brit al mejor grupo británico",
+     "fuente": "Wikipedia: ganadores y nominados",
+     "antigua": true,
+     "guia": true,
+     "artistas": [
+      {
+       "mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+       "nombre": "Radiohead"
+      },
+      {
+       "mbid": "cc197bad-dc9c-440d-a5b5-d52ba2e14234",
+       "nombre": "Coldplay"
+      },
+      {
+       "mbid": "1a425bbd-cca4-4b2c-aeb7-71cb176c828a",
+       "nombre": "One Direction",
+       "fin": 2015
+      },
+      {
+       "mbid": "9c9f1380-2516-4fc9-a3e6-f9f61941d090",
+       "nombre": "Muse"
+      },
+      {
+       "mbid": "b4d32cff-f19e-455f-86c4-f347d824ca61",
+       "nombre": "Eurythmics",
+       "fin": 2005
+      },
+      {
+       "mbid": "e21857d5-3256-4547-afb3-4b6ded592596",
+       "nombre": "Gorillaz"
+      },
+      {
+       "mbid": "ba853904-ae25-4ebb-89d6-c44cfbd71bd2",
+       "nombre": "Blur"
+      },
+      {
+       "mbid": "ada7a83c-e3e1-40f1-93f9-3e73dbc9298a",
+       "nombre": "Arctic Monkeys"
+      },
+      {
+       "mbid": "892500b7-09a6-4049-ba92-2d192dd70563",
+       "nombre": "Biffy Clyro"
+      },
+      {
+       "mbid": "c5c2ea1c-4bde-4f4d-bd0b-47b200bf99d6",
+       "nombre": "The xx"
+      },
+      {
+       "mbid": "7808accb-6395-4b25-858c-678bbb73896b",
+       "nombre": "Bastille"
+      },
+      {
+       "mbid": "38f59974-2f4d-4bfa-b2e3-d2696de1b675",
+       "nombre": "Little Mix"
+      },
+      {
+       "mbid": "24d2505b-388c-46cc-8a64-48223ea6d78d",
+       "nombre": "Take That"
+      },
+      {
+       "mbid": "a9100753-f539-43cf-bcc9-579566fb512e",
+       "nombre": "Simply Red"
+      },
+      {
+       "mbid": "be540c02-7898-4b79-9acc-c8122c7d9e83",
+       "nombre": "Pet Shop Boys"
+      },
+      {
+       "mbid": "39ab1aed-75e0-4140-bd47-540276886b60",
+       "nombre": "Oasis"
+      },
+      {
+       "mbid": "69b39eab-6577-46a4-a9f5-817839092033",
+       "nombre": "Kasabian"
+      },
+      {
+       "mbid": "614e3804-7d34-41ba-857f-811bad7c2b7a",
+       "nombre": "Dire Straits",
+       "fin": 1995
+      },
+      {
+       "mbid": "5b6ebfe0-f72b-4902-bba9-74c8af0f1af0",
+       "nombre": "The 1975"
+      },
+      {
+       "mbid": "9f23b7c3-baa6-4e38-b1a9-5c38359ad982",
+       "nombre": "Years & Years",
+       "fin": 2023
+      },
+      {
+       "mbid": "a3cb23fc-acd3-4ce0-8f36-1e5aa6a18432",
+       "nombre": "U2"
+      },
+      {
+       "mbid": "7289d10d-d8d2-41ff-8308-c56ec9346e07",
+       "nombre": "Texas"
+      },
+      {
+       "mbid": "7c7f9c94-dee8-4903-892b-6cf44652e2de",
+       "nombre": "Tears for Fears"
+      },
+      {
+       "mbid": "dfa715ac-b536-44df-af43-570d3ea3edec",
+       "nombre": "Sugababes"
+      },
+      {
+       "mbid": "0bfba3d3-6a04-4779-bb0a-df07df5b0558",
+       "nombre": "Stereophonics"
+      },
+      {
+       "mbid": "9350241a-d698-4489-92bf-41794f383ff3",
+       "nombre": "Soul II Soul"
+      },
+      {
+       "mbid": "a66999a7-ae5c-460e-ba94-1a01143ae847",
+       "nombre": "Snow Patrol"
+      },
+      {
+       "mbid": "0383dadf-2a4e-4d10-a46a-e9e041da8eb3",
+       "nombre": "Queen"
+      },
+      {
+       "mbid": "76b2e842-5e85-4c97-ab62-d5bc315595b5",
+       "nombre": "Pulp"
+      },
+      {
+       "mbid": "83d91898-7763-47d7-b03b-b92132375c47",
+       "nombre": "Pink Floyd",
+       "fin": 2014
+      },
+      {
+       "mbid": "f6f69dba-4c49-4f1b-a6bc-678c1154f32d",
+       "nombre": "M People"
+      },
+      {
+       "mbid": "5f58803e-8c4c-478e-8b51-477f38483ede",
+       "nombre": "Madness"
+      },
+      {
+       "mbid": "1ba601a0-3401-4b28-8ddd-9af8203661e8",
+       "nombre": "The Lightning Seeds"
+      },
+      {
+       "mbid": "2f0c90b1-84d5-47f1-ad75-ad8d30f53f70",
+       "nombre": "The Last Dinner Party"
+      },
+      {
+       "mbid": "f4857fb9-e255-4dc6-bd01-e4ca7cc68544",
+       "nombre": "Jamiroquai"
+      },
+      {
+       "mbid": "304cdd9d-a04e-4eb2-865c-980a553a0efd",
+       "nombre": "Gomez"
+      },
+      {
+       "mbid": "a0b2f210-cd3a-453d-937d-e4f2658d17c7",
+       "nombre": "Girls Aloud"
+      },
+      {
+       "mbid": "9de8f66e-3cd1-4f11-8328-38200f0612b0",
+       "nombre": "Doves"
+      },
+      {
+       "mbid": "7249b899-8db8-43e7-9e6e-22f1e736024e",
+       "nombre": "Def Leppard"
+      },
+      {
+       "mbid": "82e454e2-38ee-4e69-89a6-cc65167753d1",
+       "nombre": "Chase & Status"
+      },
+      {
+       "mbid": "074e3847-f67f-49f9-81f1-8c8cea147e8e",
+       "nombre": "Bring Me the Horizon"
+      },
+      {
+       "mbid": "eec43ebc-815a-4105-b1cb-205b8f57b4fa",
+       "nombre": "The Beautiful South",
+       "fin": 2007
+      },
+      {
+       "mbid": "fc7bbf00-fbaa-4736-986b-b3ac0266ca9b",
+       "nombre": "alt‐J"
+      },
+      {
+       "mbid": "3547f34a-db02-4ab7-b4a0-380e1ef951a9",
+       "nombre": "Wolf Alice"
+      },
+      {
+       "mbid": "69ee3720-a7cb-4402-b48d-a02c366f2bcf",
+       "nombre": "The Cure"
+      },
+      {
+       "mbid": "43b58c98-3779-4b04-9a23-1c95cca3a145",
+       "nombre": "Erasure"
+      },
+      {
+       "mbid": "90744b3e-363a-458e-8da1-e3e392a489c4",
+       "nombre": "Wet Leg"
+      },
+      {
+       "mbid": "22a40b75-affc-4e69-8884-266d087e4751",
+       "nombre": "Travis"
+      },
+      {
+       "mbid": "aa62b28e-b6d4-4086-91d4-e5fac1ed56f3",
+       "nombre": "Royal Blood"
+      },
+      {
+       "mbid": "9e0e2b01-41db-4008-bd8b-988977d6019a",
+       "nombre": "The Police",
+       "fin": 1986
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "estilos",
+   "nombre": "Estilos",
+   "listas": [
+    {
+     "id": "electronica",
+     "nombre": "Electrónica",
+     "fuente": "Resident Advisor",
+     "antigua": true,
+     "guia": false,
+     "artistas": [
+      {
+       "mbid": "9ddce51c-2b75-4b3e-ac8c-1db09e7c89c6",
+       "nombre": "Burial"
+      },
+      {
+       "mbid": "e608258a-9f0b-42b8-aa90-2624c8cc6b1b",
+       "nombre": "DJ Sprinkles"
+      },
+      {
+       "mbid": "1a99cc88-aea3-4fe3-96b9-20791667f65f",
+       "nombre": "Dizzee Rascal"
+      },
+      {
+       "mbid": "056e4f3e-d505-4dad-8ec1-d04f521cbb56",
+       "nombre": "Daft Punk",
+       "fin": 2021
+      },
+      {
+       "mbid": "b75039d8-ccaf-4092-a310-903b8f594f55",
+       "nombre": "DJ Rashad",
+       "fin": 2014
+      },
+      {
+       "mbid": "60f5cb67-691a-412b-b6ef-18372ac45e7b",
+       "nombre": "Los Thuthanaka"
+      },
+      {
+       "mbid": "bf710b71-48e5-4e15-9bd6-96debb2e4e98",
+       "nombre": "The Knife",
+       "fin": 2014
+      },
+      {
+       "mbid": "e5d87018-16a1-4a05-acfd-6a4809ac62f6",
+       "nombre": "The Field"
+      },
+      {
+       "mbid": "2b3e25ba-983e-44ac-9def-907e03910cd2",
+       "nombre": "Skee Mask"
+      },
+      {
+       "mbid": "7e571e09-887e-4544-b993-eb75e7837ec1",
+       "nombre": "Grouper"
+      },
+      {
+       "mbid": "164f0d73-1234-4e2c-8743-d77bf2191051",
+       "nombre": "Ye"
+      },
+      {
+       "mbid": "9ace5b1b-183e-4d51-8b82-290660c1e118",
+       "nombre": "Petre Inspirescu"
+      },
+      {
+       "mbid": "2205086e-8286-4600-844c-1be8a5e20512",
+       "nombre": "Tati Quebra Barraco"
+      },
+      {
+       "mbid": "ac9b829e-9a7c-4331-8abe-ab1eb49d1771",
+       "nombre": "Jan Jelinek"
+      },
+      {
+       "mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+       "nombre": "Radiohead"
+      },
+      {
+       "mbid": "128e0f34-8eb9-4ead-b569-c3dbd89566bc",
+       "nombre": "Horsepower Productions"
+      },
+      {
+       "mbid": "17d69e72-9cf2-496f-aa64-ba238de2087e",
+       "nombre": "Moodymann"
+      },
+      {
+       "mbid": "7ebe7b0c-1e4b-4825-972e-2a618ec584de",
+       "nombre": "Rustie"
+      },
+      {
+       "mbid": "09292e4d-b7ad-476b-86d9-7806303ef8c3",
+       "nombre": "The Tuss"
+      },
+      {
+       "mbid": "7cf0ea9d-86b9-4dad-ba9e-2355a64899ea",
+       "nombre": "M.I.A."
+      },
+      {
+       "mbid": "75823c6e-aa7c-40cd-a1b7-441b705750bf",
+       "nombre": "Aurora Halal"
+      },
+      {
+       "mbid": "557ac15e-7800-44c3-bb62-d4ab34ac1e28",
+       "nombre": "Los Hermanos"
+      },
+      {
+       "mbid": "61b14fb4-0b7e-4744-a59d-a6865929f6a5",
+       "nombre": "Voice Actor"
+      },
+      {
+       "mbid": "ebfb37e3-f28a-4533-817f-1518985dc1ae",
+       "nombre": "Ruff Sqwad"
+      },
+      {
+       "mbid": "d0eb9b16-9fb0-4368-9024-2042a60f2ee2",
+       "nombre": "Luomo"
+      },
+      {
+       "mbid": "e0f9a19e-a929-4a9f-a5dc-82b2d305f03d",
+       "nombre": "ML Buch"
+      },
+      {
+       "mbid": "0e3a584b-a395-449d-b5db-87a79be561ad",
+       "nombre": "British Murder Boys"
+      },
+      {
+       "mbid": "cbcbb22c-3a8d-46af-b4ba-09c98f0d7931",
+       "nombre": "J Dilla",
+       "fin": 2006
+      },
+      {
+       "mbid": "9a2da736-57bd-4b0a-9d61-28712bbb7968",
+       "nombre": "John Talabot"
+      },
+      {
+       "mbid": "66f398bf-ae55-4f13-b993-fa871c57157f",
+       "nombre": "Drexciya",
+       "fin": 2002
+      },
+      {
+       "mbid": "da3719b8-229b-43ed-9a9f-8c156930ac7b",
+       "nombre": "Babyfather"
+      },
+      {
+       "mbid": "054b0483-eeb8-48ce-bb72-f1cb57ff44f9",
+       "nombre": "Gas"
+      },
+      {
+       "mbid": "071409d0-ce21-4f03-a111-aec4dbc1590d",
+       "nombre": "Erika de Casier"
+      },
+      {
+       "mbid": "a47d8907-bd32-4c5a-a45a-08328c72c303",
+       "nombre": "Huerco S."
+      },
+      {
+       "mbid": "c31d465a-e38c-4e45-9742-c3077b2ffbd2",
+       "nombre": "Chuck Person"
+      },
+      {
+       "mbid": "e0940825-2829-4fcc-85c6-3a6eaf4bc306",
+       "nombre": "Sandwell District",
+       "fin": 2011
+      },
+      {
+       "mbid": "f7625f34-1799-42a4-a1c6-22b5377c767b",
+       "nombre": "Arca"
+      },
+      {
+       "mbid": "fb1a9668-ccfc-4177-a0b5-494e613893e0",
+       "nombre": "Metro Area"
+      },
+      {
+       "mbid": "afa502e0-fb84-4cf4-b3c0-21ed0c695939",
+       "nombre": "Calibre"
+      },
+      {
+       "mbid": "1f064e2d-aa55-4631-8f62-e2c14bbe1f4e",
+       "nombre": "Vitalic"
+      },
+      {
+       "mbid": "cb7fcb24-4a0c-4ee3-b806-17885e8fe9a7",
+       "nombre": "Luny Tunes"
+      },
+      {
+       "mbid": "1e4e9db7-5068-4a9c-bdd0-5777e47172c8",
+       "nombre": "FKA twigs"
+      },
+      {
+       "mbid": "fb5ee67e-e31a-40cf-8b06-5f1a0f53529a",
+       "nombre": "Skream"
+      },
+      {
+       "mbid": "c106c230-ab47-4550-adf2-d27db91f0b24",
+       "nombre": "Paula Temple"
+      },
+      {
+       "mbid": "82c770d1-8c62-4f4d-9021-7bd8a097f7dd",
+       "nombre": "The Caretaker"
+      },
+      {
+       "mbid": "1c70a3fc-fa3c-4be1-8b55-c3192db8a884",
+       "nombre": "Röyksopp"
+      },
+      {
+       "mbid": "15388d42-9197-4ca1-9ffe-240f763b84cb",
+       "nombre": "Theo Parrish"
+      },
+      {
+       "mbid": "1017c0b1-8219-4527-bc09-b32991bb8748",
+       "nombre": "Jam City"
+      },
+      {
+       "mbid": "6edc70bb-c340-4ae6-bdd4-d5fb0c7411de",
+       "nombre": "Alva Noto + Ryuichi Sakamoto"
+      },
+      {
+       "mbid": "7e5a2a59-6d9f-4a17-b7c2-e1eedb7bd222",
+       "nombre": "Grimes"
+      }
+     ]
+    },
+    {
+     "id": "idm",
+     "nombre": "IDM",
+     "fuente": "Pitchfork",
+     "antigua": true,
+     "guia": false,
+     "artistas": [
+      {
+       "mbid": "f22942a1-6f70-4f48-866e-238cb2308fbd",
+       "nombre": "Aphex Twin"
+      },
+      {
+       "mbid": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+       "nombre": "Boards of Canada"
+      },
+      {
+       "mbid": "410c9baf-5469-44f6-9852-826524b80c61",
+       "nombre": "Autechre"
+      },
+      {
+       "mbid": "3bcff06f-675a-451f-9075-99e8657047e8",
+       "nombre": "Four Tet"
+      },
+      {
+       "mbid": "ac9b829e-9a7c-4331-8abe-ab1eb49d1771",
+       "nombre": "Jan Jelinek"
+      },
+      {
+       "mbid": "4d86ad4e-28d8-4e9f-8cf4-735c57060fdc",
+       "nombre": "Squarepusher"
+      },
+      {
+       "mbid": "66f398bf-ae55-4f13-b993-fa871c57157f",
+       "nombre": "Drexciya",
+       "fin": 2002
+      },
+      {
+       "mbid": "fc7376fe-1a6f-4414-b4a7-83f50ed59c92",
+       "nombre": "Flying Lotus"
+      },
+      {
+       "mbid": "fc61dd75-880b-44ba-9ba9-c7b643d33413",
+       "nombre": "Prefuse 73"
+      },
+      {
+       "mbid": "5d0c202c-e30f-40c4-abf5-c0007af0d1cc",
+       "nombre": "Clark"
+      },
+      {
+       "mbid": "4d4f5d92-0589-42fa-bc0e-1bd73e17a2ce",
+       "nombre": "Mouse on Mars"
+      },
+      {
+       "mbid": "46e8a8ee-d2cd-4165-9725-02f72d0027a9",
+       "nombre": "Matmos"
+      },
+      {
+       "mbid": "836449fe-07d3-4777-8e3f-ed7eb12bfc48",
+       "nombre": "Urban Tribe"
+      },
+      {
+       "mbid": "e3b208cf-b18f-450e-a661-79f4eabe8090",
+       "nombre": "Two Lone Swordsmen"
+      },
+      {
+       "mbid": "fbc30dda-81ee-434c-8d04-88dda6a78ad2",
+       "nombre": "Farben"
+      },
+      {
+       "mbid": "56abaa47-0101-463b-b37e-e961136fec39",
+       "nombre": "Venetian Snares"
+      },
+      {
+       "mbid": "aaa78ce4-e4fe-43b6-abe1-733dc83f8eb1",
+       "nombre": "Polygon Window"
+      },
+      {
+       "mbid": "aae5b930-c59c-4509-81a1-4e65e8f424e4",
+       "nombre": "μ‐Ziq"
+      },
+      {
+       "mbid": "172aab84-4c01-4dc0-b2ad-e723033e10ec",
+       "nombre": "Jim O’Rourke"
+      },
+      {
+       "mbid": "6732e9f3-5f24-4ba4-aef1-a2a49442b96b",
+       "nombre": "Carl Craig"
+      },
+      {
+       "mbid": "8ffcd7d7-6293-4fbf-b0f6-46aef9ce9f69",
+       "nombre": "Seefeel"
+      },
+      {
+       "mbid": "165f30c7-f200-486b-852a-bdd61769e800",
+       "nombre": "SND"
+      },
+      {
+       "mbid": "cba11cf3-c7e0-48ec-a9a7-aa06c0486f1a",
+       "nombre": "Burger/Ink"
+      },
+      {
+       "mbid": "ad957b43-9dc0-42e1-940c-19b21ec77f3a",
+       "nombre": "Pole"
+      },
+      {
+       "mbid": "b6cfaa6e-71cf-4431-81e6-515a4b23a425",
+       "nombre": "Jlin"
+      },
+      {
+       "mbid": "7e54d133-2525-4bc0-ae94-65584145a386",
+       "nombre": "Plaid"
+      },
+      {
+       "mbid": "0b0c25f4-f31c-46a5-a4fb-ccbf53d663bd",
+       "nombre": "Jon Hopkins"
+      },
+      {
+       "mbid": "14039c7d-b67e-46cd-9cf3-f252d0e83879",
+       "nombre": "Leila"
+      },
+      {
+       "mbid": "a78d2a35-c083-4179-a5d8-49f84e5ec863",
+       "nombre": "The Black Dog"
+      },
+      {
+       "mbid": "bdafd399-f2ab-4553-b037-16c03e5806b4",
+       "nombre": "Arovane"
+      },
+      {
+       "mbid": "4c99c0b4-5d46-44d2-8c49-ba47a522b016",
+       "nombre": "Isolée"
+      },
+      {
+       "mbid": "054171e2-d157-48ce-9e04-d6b1f075ed5b",
+       "nombre": "Mira Calix",
+       "fin": 2022
+      },
+      {
+       "mbid": "45719b11-5e7a-4d8a-83c8-76d9f6b8caf5",
+       "nombre": "Kid606"
+      },
+      {
+       "mbid": "b2a25158-0e8a-4ce2-92e8-9ab13e28d53a",
+       "nombre": "Jason Forrest"
+      }
+     ]
+    },
+    {
+     "id": "ambient",
+     "nombre": "Ambient",
+     "fuente": "Pitchfork",
+     "antigua": true,
+     "guia": false,
+     "artistas": [
+      {
+       "mbid": "ff95eb47-41c4-4f7f-a104-cdc30f02e872",
+       "nombre": "Brian Eno"
+      },
+      {
+       "mbid": "f22942a1-6f70-4f48-866e-238cb2308fbd",
+       "nombre": "Aphex Twin"
+      },
+      {
+       "mbid": "3b731282-d7f4-41a5-af0a-d0c1c3319802",
+       "nombre": "William Basinski"
+      },
+      {
+       "mbid": "7bf257bf-19a8-4205-8ae8-98511e50b719",
+       "nombre": "Terry Riley"
+      },
+      {
+       "mbid": "a1154343-1ea1-4007-97d3-2382482a90cd",
+       "nombre": "Stars of the Lid"
+      },
+      {
+       "mbid": "2fa478b1-dee0-428c-8e18-8b0b6608b2dd",
+       "nombre": "Oval"
+      },
+      {
+       "mbid": "62c31c9d-d2d9-4b2a-9549-4be129e9559a",
+       "nombre": "Pauline Oliveros",
+       "fin": 2016
+      },
+      {
+       "mbid": "c7ee3bc9-780c-42c0-91e9-4cd70ad692d3",
+       "nombre": "Tim Hecker"
+      },
+      {
+       "mbid": "1327beb8-ed6b-4c26-a8b7-5209eb01ce2c",
+       "nombre": "Fripp & Eno"
+      },
+      {
+       "mbid": "054b0483-eeb8-48ce-bb72-f1cb57ff44f9",
+       "nombre": "Gas"
+      },
+      {
+       "mbid": "f006d7dc-643a-4c9b-abde-a04fb4ae1c90",
+       "nombre": "Laurie Spiegel"
+      },
+      {
+       "mbid": "82c770d1-8c62-4f4d-9021-7bd8a097f7dd",
+       "nombre": "The Caretaker"
+      },
+      {
+       "mbid": "a9e399ea-b3d1-43d8-b21a-83676c1a36a5",
+       "nombre": "Robert Ashley",
+       "fin": 2014
+      },
+      {
+       "mbid": "d24fc285-7b2f-47da-8ac5-4070b08570b1",
+       "nombre": "Alice Coltrane",
+       "fin": 2007
+      },
+      {
+       "mbid": "9cea062d-d476-447f-98b4-e67e14bfd1e4",
+       "nombre": "Oneohtrix Point Never"
+      },
+      {
+       "mbid": "7e571e09-887e-4544-b993-eb75e7837ec1",
+       "nombre": "Grouper"
+      },
+      {
+       "mbid": "a6f8d42d-d3ff-4268-8d39-ee01341733bb",
+       "nombre": "Fennesz"
+      },
+      {
+       "mbid": "63ff523d-10c3-4e77-ae3e-fb410d2809e9",
+       "nombre": "Keith Fullerton Whitman"
+      },
+      {
+       "mbid": "7925f1b1-d039-4f28-9e8a-a6bbc353a0d4",
+       "nombre": "Folke Rabe",
+       "fin": 2017
+      },
+      {
+       "mbid": "c5556b56-c9a5-4429-b44c-4263e8409fdf",
+       "nombre": "Iasos",
+       "fin": 2024
+      },
+      {
+       "mbid": "bf733347-06ed-4f17-a91b-c8ff392c2478",
+       "nombre": "David Behrman"
+      },
+      {
+       "mbid": "ba49bbe3-188b-44d7-95f3-92ff9939af28",
+       "nombre": "Julianna Barwick"
+      },
+      {
+       "mbid": "8347dd6d-b9a2-4e96-a610-d1ed67b189f1",
+       "nombre": "Steve Roach"
+      },
+      {
+       "mbid": "2d3b6fec-f3ab-452d-98c7-510a1a1ac1e6",
+       "nombre": "Charlemagne Palestine"
+      },
+      {
+       "mbid": "249e0ab9-2690-47f3-8c9a-ef7bb62ee466",
+       "nombre": "Laraaji"
+      },
+      {
+       "mbid": "1bf10bf6-f9cf-460a-afd1-81a9b1b0128d",
+       "nombre": "Windy & Carl"
+      },
+      {
+       "mbid": "a5ee1ebe-a645-45d2-8319-d101fe62e581",
+       "nombre": "Biosphere"
+      },
+      {
+       "mbid": "2ce96399-f6da-439f-af3a-f319ebe2074c",
+       "nombre": "Suzanne Ciani"
+      },
+      {
+       "mbid": "509f20b2-5df3-4aec-9bbc-002131fb3f99",
+       "nombre": "Max Richter"
+      },
+      {
+       "mbid": "100b89f8-2190-42f8-a254-a261a232ffe7",
+       "nombre": "Ekkehard Ehlers"
+      },
+      {
+       "mbid": "86139012-695b-42f4-98f1-1f353f7230b4",
+       "nombre": "Eluvium"
+      },
+      {
+       "mbid": "5f3b5920-6aa8-4cc0-b466-77372c71aa4e",
+       "nombre": "Microstoria"
+      },
+      {
+       "mbid": "a47d8907-bd32-4c5a-a45a-08328c72c303",
+       "nombre": "Huerco S."
+      },
+      {
+       "mbid": "610a62e8-541b-42e4-a3fe-8dd595be93a8",
+       "nombre": "Edgar Froese",
+       "fin": 2015
+      },
+      {
+       "mbid": "0ac4fff0-03e9-4b0d-977b-ba94fb475030",
+       "nombre": "Jon Hassell",
+       "fin": 2021
+      },
+      {
+       "mbid": "4a5925cc-4726-407a-97fb-4a996e3b1403",
+       "nombre": "Ernest Hood",
+       "fin": 1991
+      },
+      {
+       "mbid": "619e1ba4-3e23-4a6c-8c18-4b49b398e22c",
+       "nombre": "Bing & Ruth"
+      },
+      {
+       "mbid": "84b8d693-3136-40d7-aa4b-540c9edb503e",
+       "nombre": "Deathprod"
+      }
+     ]
+    },
+    {
+     "id": "shoegaze",
+     "nombre": "Shoegaze",
+     "fuente": "Pitchfork",
+     "antigua": true,
+     "guia": false,
+     "artistas": [
+      {
+       "mbid": "8ca01f46-53ac-4af2-8516-55a909c0905e",
+       "nombre": "My Bloody Valentine"
+      },
+      {
+       "mbid": "a16371b9-7d36-497a-a9d4-42b0a0440c5e",
+       "nombre": "Slowdive"
+      },
+      {
+       "mbid": "3f575ecd-627d-4f08-a89f-abd46d469c7e",
+       "nombre": "Ride"
+      },
+      {
+       "mbid": "697801d1-68b2-4413-a7e4-0ef507d21cc1",
+       "nombre": "Lush",
+       "fin": 2016
+      },
+      {
+       "mbid": "37e3dd97-73f9-4c69-b50d-0c0e3c47c40c",
+       "nombre": "Catherine Wheel",
+       "fin": 2000
+      },
+      {
+       "mbid": "fa6c7999-ff65-486b-9e18-bcb59d6db2f0",
+       "nombre": "Swervedriver"
+      },
+      {
+       "mbid": "4ec4a033-ba44-41ca-8e09-3bf94fc08523",
+       "nombre": "Swirlies"
+      },
+      {
+       "mbid": "8ffcd7d7-6293-4fbf-b0f6-46aef9ce9f69",
+       "nombre": "Seefeel"
+      },
+      {
+       "mbid": "7b1cf87e-c54f-4abc-893d-90245a31900d",
+       "nombre": "Mercury Rev"
+      },
+      {
+       "mbid": "c95d5fb3-03d4-4b5e-93da-a57bd7e26db0",
+       "nombre": "Chapterhouse",
+       "fin": 1994
+      },
+      {
+       "mbid": "edffc348-5d61-4782-ac0b-8cb698810fbe",
+       "nombre": "Kitchens of Distinction",
+       "fin": 1996
+      },
+      {
+       "mbid": "104d65cc-ac4e-4351-b62d-32438c84259f",
+       "nombre": "Curve",
+       "fin": 2005
+      },
+      {
+       "mbid": "ae69d81f-552d-4013-8dfc-4778d8f38742",
+       "nombre": "Jesu"
+      },
+      {
+       "mbid": "1584532a-62ed-4cbe-ad95-6def0af7df35",
+       "nombre": "Pale Saints",
+       "fin": 1996
+      },
+      {
+       "mbid": "6d7b7cd4-254b-4c25-83f6-dd20f98ceacd",
+       "nombre": "M83"
+      },
+      {
+       "mbid": "50ad1cde-1536-4268-a55f-e47a7b8280ab",
+       "nombre": "Lilys"
+      },
+      {
+       "mbid": "1b5189d8-28fd-4c97-a04a-37c49b1ccfa6",
+       "nombre": "The Boo Radleys"
+      },
+      {
+       "mbid": "e40d316c-85f5-42b3-9034-5ecbc38e3285",
+       "nombre": "Flying Saucer Attack",
+       "fin": 2000
+      },
+      {
+       "mbid": "2ad8bce1-8e55-48db-82ed-d98b52a3a13f",
+       "nombre": "Bardo Pond"
+      },
+      {
+       "mbid": "0f24bcb0-8d37-409d-aed1-92bd4e5337ed",
+       "nombre": "Medicine"
+      },
+      {
+       "mbid": "6821bf3f-5d5b-4b0f-8fa4-79d2ab2d9219",
+       "nombre": "Blonde Redhead"
+      },
+      {
+       "mbid": "29f6333a-b4c8-4416-8fdf-598bcef1122a",
+       "nombre": "Ulrich Schnauss"
+      },
+      {
+       "mbid": "dd77b8da-cdc7-46b8-8a7f-10894ca0490e",
+       "nombre": "Alcest"
+      },
+      {
+       "mbid": "381e8434-109a-439c-8acc-5d328359f2e0",
+       "nombre": "The Brian Jonestown Massacre"
+      },
+      {
+       "mbid": "73571028-9318-4090-ab36-c111974e195b",
+       "nombre": "A Sunny Day in Glasgow"
+      },
+      {
+       "mbid": "89cbe6ac-80af-421b-9276-cf373a1480c3",
+       "nombre": "Bowery Electric",
+       "fin": 2000
+      },
+      {
+       "mbid": "cc433a77-176b-4d02-857b-2bfb68b3219c",
+       "nombre": "Asobi Seksu",
+       "fin": 2013
+      },
+      {
+       "mbid": "99fe4613-84ec-4f48-bb4f-f036880ed2ac",
+       "nombre": "A Place to Bury Strangers"
+      },
+      {
+       "mbid": "1bf10bf6-f9cf-460a-afd1-81a9b1b0128d",
+       "nombre": "Windy & Carl"
+      },
+      {
+       "mbid": "250c38d6-0353-4c22-a371-f305d908573c",
+       "nombre": "Starflyer 59"
+      },
+      {
+       "mbid": "022c85ab-eeed-479c-9679-a0e4b5a6a338",
+       "nombre": "Adorable",
+       "fin": 1994
+      },
+      {
+       "mbid": "3bb7727d-8ec5-4ca8-aa17-84af34dd2993",
+       "nombre": "The Veldt"
+      },
+      {
+       "mbid": "78404fdf-23b4-465e-ab02-21adf9ad6d28",
+       "nombre": "Autolux"
+      },
+      {
+       "mbid": "266f5184-d8ab-40c3-9af2-b0c615b37b53",
+       "nombre": "Drop Nineteens"
+      },
+      {
+       "mbid": "fedc3fa4-81f7-4e93-a231-3d5d6e39ca39",
+       "nombre": "lovesliescrushing"
+      },
+      {
+       "mbid": "e304fa8b-8de2-4089-b43b-bd24ca40800f",
+       "nombre": "The Telescopes"
+      },
+      {
+       "mbid": "e86b5e8c-8a11-40ea-9bb0-551df95e99d4",
+       "nombre": "Nothing"
+      },
+      {
+       "mbid": "e58287ee-3b59-4f35-b7b6-d9582bc1083e",
+       "nombre": "All Natural Lemon & Lime Flavors",
+       "fin": 2000
+      },
+      {
+       "mbid": "2cae4e74-fbb9-46a7-81f5-a020f2654557",
+       "nombre": "Xinlisupreme"
+      }
+     ]
+    },
+    {
+     "id": "britpop",
+     "nombre": "Britpop",
+     "fuente": "Pitchfork",
+     "antigua": true,
+     "guia": false,
+     "artistas": [
+      {
+       "mbid": "76b2e842-5e85-4c97-ab62-d5bc315595b5",
+       "nombre": "Pulp"
+      },
+      {
+       "mbid": "ba853904-ae25-4ebb-89d6-c44cfbd71bd2",
+       "nombre": "Blur"
+      },
+      {
+       "mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711",
+       "nombre": "Radiohead"
+      },
+      {
+       "mbid": "39ab1aed-75e0-4140-bd47-540276886b60",
+       "nombre": "Oasis"
+      },
+      {
+       "mbid": "a55c2f1b-3f3f-4d6a-aa30-5e186dbadce6",
+       "nombre": "Suede"
+      },
+      {
+       "mbid": "46693641-1e2e-4aae-80ed-6b28170de63a",
+       "nombre": "Elastica",
+       "fin": 2001
+      },
+      {
+       "mbid": "d4d17620-fd97-4574-92a8-a2cb7e72ce42",
+       "nombre": "The Verve",
+       "fin": 2009
+      },
+      {
+       "mbid": "6386ddff-0d13-4685-9f0a-a82bf022fb1c",
+       "nombre": "Supergrass",
+       "fin": 2010
+      },
+      {
+       "mbid": "ff3e88b3-7354-4f30-967c-1a61ebc8c642",
+       "nombre": "The La’s",
+       "fin": 1992
+      },
+      {
+       "mbid": "92046be7-0927-4835-a4ed-a90416747d53",
+       "nombre": "Cornershop"
+      },
+      {
+       "mbid": "013fa897-86db-41d3-8e9f-386c8a34f4e6",
+       "nombre": "Morrissey"
+      },
+      {
+       "mbid": "e52494f5-2dd8-4ebf-8635-f543f1436e2a",
+       "nombre": "Shampoo",
+       "fin": 2000
+      },
+      {
+       "mbid": "697801d1-68b2-4413-a7e4-0ef507d21cc1",
+       "nombre": "Lush",
+       "fin": 2016
+      },
+      {
+       "mbid": "c26c3822-451f-4545-b55a-bd09a3c815ae",
+       "nombre": "The Auteurs",
+       "fin": 1999
+      },
+      {
+       "mbid": "38b6fae0-dd60-47c2-8f46-cf5023d23664",
+       "nombre": "Gene",
+       "fin": 2004
+      },
+      {
+       "mbid": "3997d4a6-c2bd-4191-8406-eb07f0abb5d2",
+       "nombre": "Saint Etienne"
+      },
+      {
+       "mbid": "74522ae6-9ddd-4a88-a821-fa5e702bfdab",
+       "nombre": "Kenickie",
+       "fin": 1998
+      },
+      {
+       "mbid": "03e57b38-65b7-45ba-b8ac-6fa608c060d7",
+       "nombre": "Hefner",
+       "fin": 2002
+      },
+      {
+       "mbid": "c5f5dc27-3059-49c0-ae45-5009a01bb9ec",
+       "nombre": "Super Furry Animals"
+      },
+      {
+       "mbid": "8434409e-baa9-4e12-b4aa-566a91c7d7cf",
+       "nombre": "The Charlatans"
+      },
+      {
+       "mbid": "32efea44-6cb5-4b4f-bdaa-c8b8f6cef981",
+       "nombre": "Manic Street Preachers"
+      },
+      {
+       "mbid": "49302df8-9e4f-42ed-8a9c-5d6f8d6cb83c",
+       "nombre": "Black Box Recorder",
+       "fin": 2010
+      },
+      {
+       "mbid": "99164692-c02d-407c-81c9-25d338dd21f4",
+       "nombre": "Ash"
+      },
+      {
+       "mbid": "2f6d511c-0bcd-4926-b363-a98848f63edd",
+       "nombre": "Black Grape"
+      },
+      {
+       "mbid": "e6f8912b-7df9-4aae-b551-2cd03dc29588",
+       "nombre": "Teenage Fanclub"
+      },
+      {
+       "mbid": "06382766-3bf9-43f1-a10f-26d43196ad08",
+       "nombre": "Sleeper",
+       "fin": 1998
+      },
+      {
+       "mbid": "0ca01219-9837-4801-9615-8970df3b4983",
+       "nombre": "McAlmont & Butler",
+       "fin": 2006
+      },
+      {
+       "mbid": "1b5189d8-28fd-4c97-a04a-37c49b1ccfa6",
+       "nombre": "The Boo Radleys"
+      },
+      {
+       "mbid": "c2cd5413-40cd-4840-b1ad-5b762acfb085",
+       "nombre": "Space"
+      },
+      {
+       "mbid": "601d793d-7e96-4bb6-b4a6-712d5c926259",
+       "nombre": "Ocean Colour Scene"
+      },
+      {
+       "mbid": "095b2041-4975-4ba3-a92e-53fa3459107f",
+       "nombre": "Catatonia",
+       "fin": 2001
+      },
+      {
+       "mbid": "14c0c282-e0c1-46fe-acd1-9a015ba721c5",
+       "nombre": "Edwyn Collins"
+      },
+      {
+       "mbid": "a8be3422-d905-42c9-90b6-90ee45e3e938",
+       "nombre": "Mansun",
+       "fin": 2003
+      },
+      {
+       "mbid": "49c4378b-3c36-4c5a-8999-8d936e74f39b",
+       "nombre": "The Divine Comedy"
+      },
+      {
+       "mbid": "847e8284-8582-4b0e-9c26-b042a4f49e57",
+       "nombre": "Placebo"
+      },
+      {
+       "mbid": "9a1e8414-d32a-4058-bab0-c1b36934d39e",
+       "nombre": "Echobelly"
+      },
+      {
+       "mbid": "a2accb58-6099-4cb5-a3c8-f6332f364db5",
+       "nombre": "James"
+      }
+     ]
+    },
+    {
+     "id": "metal",
+     "nombre": "Rock y metal reciente",
+     "fuente": "Kerrang!",
+     "antigua": false,
+     "guia": false,
+     "artistas": [
+      {
+       "mbid": "d1bc5be1-f552-4e2e-95ae-da8d6a4d3c17",
+       "nombre": "Bob Vylan"
+      },
+      {
+       "mbid": "4ad8190b-d2fd-46f8-a3d9-c0f55c034976",
+       "nombre": "Poppy"
+      },
+      {
+       "mbid": "5e90193b-5183-406b-9f3a-b66bb66daccb",
+       "nombre": "Zeal & Ardor"
+      },
+      {
+       "mbid": "cd584ea0-0fc5-412b-8598-0244c4025af6",
+       "nombre": "Boston Manor"
+      },
+      {
+       "mbid": "5f95440d-7737-4a36-9bcf-c05337f7129b",
+       "nombre": "Denzel Curry"
+      },
+      {
+       "mbid": "323454b0-ec2b-4433-8477-2e81ddaac9ef",
+       "nombre": "Pale Waves"
+      },
+      {
+       "mbid": "2e8ca124-e38a-4dab-93dd-c9f3d415902b",
+       "nombre": "Stand Atlantic"
+      },
+      {
+       "mbid": "6805e4d5-f550-40fe-b731-05dc8229e74b",
+       "nombre": "HEALTH"
+      },
+      {
+       "mbid": "669b08a0-2144-4800-a446-1522cfef228c",
+       "nombre": "Palaye Royale"
+      },
+      {
+       "mbid": "ecd00b8b-f697-4d90-8641-6633af356747",
+       "nombre": "The Linda Lindas"
+      },
+      {
+       "mbid": "67f66c07-6e61-4026-ade5-7e782fad3a5d",
+       "nombre": "Foo Fighters"
+      },
+      {
+       "mbid": "9ca10859-49e2-44e3-b3d6-04c535207bc2",
+       "nombre": "Knocked Loose"
+      },
+      {
+       "mbid": "6a81fbbc-acea-4221-9199-957842125078",
+       "nombre": "Nova Twins"
+      },
+      {
+       "mbid": "074e3847-f67f-49f9-81f1-8c8cea147e8e",
+       "nombre": "Bring Me the Horizon"
+      },
+      {
+       "mbid": "5b2a3bfa-e84d-44fb-987e-4d59d00f0f63",
+       "nombre": "Creeper"
+      },
+      {
+       "mbid": "60d21470-756f-46ae-a5a9-0f5b73b1c2f9",
+       "nombre": "Ithaca",
+       "fin": 2025
+      },
+      {
+       "mbid": "0f74b263-65bf-4027-9708-45aadf40122d",
+       "nombre": "Amyl and the Sniffers"
+      },
+      {
+       "mbid": "775ad383-ac2d-479a-af9d-b561442cb749",
+       "nombre": "Sleep Token"
+      },
+      {
+       "mbid": "93dc11f4-ffc4-4039-a5c2-1c2c035b6eb8",
+       "nombre": "Holding Absence"
+      },
+      {
+       "mbid": "9b4f5865-eeba-4b00-9b54-d3c2ec9fbdf9",
+       "nombre": "The Callous Daoboys"
+      },
+      {
+       "mbid": "a6c6897a-7415-4f8d-b5a5-3a5e05f3be67",
+       "nombre": "twenty one pilots"
+      },
+      {
+       "mbid": "2bcf2e02-5bc3-4c76-bf76-41126cb11444",
+       "nombre": "Ghost"
+      },
+      {
+       "mbid": "29acd2bb-7e67-4722-97ed-472e365ae860",
+       "nombre": "High Vis"
+      },
+      {
+       "mbid": "0d1e5908-4032-4b18-a791-c5e65c751abd",
+       "nombre": "Pupil Slicer"
+      },
+      {
+       "mbid": "24e1b53c-3085-4581-8472-0b0088d2508c",
+       "nombre": "Avenged Sevenfold"
+      },
+      {
+       "mbid": "a466c2a2-6517-42fb-a160-1087c3bafd9f",
+       "nombre": "Slipknot"
+      },
+      {
+       "mbid": "f59c5520-5f46-4d2c-b2c4-822eabf53419",
+       "nombre": "Linkin Park"
+      },
+      {
+       "mbid": "65f4f0c5-ef9e-490c-aee3-909e7ae6b2ab",
+       "nombre": "Metallica"
+      },
+      {
+       "mbid": "b2d122f9-eadb-4930-a196-8f221eeb0c66",
+       "nombre": "Rammstein"
+      },
+      {
+       "mbid": "26f28e9b-c0db-44d1-84ca-817f8cf5d249",
+       "nombre": "A.A. Williams"
+      },
+      {
+       "mbid": "69a16532-cdc2-459b-8f7a-7793583d7290",
+       "nombre": "Gatecreeper"
+      },
+      {
+       "mbid": "5272ad9e-a205-4d58-a088-2de06d6b0fbc",
+       "nombre": "Jesus Piece"
+      },
+      {
+       "mbid": "084308bd-1654-436f-ba03-df6697104e19",
+       "nombre": "Green Day"
+      },
+      {
+       "mbid": "0b719097-a77d-46aa-b93a-9b28491333c3",
+       "nombre": "Hot Milk"
+      },
+      {
+       "mbid": "fa15e0d0-660c-469a-a0e9-f621a2f538a1",
+       "nombre": "Malevolence"
+      },
+      {
+       "mbid": "36274201-f583-4859-83b8-5b8778dcb9f7",
+       "nombre": "Green Lung"
+      },
+      {
+       "mbid": "cf1c615f-b744-46ae-a79d-69992b94e0e9",
+       "nombre": "Speed"
+      },
+      {
+       "mbid": "05dffdbe-dc6e-4c8d-a075-50a09c4cb45c",
+       "nombre": "Architects"
+      },
+      {
+       "mbid": "329f95db-f02e-40bf-a5f7-0dea11529ce3",
+       "nombre": "Enter Shikari"
+      },
+      {
+       "mbid": "f6bd485a-01b6-4989-ae2a-a56b8b6f0bb8",
+       "nombre": "Svalbard"
+      },
+      {
+       "mbid": "f8ed032c-0d34-4ae6-a069-91417097509e",
+       "nombre": "The Interrupters"
+      },
+      {
+       "mbid": "eeb41a1e-4326-4d04-8c47-0f564ceecd68",
+       "nombre": "Baroness"
+      },
+      {
+       "mbid": "60e8e938-365e-4429-a141-4c79eb49588d",
+       "nombre": "Chelsea Wolfe"
+      },
+      {
+       "mbid": "e86fc1f5-d632-44b2-8aea-38f83aadffe8",
+       "nombre": "Lorna Shore"
+      },
+      {
+       "mbid": "e87c14c7-d22d-4f9c-b564-2d66af0cc120",
+       "nombre": "HERIOT"
+      },
+      {
+       "mbid": "36e371e9-e76b-4b66-b813-e1d1af6d7128",
+       "nombre": "Skindred"
+      },
+      {
+       "mbid": "400b04e1-42d3-4e13-8e3b-efce1db9c508",
+       "nombre": "Witch Fever"
+      },
+      {
+       "mbid": "b0e1beff-2561-44c2-9c25-5f5fa9f41984",
+       "nombre": "Kid Kapichi"
+      },
+      {
+       "mbid": "a521f1a8-a949-4dcf-ab33-94596cb02787",
+       "nombre": "Militarie Gun"
+      },
+      {
+       "mbid": "a5f0f298-776a-4909-bc09-4fd56a680542",
+       "nombre": "Blood Incantation"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

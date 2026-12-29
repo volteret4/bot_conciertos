@@ -9,6 +9,7 @@ Con estos seis puedes hacerlo casi todo. Salen al escribir `/` en el chat, y cad
 |---|---|
 | `/conciertos` | Buscar conciertos |
 | `/artistas` | Ver, añadir, traer y enviar artistas |
+| `/listas` | Seguir [listas conocidas](../artistas/listas) |
 | `/muspy` | Ver los discos nuevos |
 | `/cal` | Llevar conciertos y discos a tu calendario |
 | `/config` | Cambiar los avisos, los países y las cuentas |
