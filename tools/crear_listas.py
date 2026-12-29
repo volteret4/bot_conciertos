@@ -6,7 +6,7 @@ Crea guia/data/listas.json: las «Listas conocidas» del bot y de la guía.
 
 - Éxitos y premios: tablas de Wikipedia. Cada artista enlaza a su artículo y de ahí se llega a su
   ficha de Wikidata, que da el MBID exacto: no hay homónimos.
-- Estilos: discos de charts.db (ensayos_musicales). Son solo nombres: se buscan en el índice local
+- Estilos y críticos: discos de charts.db (ensayos_musicales). Son solo nombres: se buscan en el índice local
   de mb_proxy o en Wikidata, y los que no quedan claros se descartan.
 - Lo más escuchado: estadísticas públicas de ListenBrainz.
 
@@ -34,6 +34,8 @@ from apis.agenda import normalize_name
 SALIDA = Path(__file__).resolve().parent.parent / 'guia' / 'data' / 'listas.json'
 AGENTE = 'bot_conciertos/1.0 (+https://github.com/volteret4/bot_conciertos)'
 TAMANO = 50
+TAMANO_CRITICOS = 100
+EN_GUIA = {'ahora', 'es', 'us', 'uk', 'premios'}   # el resto son selecciones de medios: solo en el bot
 MINIMO = 12          # una lista con menos artistas no merece la pena
 ESTE = date.today().year
 # «Artistas» que en realidad no son uno
@@ -267,16 +269,29 @@ def de_wikipedia(red, titles, columna, recientes=False):
 
 # ─── charts.db y ListenBrainz ────────────────────────────────────────────────
 
-def de_charts(red, charts, nombres_lista, proxy):
+ORDEN = {   # n: discos en las listas; r: mejor puesto; nota: la de Album of the Year
+    'puesto': 'r, n DESC', 'discos': 'n DESC, r', 'nota': 'nota DESC, n DESC'}
+
+
+def de_charts(red, charts, nombres_lista, proxy, orden=None):
     with closing(sqlite3.connect(f'file:{charts}?mode=ro', uri=True)) as con:
         marks = ','.join('?' * len(nombres_lista))
-        rows = con.execute(f"""SELECT e.artist_name, COUNT(DISTINCT e.list_id) n, MIN(COALESCE(e.rank, 999)) r
-                               FROM list_entries e JOIN lists l ON l.id = e.list_id WHERE l.name IN ({marks})
-                               GROUP BY e.artist_name ORDER BY n DESC, r""", nombres_lista).fetchall()
-    names = [r[0] for r in rows]
+        # Varias listas (años sueltos): primero quien más se repite
+        orden = orden or ('discos' if len(nombres_lista) > 1 else 'puesto')
+        rows = con.execute(f"""SELECT e.artist_name, COUNT(*) n, MIN(COALESCE(e.rank, 9999)) r, MAX(e.aoty_score) nota
+                               FROM list_entries e JOIN lists l ON l.id = e.list_id
+                               WHERE l.name IN ({marks}) AND LOWER(e.artist_name) NOT LIKE 'various%'
+                               GROUP BY e.artist_name ORDER BY {ORDEN[orden]} LIMIT 200""", nombres_lista).fetchall()
+        uses = Counter(dict(con.execute("SELECT artist_name, COUNT(DISTINCT list_id) FROM list_entries GROUP BY 1")))
+    # Scaruffi y otros quitan el «The» («Beatles»): se pone si las demás listas lo escriben con él
+    names = list(dict.fromkeys(f'The {n}' if uses[f'The {n}'] and uses[f'The {n}'] >= uses[n] else n for n, *_ in rows))
     local = {n: m for n in names if (m := _local(proxy, n))}
     official = red.oficiales(local.values())
     local = {n: m for n, m in local.items() if m in official and normalize_name(official[m][0]) == normalize_name(n)}
+    # Los que siguen sin salir, probando a poner el artículo
+    for n in names:
+        if n not in local and not n.startswith('The ') and (m := _local(proxy, f'The {n}')):
+            local[n] = m
     known = red.artistas('mbid', local.values())
     by_name = red.artistas('nombre', [n for n in names if n not in local])
     result = []
@@ -355,6 +370,29 @@ def catalogo(red, charts, proxy):
         yield 'estilos', 'Estilos', slug, name, lists[0].split(':')[0].split(' The ')[0], slug != 'metal', \
             lambda lists=lists: de_charts(red, charts, lists, proxy)
 
+    # ── Críticos ──
+    def critica(group, title, slug, name, lists, old, source=None, orden=None):
+        return (group, title, slug, name, source or title, old, lambda: de_charts(red, charts, lists, proxy, orden))
+    otras = 'criticos', 'Rolling Stone y otras'
+    yield critica(*otras, 'rolling-stone', 'Los 500 mejores discos de Rolling Stone',
+                  ['Rolling Stone 500 Greatest Albums Of All Time 2023 Edition'], True, 'Rolling Stone')
+    yield critica(*otras, '1001-discos', '1001 discos que hay que escuchar',
+                  ['1001 Albums You Must Hear Before You Die'], True, '1001 Albums You Must Hear Before You Die', 'discos')
+    yield critica(*otras, 'bandcamp', 'Lo mejor de Bandcamp, 2023-2025',
+                  [f'Bandcamp: The Best Albums of {y}' for y in (2023, 2024, 2025)], False, 'Bandcamp')
+    for d in range(1960, 2030, 10):
+        yield critica('scaruffi', 'Piero Scaruffi', f'scaruffi-{d}', f'Scaruffi, años {_anos(d)}',
+                      [f'Scaruffi {d}s'], d < 2010)
+    for d in range(1990, 2030, 10):
+        yield critica('sputnik', 'Sputnikmusic', f'sputnik-{d}', f'Sputnikmusic, años {_anos(d)}',
+                      [f'Sputnikmusic Best Albums {y}' for y in range(d, d + 10)], d < 2010)
+    for d, n in ((1960, 200), (1970, 100), (1980, 200), (1990, 150), (2010, 200)):
+        yield critica('pitchfork', 'Pitchfork', f'pitchfork-{d}', f'Pitchfork, años {_anos(d)}',
+                      [f'Pitchfork: The {n} Best Albums of the {d}s'], d < 2010)
+    for d in range(1960, 2030, 10):
+        yield critica('aoty', 'Album of the Year', f'aoty-{d}', f'Album of the Year, años {_anos(d)}',
+                      [f'AOTY Must Hear {d}s'], d < 2010, orden='nota')
+
 
 def _anos(d):
     return str(d) if d >= 2000 else str(d % 100)
@@ -370,19 +408,19 @@ def main():
     red, groups = Red(args.cache), {}
     for group, title, slug, name, source, old, get in catalogo(red, args.charts, args.proxy):
         print(f'{slug}…', file=sys.stderr, flush=True)
+        size = TAMANO if group in EN_GUIA or group == 'estilos' else TAMANO_CRITICOS
         artists, names = [], set()
-        for a in red.definitivos(get()[:TAMANO + 20]):
+        for a in red.definitivos(get()[:size + 20]):
             key = normalize_name(a['nombre'])
             if a['mbid'] not in FUERA and key not in names:
                 names.add(key)
                 artists.append(a)
-        artists = artists[:TAMANO]
+        artists = artists[:size]
         if len(artists) < MINIMO:
             print(f'   solo {len(artists)}: se descarta', file=sys.stderr)
             continue
         groups.setdefault(group, {'id': group, 'nombre': title, 'listas': []})['listas'].append(
-            # Los estilos son selecciones de medios: en el bot, pero no en la guía pública
-            {'id': slug, 'nombre': name, 'fuente': source, 'antigua': old, 'guia': group != 'estilos', 'artistas': artists})
+            {'id': slug, 'nombre': name, 'fuente': source, 'antigua': old, 'guia': group in EN_GUIA, 'artistas': artists})
     out = Path(args.salida)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({'fecha': date.today().isoformat(), 'grupos': list(groups.values())},

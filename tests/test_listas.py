@@ -22,7 +22,7 @@ class ListasTest(unittest.TestCase):
             self.assertRegex(l['id'], r'^[a-z0-9-]{2,30}$')   # cabe en un botón y en ?start=
             mbids = [a['mbid'] for a in l['artistas']]
             self.assertEqual(len(mbids), len(set(mbids)), l['id'])
-            self.assertTrue(12 <= len(mbids) <= 50, l['id'])
+            self.assertTrue(12 <= len(mbids) <= 100, l['id'])
             for a in l['artistas']:
                 self.assertTrue(a['nombre'] and re.fullmatch(r'[0-9a-f-]{36}', a['mbid']), a)
 

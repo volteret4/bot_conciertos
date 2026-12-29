@@ -53,7 +53,7 @@ Si a uno le falta un dato, te lo pregunto.
 /list: ver tu lista
 /info: ver la ficha de un artista
 /listenbrainz: importar los que más escuchas
-/listas: seguir listas conocidas (éxitos, premios, estilos)
+/listas: seguir listas conocidas (éxitos, premios, estilos, críticos)
 /cargar_txt: importar una lista en un archivo, o el CSV de ra.co
 
 💿 <b>Discos</b>
