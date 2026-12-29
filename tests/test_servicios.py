@@ -51,6 +51,15 @@ class DbTest(unittest.TestCase):
         self.assertEqual((again['id'], again['muspy_userid'], again['username']), (user['id'], 'u', 'ana'))
         self.assertEqual(self.db.get_user_by_chat_id(-99)['username'], 'ana_-99')
 
+    def test_muspy_follow_puts_the_mbid_in_the_url(self):
+        service = MuspyService()
+        with mock.patch.object(service.session, 'put', return_value=reply({})) as put:
+            self.assertTrue(service.add_artist_to_muspy('e', 'p', 'u', MBID)[0])
+            self.assertTrue(put.call_args.args[0].endswith(f'/artists/u/{MBID}'))
+            for status in (400, 401, 404, 500):
+                put.return_value = reply({}, status)
+                self.assertFalse(service.add_artist_to_muspy('e', 'p', 'u', MBID)[0], status)
+
     def test_local_index_avoids_musicbrainz(self):
         with mock.patch.object(mb_artist_info.requests, 'get',
                                return_value=reply({'mbid': MBID, 'name': 'Radiohead', 'ambiguous': False})) as get:

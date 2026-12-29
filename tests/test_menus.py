@@ -236,6 +236,41 @@ class MenuTest(unittest.IsolatedAsyncioTestCase):
         self.assertIn('desconectada', (await self.press(f'muspy_disconnect_{uid}'))[-1]['text'])
         self.assertIsNone(telegram_bot.db.get_muspy_credentials(uid))
 
+    async def test_send_to_muspy_only_what_is_missing(self):
+        await self.write('/start')
+        db, service = telegram_bot.db, telegram_bot.muspy_handlers.muspy_service
+        uid = db.get_user_by_chat_id(UID)['id']
+        db.save_muspy_credentials(uid, 'ana@example.com', 'x', 'abc')
+        self.addCleanup(db.clear_muspy_credentials, uid)
+
+        def forget():   # la base de datos es común a todas las pruebas
+            for artist in db.get_user_followed_artists(uid):
+                db.remove_followed_artist(uid, artist['name'])
+        forget()
+        self.addCleanup(forget)
+        with mock.patch('apis.mb_pendientes.encolar'):
+            for name, mbid in (('Ya está', 'm1'), ('Falta', 'm2'), ('Rechazado', 'm3'), ('Por_buscar', None), ('Nadie', None)):
+                db.add_followed_artist(uid, db.create_artist_from_candidate({'name': name, 'mbid': mbid}))
+
+        def identify(path, artist_id):
+            with sqlite3.connect(path) as conn:
+                conn.execute("UPDATE artists SET mbid = 'm4' WHERE id = ? AND name = 'Por_buscar'", (artist_id,))
+            conn.close()
+        with mock.patch.object(service, 'get_user_artists', return_value=([{'mbid': 'm1'}], 'ok')), \
+             mock.patch.object(service, 'add_artist_to_muspy',
+                               side_effect=lambda e, p, u, mbid: (mbid != 'm3', 'Muspy no conoce a este artista')) as add, \
+             mock.patch('apis.mb_pendientes.completar', side_effect=identify):
+            texts = [m['text'] for m in await self.press(f'muspy_add_artists_{uid}')]
+        self.assertEqual({c.args[3] for c in add.call_args_list}, {'m2', 'm3', 'm4'})
+        self.assertEqual(add.call_count, 3)
+        self.assertRegex(texts[-2], r'(?s)tenías 1 .*faltaban 2.*Añadidos: 1.*Rechazado.*Hay 2 sin identificar')
+        self.assertRegex(texts[-1], r'(?s)Añadidos: 1.*fuera \(1\).*Nadie: sin identificar')
+        # Si no se puede leer Muspy, no se envía nada a ciegas
+        with mock.patch.object(service, 'get_user_artists', return_value=([], 'Error de conexión')), \
+             mock.patch.object(service, 'add_artist_to_muspy') as add:
+            self.assertIn('No he podido leer', (await self.press(f'muspy_add_artists_{uid}'))[-1]['text'])
+        add.assert_not_called()
+
     async def test_command_or_cancel_forgets_the_question(self):
         for step in (lambda: self.write('/help'), lambda: self.press('menu_cancelar')):
             await self.write('/remove')

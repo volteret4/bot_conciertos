@@ -138,97 +138,40 @@ class MuspyService:
             return [], f"Error de conexión: {str(e)}"
 
     def add_artist_to_muspy(self, email: str, password: str, userid: str, mbid: str) -> Tuple[bool, str]:
-        """
-        Añade un artista a Muspy
-
-        Args:
-            email: Email de Muspy
-            password: Contraseña de Muspy
-            userid: User ID de Muspy
-            mbid: MusicBrainz ID del artista
-
-        Returns:
-            Tupla (éxito, mensaje)
-        """
+        """Sigue a un artista en Muspy. Devuelve (éxito, mensaje); si ya lo seguía, también es éxito."""
         try:
-            url = f"{self.base_url}/artists/{userid}"
-            auth = (email, password)
-            data = {'mbid': mbid}
-
-            response = self.session.put(url, auth=auth, data=data, timeout=10)
-
-            if response.status_code in [200, 201]:
-                return True, "Artista añadido correctamente"
-            elif response.status_code == 400:
-                # El artista ya está seguido o hay un error con el MBID
-                try:
-                    error_data = response.json()
-                    error_msg = error_data.get('message', 'Ya seguido o MBID inválido')
-                    return True, error_msg  # Considerar como éxito si ya está seguido
-                except:
-                    return True, "Ya seguido o MBID inválido"
-            elif response.status_code == 401:
-                return False, "Credenciales incorrectas"
-            else:
-                return False, f"Error del servidor: {response.status_code}"
-
+            # El MBID va en la dirección: en los datos, Muspy contesta 400 y no añade nada
+            response = self.session.put(f"{self.base_url}/artists/{userid}/{mbid}",
+                                        auth=(email, password), timeout=20)
         except requests.RequestException as e:
-            logger.error(f"Error añadiendo artista a Muspy: {e}")
-            return False, f"Error de conexión: {str(e)}"
+            logger.error(f"Error añadiendo artista a Muspy: {type(e).__name__}")
+            return False, "Muspy no contesta"
+        if response.status_code in (200, 201):
+            return True, "Artista añadido correctamente"
+        if response.status_code in (400, 404):
+            return False, "Muspy no conoce a este artista"
+        if response.status_code == 401:
+            return False, "Credenciales incorrectas"
+        return False, f"Error del servidor: {response.status_code}"
 
     async def sync_artists_to_muspy(self, email: str, password: str, userid: str,
-                                   artists: List[Dict], progress_callback=None) -> Tuple[int, int, List[str]]:
+                                    artists: List[Dict], progress_callback=None) -> Tuple[int, List[str]]:
         """
-        Sincroniza múltiples artistas con Muspy de forma asíncrona
-
-        Args:
-            email: Email de Muspy
-            password: Contraseña de Muspy
-            userid: User ID de Muspy
-            artists: Lista de artistas con MBID
-            progress_callback: Función de callback para progreso
-
-        Returns:
-            Tupla (añadidos, errores, lista_errores)
+        Sigue en Muspy a varios artistas con MBID. Devuelve (añadidos, fallos como «nombre: motivo»).
+        progress_callback(hechos, total) se llama cada 10.
         """
-        added_count = 0
-        error_count = 0
-        errors = []
-
+        added, errors = 0, []
         for i, artist in enumerate(artists, 1):
-            if not artist.get('mbid'):
-                error_count += 1
-                errors.append(f"❌ {artist.get('name', 'Sin nombre')} - Sin MBID")
-                continue
-
-            try:
-                # Ejecutar en thread pool para no bloquear
-                loop = asyncio.get_event_loop()
-                success, message = await loop.run_in_executor(
-                    self.executor,
-                    self.add_artist_to_muspy,
-                    email, password, userid, artist['mbid']
-                )
-
-                if success:
-                    added_count += 1
-                else:
-                    error_count += 1
-                    errors.append(f"❌ {artist.get('name', 'Sin nombre')} - {message}")
-
-                # Callback de progreso
-                if progress_callback and (i % 5 == 0 or i == len(artists)):
-                    await progress_callback(i, len(artists), added_count, error_count)
-
-                # Pausa para no sobrecargar la API
-                await asyncio.sleep(0.5)
-
-            except Exception as e:
-                error_count += 1
-                errors.append(f"❌ {artist.get('name', 'Sin nombre')} - Error: {str(e)}")
-                logger.error(f"Error procesando artista {artist.get('name')}: {e}")
-
-        return added_count, error_count, errors
+            success, message = await asyncio.get_running_loop().run_in_executor(
+                self.executor, self.add_artist_to_muspy, email, password, userid, artist['mbid'])
+            if success:
+                added += 1
+            else:
+                errors.append(f"{artist.get('name') or 'Sin nombre'}: {message}")
+            if progress_callback and i % 10 == 0:
+                await progress_callback(i, len(artists))
+            await asyncio.sleep(0.5)  # sin sobrecargar la API
+        return added, errors
 
     def get_artist_releases(self, email: str, password: str, mbid: str) -> Tuple[List[Dict], str]:
         """

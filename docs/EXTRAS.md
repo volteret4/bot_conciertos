@@ -35,6 +35,7 @@ RSS y quédate con lo que va detrás de `id=`.
 - **`/listenbrainz`**: importa los artistas que más escuchas. Puedes elegir el período y la cantidad.
 - **`/artistas` → Traer o enviar artistas**: conecta antes tu cuenta de Muspy
   ([cómo](USO.md#discos-nuevos-muspy)) y pulsa **Traer de Muspy** o **Enviar a Muspy**.
+  Solo se envían los que falten allí, y al terminar te dice cuáles se han quedado fuera.
 - **`.txt`**: envía al chat un archivo con un artista por línea. El bot te dice cuáles no ha encontrado y
   cuáles son ambiguos, para añadirlos con `/addartist`.
 - **`.csv` de ra.co**: envía al chat, sin cambiarlo, el archivo «Personal Data for…» que se descarga de tu
