@@ -5816,6 +5816,7 @@ def main():
         """Lanza el servicio de notificaciones como tarea asyncio en background."""
         asyncio.create_task(notification_service.run())
         logger.info("🔔 Servicio de notificaciones semanales iniciado en background")
+        muspy_handlers.resume_sending(app.bot)
         try:   # sustituye a la lista puesta en BotFather
             await app.bot.set_my_commands(COMANDOS_VISIBLES)
         except Exception as e:

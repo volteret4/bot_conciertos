@@ -27,7 +27,7 @@ En tu chat privado con el bot, nunca en un grupo, envía `/muspy` y pulsa **🔑
 
 Envía `/artistas`, pulsa **🔄 Traer o enviar artistas** y elige:
 
-- **📤 Enviar a Muspy**: envía a Muspy los artistas que sigues en el bot y aún no están allí. Al terminar te dice cuáles se han quedado fuera.
+- **📤 Enviar a Muspy**: envía a Muspy los artistas que sigues en el bot y aún no están allí. Si alguno no entra a la primera, el bot insiste solo durante unas horas. Al terminar te dice cuáles se han quedado fuera.
 - **📥 Traer de Muspy**: trae al bot los que sigues en Muspy.
 
 {{% /steps %}}

@@ -14,10 +14,12 @@ from telegram.error import BadRequest, TelegramError
 from telegram.ext import ContextTypes, ConversationHandler
 
 from apis import mb_pendientes
+from apis.agenda import normalize_name
 
 logger = logging.getLogger(__name__)
 
-IDENTIFY_SECONDS = 1800  # tope para buscar los MBID que faltan al enviar a Muspy
+IDENTIFY_SECONDS = 900                             # tope por vuelta para buscar los MBID que faltan
+RETRY_MINUTES = (2, 5, 10, 15, 30, 30, 60, 60)     # pausas entre vueltas del envío a Muspy
 
 # Estados para ConversationHandler
 MUSPY_EMAIL, MUSPY_PASSWORD, MUSPY_USERID = range(3)
@@ -32,7 +34,7 @@ class MuspyHandlers:
         # Almacenamiento temporal por usuario
         self.user_artists_cache = {}
         self.user_releases_cache = {}  # Añadir caché para releases
-        self._sending = set()  # usuarios con un envío a Muspy en marcha
+        self._sending = {}  # user_id → tarea de envío a Muspy en marcha
 
     async def muspy_command(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         """Comando /muspy - Panel principal de configuración"""
@@ -376,82 +378,134 @@ class MuspyHandlers:
             await query.edit_message_text("❌ Error obteniendo artistas de Muspy.")
 
     async def _handle_add_artists(self, query, user_id: int):
-        """Envía a Muspy los artistas del bot que no estén allí, y busca el MBID de los que no lo tengan."""
-        credentials = self.db.get_muspy_credentials(user_id)
-        if not credentials:
+        """Envía a Muspy los artistas del bot que no estén allí, insistiendo con los que no entren."""
+        if not self.db.get_muspy_credentials(user_id):
             await self._ask_login(query, user_id)
             return
         if user_id in self._sending:
             await query.message.reply_text("⏳ Ya estoy enviando tus artistas a Muspy. Te aviso al terminar.")
             return
-        self._sending.add(user_id)
-        try:
-            await self._send_artists(query, user_id, credentials)
-        except Exception as e:
-            logger.error(f"Error añadiendo artistas a Muspy: {type(e).__name__}: {e}")
-            await query.message.reply_text("❌ Error al enviar los artistas a Muspy. Vuelve a intentarlo más tarde.")
-        finally:
-            self._sending.discard(user_id)
+        message = query.message
+        self.db.set_muspy_sending(user_id, message.chat_id)
 
-    async def _send_artists(self, query, user_id: int, credentials):
-        async def show(text, **kwargs):
+        async def show(text):
             try:   # un fallo al pintar el progreso no debe cortar el envío
-                await query.edit_message_text(text, **kwargs)
+                await query.edit_message_text(text, reply_markup=self._back(user_id, 'menu_ver_importar'))
             except TelegramError as e:
                 logger.warning(f"No se pudo actualizar el progreso de Muspy: {type(e).__name__}")
+        self._start_sending(message.get_bot(), user_id, message.chat_id, show)
 
-        await show("🔍 Mirando qué artistas tienes ya en Muspy...")
-        in_muspy, status = await asyncio.to_thread(self.muspy_service.get_user_artists, *credentials)
-        if not in_muspy and not status.startswith('Se obtuvieron'):
-            await show(f"❌ No he podido leer tu lista de Muspy: {status}", reply_markup=self._back(user_id))
-            return
-        known = {a.get('mbid') for a in in_muspy}
-        followed = self.db.get_user_followed_artists(user_id)
-        missing = [a for a in followed if a.get('mbid') and a['mbid'] not in known]
-        unidentified = [a for a in followed if not a.get('mbid')]
-        summary = f"💿 En Muspy tenías {len(in_muspy)} artistas. De los que sigues en el bot faltaban {len(missing)}."
+    def resume_sending(self, bot):
+        """Al arrancar: sigue con los envíos que el reinicio dejó a medias."""
+        for user_id, chat_id in self.db.get_muspy_sending():
+            self._start_sending(bot, user_id, chat_id)
 
-        async def progress(done, total):
-            await show(f"{summary}\n⏳ Enviando: {done} de {total}")
+    def _start_sending(self, bot, user_id: int, chat_id: int, show=None):
+        self._sending[user_id] = asyncio.create_task(self._send_artists(bot, user_id, chat_id, show), name=f'muspy-{user_id}')
 
-        if missing:
-            await show(f"{summary}\n⏳ Enviando...")
-        added, errors = await self.muspy_service.sync_artists_to_muspy(*credentials, missing, progress)
-        result = f"{summary}\n✅ Añadidos: {added}"
-        if not unidentified:
-            await show(result + self._left_out(errors), reply_markup=self._back(user_id, 'menu_ver_importar'))
-            return
-        await show(f"{result}{self._left_out(errors)}\n\n🔎 Hay {len(unidentified)} sin identificar en MusicBrainz, "
-                   "y Muspy no los admite así. Los busco ahora y te aviso al terminar.",
-                   reply_markup=self._back(user_id, 'menu_ver_importar'))
-
-        await asyncio.to_thread(self._identify, [a['id'] for a in unidentified])
-        # Al identificarlo, un artista puede fundirse con otro que ya estaba: se vuelve a leer la lista
-        known |= {a['mbid'] for a in missing}
-        followed = self.db.get_user_followed_artists(user_id)
-        found = [a for a in followed if a.get('mbid') and a['mbid'] not in known]
-        added, errors = await self.muspy_service.sync_artists_to_muspy(*credentials, found)
-        errors += [f"{a['name']}: sin identificar" for a in followed if not a.get('mbid')]
-        await query.message.reply_text(
-            f"💿 Búsqueda para Muspy terminada\n✅ Añadidos: {added}" + self._left_out(errors))
-
-    def _identify(self, artist_ids: List[int]):
-        """Busca el MBID de cada artista. Bloquea: va en un hilo. Lo que no dé tiempo queda para el lunes."""
-        limit = time.monotonic() + IDENTIFY_SECONDS
-        for artist_id in artist_ids:
-            if time.monotonic() > limit:
-                break
+    async def _send_artists(self, bot, user_id: int, chat_id: int, show=None):
+        """show pinta el progreso de la primera vuelta; lo demás se avisa con un mensaje nuevo."""
+        try:
+            text = await self._send_rounds(user_id, show)
+            self.db.clear_muspy_sending(user_id)
+        except Exception as e:
+            logger.error(f"Error añadiendo artistas a Muspy: {type(e).__name__}: {e}")
+            self.db.clear_muspy_sending(user_id)
+            text = "❌ Error al enviar los artistas a Muspy. Vuelve a intentarlo más tarde."
+        finally:
+            self._sending.pop(user_id, None)
+        for wait in (0, 30, 120):
+            await asyncio.sleep(wait)
             try:
-                mb_pendientes.completar(self.db.db_path, artist_id)
-            except Exception as e:
-                logger.warning(f"No se pudo identificar el artista {artist_id}: {type(e).__name__}")
+                await bot.send_message(chat_id, text)
+                return
+            except TelegramError as e:
+                logger.warning(f"No se pudo avisar del envío a Muspy: {type(e).__name__}")
 
-    @staticmethod
-    def _left_out(errors: List[str], limit: int = 40) -> str:
-        if not errors:
-            return ''
-        more = f"\n… y {len(errors) - limit} más" if len(errors) > limit else ''
-        return f"\n\n⚠️ Se quedan fuera ({len(errors)}):\n" + "\n".join(f"• {e[:80]}" for e in errors[:limit]) + more
+    async def _send_rounds(self, user_id: int, show) -> str:
+        added, rejected, start = 0, set(), None
+        for round_, pause in enumerate((0, *RETRY_MINUTES)):
+            await asyncio.sleep(pause * 60)
+            credentials = self.db.get_muspy_credentials(user_id)
+            if not credentials:
+                return "💿 Has desconectado Muspy: dejo de enviar artistas."
+            # Se lee en cada vuelta: puede que el usuario haya añadido alguno a mano
+            in_muspy, status = await asyncio.to_thread(self.muspy_service.get_user_artists, *credentials)
+            if not in_muspy and not status.startswith('Se obtuvieron'):
+                if status == 'Credenciales incorrectas':
+                    return "❌ Muspy no acepta tu contraseña. Vuelve a conectar la cuenta con /muspy."
+                if show and not round_:
+                    await show("⏳ Muspy no contesta. Lo sigo intentando y te aviso al terminar.")
+                continue
+            start = len(in_muspy) if start is None else start
+            await asyncio.to_thread(self._identify, user_id, in_muspy, bool(round_))
+
+            known = {a.get('mbid') for a in in_muspy}
+            missing = [a for a in self.db.get_user_followed_artists(user_id)
+                       if a.get('mbid') and a['mbid'] not in known and a['mbid'] not in rejected]
+            waiting = 0
+            for i, artist in enumerate(missing):
+                if show and not round_ and i % 10 == 0:
+                    await show(f"💿 En Muspy tenías {start} artistas y faltaban {len(missing)}.\n⏳ Enviando: {i} de {len(missing)}")
+                result = await asyncio.to_thread(self.muspy_service.add_artist_to_muspy, *credentials, artist['mbid'])
+                if result == 'credenciales':
+                    return "❌ Muspy no acepta tu contraseña. Vuelve a conectar la cuenta con /muspy."
+                if result == 'ok':
+                    added += 1
+                    known.add(artist['mbid'])
+                elif result == 'no_existe':
+                    rejected.add(artist['mbid'])
+                else:
+                    waiting += 1
+                await asyncio.sleep(2 if result == 'esperar' else 0.5)   # Muspy pregunta a MusicBrainz: sin agobiar
+
+            unidentified = sum(not a.get('mbid') for a in self.db.get_user_followed_artists(user_id))
+            if not waiting and not unidentified:
+                break
+            if show and not round_:
+                await show(f"💿 En Muspy tenías {start} artistas. ✅ Añadidos: {added}\n\n"
+                           f"⏳ Quedan {waiting + unidentified}: MusicBrainz está saturado y no siempre contesta. "
+                           "Lo sigo intentando unas horas y te aviso al terminar. No tienes que hacer nada.")
+        return self._send_summary(user_id, start, added, rejected, known if start is not None else None)
+
+    def _send_summary(self, user_id: int, start, added: int, rejected: set, known, limit: int = 40) -> str:
+        if known is None:
+            return "❌ Muspy no ha contestado en varias horas. Vuelve a intentarlo más tarde."
+        left = []
+        for a in self.db.get_user_followed_artists(user_id):
+            if not a.get('mbid'):
+                left.append(f"{a['name']}: sin identificar en MusicBrainz")
+            elif a['mbid'] in rejected:
+                left.append(f"{a['name']}: Muspy dice que no existe")
+            elif a['mbid'] not in known:
+                left.append(f"{a['name']}: MusicBrainz no ha contestado")
+        text = f"💿 Envío a Muspy terminado\n✅ Añadidos: {added}. Antes tenías {start}."
+        if left:
+            text += f"\n\n⚠️ Se quedan fuera ({len(left)}):\n" + "\n".join(f"• {e[:80]}" for e in left[:limit])
+            text += f"\n… y {len(left) - limit} más" if len(left) > limit else ''
+            text += "\n\nSi pulsas otra vez Enviar a Muspy, lo vuelvo a intentar con ellos."
+        return text
+
+    def _identify(self, user_id: int, in_muspy: List[Dict], ask_musicbrainz: bool):
+        """
+        Pone el MBID a los artistas que no lo tienen: primero con la lista de Muspy, si allí hay uno solo
+        con ese nombre, y después preguntando a MusicBrainz. Bloquea: va en un hilo.
+        """
+        by_name = {}
+        for a in in_muspy:
+            by_name.setdefault(normalize_name(a.get('name')), set()).add(a.get('mbid'))
+        limit = time.monotonic() + IDENTIFY_SECONDS
+        for artist in self.db.get_user_followed_artists(user_id):
+            if artist.get('mbid'):
+                continue
+            same = by_name.get(normalize_name(artist['name']), set())
+            try:
+                if len(same) == 1:
+                    mb_pendientes.asignar_mbid(self.db.db_path, artist['id'], next(iter(same)))
+                elif ask_musicbrainz and time.monotonic() < limit:
+                    mb_pendientes.completar(self.db.db_path, artist['id'])
+            except Exception as e:
+                logger.warning(f"No se pudo identificar el artista {artist['id']}: {type(e).__name__}")
 
     async def _handle_import_artists(self, query, user_id: int):
         """Maneja la importación de artistas desde Muspy al bot"""

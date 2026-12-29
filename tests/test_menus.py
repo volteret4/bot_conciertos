@@ -285,26 +285,51 @@ class MenuTest(unittest.IsolatedAsyncioTestCase):
         forget()
         self.addCleanup(forget)
         with mock.patch('apis.mb_pendientes.encolar'):
-            for name, mbid in (('Ya está', 'm1'), ('Falta', 'm2'), ('Rechazado', 'm3'), ('Por_buscar', None), ('Nadie', None)):
+            for name, mbid in (('Ya está', 'm1'), ('Falta', 'm2'), ('Rechazado', 'm3'), ('Terco', 'm5'),
+                               ('Por_buscar', None), ('En Muspy', None), ('Nadie', None)):
                 db.add_followed_artist(uid, db.create_artist_from_candidate({'name': name, 'mbid': mbid}))
 
         def identify(path, artist_id):
             with sqlite3.connect(path) as conn:
                 conn.execute("UPDATE artists SET mbid = 'm4' WHERE id = ? AND name = 'Por_buscar'", (artist_id,))
             conn.close()
-        with mock.patch.object(service, 'get_user_artists', return_value=([{'mbid': 'm1'}], 'ok')), \
-             mock.patch.object(service, 'add_artist_to_muspy',
-                               side_effect=lambda e, p, u, mbid: (mbid != 'm3', 'Muspy no conoce a este artista')) as add, \
+        tries = []
+
+        def put(e, p, u, mbid):
+            tries.append(mbid)
+            if mbid == 'm3':
+                return 'no_existe'
+            return 'esperar' if mbid == 'm5' and tries.count('m5') < 3 else 'ok'   # entra al tercer intento
+        handlers, real_sleep = telegram_bot.muspy_handlers, asyncio.sleep
+        in_muspy = [{'mbid': 'm1', 'name': 'Ya está'}, {'mbid': 'm6', 'name': 'EN MUSPY'}]
+        before = len(self.telegram.sent)
+        with mock.patch.object(service, 'get_user_artists', return_value=(in_muspy, 'Se obtuvieron 2 artistas')), \
+             mock.patch.object(service, 'add_artist_to_muspy', side_effect=put), \
+             mock.patch('handlers.muspy_handlers.asyncio.sleep', lambda s: real_sleep(0)), \
              mock.patch('apis.mb_pendientes.completar', side_effect=identify):
-            texts = [m['text'] for m in await self.press(f'muspy_add_artists_{uid}')]
-        self.assertEqual({c.args[3] for c in add.call_args_list}, {'m2', 'm3', 'm4'})
-        self.assertEqual(add.call_count, 3)
-        self.assertRegex(texts[-2], r'(?s)tenías 1 .*faltaban 2.*Añadidos: 1.*Rechazado.*Hay 2 sin identificar')
-        self.assertRegex(texts[-1], r'(?s)Añadidos: 1.*fuera \(1\).*Nadie: sin identificar')
-        # Si no se puede leer Muspy, no se envía nada a ciegas
-        with mock.patch.object(service, 'get_user_artists', return_value=([], 'Error de conexión')), \
+            await self.press(f'muspy_add_artists_{uid}')
+            self.assertEqual(db.get_muspy_sending(), [(uid, UID)])
+            await handlers._sending[uid]
+            texts = [m['text'] for m in self.telegram.sent[before:]]
+            self.assertGreaterEqual(tries.count('m5'), 3)
+            self.assertEqual(tries.count('m3'), 1)
+            self.assertNotIn('m6', tries)    # el MBID salió de la lista de Muspy
+            self.assertTrue(any('Lo sigo intentando' in t for t in texts))
+            self.assertRegex(texts[-1], r'(?s)terminado.*fuera \(2\)')
+            self.assertIn('Rechazado: Muspy dice que no existe', texts[-1])
+            self.assertIn('Nadie: sin identificar', texts[-1])
+            self.assertEqual((db.get_muspy_sending(), handlers._sending), ([], {}))
+            # Si el bot se reinicia a medias, sigue solo
+            db.set_muspy_sending(uid, UID)
+            handlers.resume_sending(self.app.bot)
+            await handlers._sending[uid]
+            self.assertEqual(db.get_muspy_sending(), [])
+        # Con la contraseña mal no se insiste
+        with mock.patch.object(service, 'get_user_artists', return_value=([], 'Credenciales incorrectas')), \
              mock.patch.object(service, 'add_artist_to_muspy') as add:
-            self.assertIn('No he podido leer', (await self.press(f'muspy_add_artists_{uid}'))[-1]['text'])
+            await self.press(f'muspy_add_artists_{uid}')
+            await handlers._sending[uid]
+        self.assertIn('no acepta tu contraseña', self.telegram.sent[-1]['text'])
         add.assert_not_called()
 
     async def test_command_or_cancel_forgets_the_question(self):

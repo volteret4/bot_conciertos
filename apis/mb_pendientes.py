@@ -63,7 +63,7 @@ def completar(db_path: str, artist_id: int) -> None:
         if not found or found['ambiguous']:
             return  # sin respuesta o con homónimos: mejor sin MBID que con uno equivocado
         mbid = found['mbid']
-        if _asignar_mbid(db_path, artist_id, mbid) != artist_id:
+        if asignar_mbid(db_path, artist_id, mbid) != artist_id:
             return  # ya existía con ese MBID y tiene sus datos
 
     data = get_artist_from_musicbrainz(mbid)
@@ -83,7 +83,7 @@ def completar(db_path: str, artist_id: int) -> None:
               _entero(data.get('release-group-count'), 9), artist_id))
 
 
-def _asignar_mbid(db_path: str, artist_id: int, mbid: str) -> int:
+def asignar_mbid(db_path: str, artist_id: int, mbid: str) -> int:
     """Pone el MBID; si otro artista ya lo tiene, le pasa los seguidores. Devuelve el id que queda."""
     with closing(sqlite3.connect(db_path, timeout=30)) as con, con:
         other = con.execute("SELECT id FROM artists WHERE mbid = ?", (mbid,)).fetchone()

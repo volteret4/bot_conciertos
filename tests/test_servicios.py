@@ -54,11 +54,13 @@ class DbTest(unittest.TestCase):
     def test_muspy_follow_puts_the_mbid_in_the_url(self):
         service = MuspyService()
         with mock.patch.object(service.session, 'put', return_value=reply({})) as put:
-            self.assertTrue(service.add_artist_to_muspy('e', 'p', 'u', MBID)[0])
+            self.assertEqual(service.add_artist_to_muspy('e', 'p', 'u', MBID), 'ok')
             self.assertTrue(put.call_args.args[0].endswith(f'/artists/u/{MBID}'))
-            for status in (400, 401, 404, 500):
+            for status, expected in ((400, 'no_existe'), (401, 'credenciales'), (404, 'esperar'), (503, 'esperar')):
                 put.return_value = reply({}, status)
-                self.assertFalse(service.add_artist_to_muspy('e', 'p', 'u', MBID)[0], status)
+                self.assertEqual(service.add_artist_to_muspy('e', 'p', 'u', MBID), expected)
+            put.side_effect = requests.Timeout()
+            self.assertEqual(service.add_artist_to_muspy('e', 'p', 'u', MBID), 'esperar')
 
     def test_local_index_avoids_musicbrainz(self):
         with mock.patch.object(mb_artist_info.requests, 'get',
@@ -98,7 +100,7 @@ class DbTest(unittest.TestCase):
         good = self.db.create_artist_from_candidate({'mbid': MBID, 'name': 'Radiohead'})
         dup = self.db.create_artist_from_candidate({'mbid': None, 'name': 'Radio Head'})
         self.db.add_followed_artist(user, dup)
-        self.assertEqual(mb_pendientes._asignar_mbid(self.path, dup, MBID), good)
+        self.assertEqual(mb_pendientes.asignar_mbid(self.path, dup, MBID), good)
         con = sqlite3.connect(self.path)
         self.assertEqual(con.execute('SELECT user_id, artist_id FROM user_followed_artists').fetchall(), [(user, good)])
         self.assertEqual(con.execute('SELECT COUNT(*) FROM artists').fetchone()[0], 1)

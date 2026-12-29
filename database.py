@@ -5,6 +5,7 @@ Contiene todas las operaciones de base de datos y lógica de datos
 """
 
 import sqlite3
+from contextlib import closing
 import logging
 import json
 import hashlib
@@ -2453,6 +2454,23 @@ class ArtistTrackerDatabase:
             return []
         finally:
             conn.close()
+
+    def _muspy_sending(self, query: str, params: tuple = ()) -> list:
+        with closing(self.get_connection()) as conn:
+            conn.execute("CREATE TABLE IF NOT EXISTS muspy_envios (user_id INTEGER PRIMARY KEY, chat_id INTEGER NOT NULL)")
+            rows = [tuple(r) for r in conn.execute(query, params).fetchall()]
+            conn.commit()
+            return rows
+
+    def set_muspy_sending(self, user_id: int, chat_id: int) -> None:
+        """Apunta un envío a Muspy en marcha, para seguirlo si el bot se reinicia."""
+        self._muspy_sending("INSERT OR REPLACE INTO muspy_envios VALUES (?, ?)", (user_id, chat_id))
+
+    def get_muspy_sending(self) -> list:
+        return self._muspy_sending("SELECT user_id, chat_id FROM muspy_envios")
+
+    def clear_muspy_sending(self, user_id: int) -> None:
+        self._muspy_sending("DELETE FROM muspy_envios WHERE user_id = ?", (user_id,))
 
     def clear_muspy_credentials(self, user_id: int) -> bool:
         """

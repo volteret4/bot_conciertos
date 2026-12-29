@@ -120,6 +120,9 @@ cada lunes. Sin MBID no se pueden sincronizar con Muspy: **Enviar a Muspy** los 
 **Enviar a Muspy** lee antes la lista de Muspy (una petición la da entera) y solo envía lo que falta, así que
 no hay recuento propio: también escriben allí artist-sync, tumtumpa-flow y los scripts de discos_nuevos.
 El MBID va en la dirección (`PUT /artists/<userid>/<mbid>`); en los datos, Muspy da 400 y no añade nada.
+Muspy pregunta a MusicBrainz por los artistas que nadie sigue allí: su 404 es «MusicBrainz no contesta
+ahora», no «no existe» (eso es el 400). Por eso el envío insiste unas horas (`RETRY_MINUTES`) y se apunta en
+`muspy_envios`, para seguir tras un reinicio. Los MBID que faltan se copian antes de la lista de Muspy.
 
 ### Muspy
 
